@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>10. Incoming Energy Grids &#8212; NDPP Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <script src="../_static/documentation_options.js?v=25d36582"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Verification" href="../verification.html" />
+    <link rel="prev" title="9. Fission Spectra" href="chi.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../verification.html" title="Verification"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="chi.html" title="9. Fission Spectra"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">10. </span>Incoming Energy Grids</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="incoming-energy-grids">
+<span id="methods-energy-grid"></span><h1><span class="section-number">10. </span>Incoming Energy Grids<a class="headerlink" href="#incoming-energy-grids" title="Link to this heading">¶</a></h1>
+<p>NDPP stores each of its tables (elastic, inelastic, nu-inelastic and fission
+spectra) at a set of incoming energies, and a transport code interpolates
+linearly between them. The grids are built so that this interpolation
+reproduces the computed results to within the relative tolerance
+<code class="docutils literal notranslate"><span class="pre">grid_tolerance</span></code>, <span class="math notranslate nohighlight">\(\epsilon\)</span> below, while keeping as few points as
+the tolerance allows. Each grid starts from a coarse initial grid, which is
+refined adaptively; the results of several reactions are then combined and,
+for inelastic scattering, thinned.</p>
+<p>The incoming energies run from the bottom of the group structure (or
+<span class="math notranslate nohighlight">\(10^{-5}\)</span> eV if the bottom edge is zero) to its top.</p>
+<section id="initial-grids">
+<h2><span class="section-number">10.1. </span>Initial Grids<a class="headerlink" href="#initial-grids" title="Link to this heading">¶</a></h2>
+<p>Each section starts from a grid that holds the points where its results are
+known to change character, with 32 logarithmically spaced intervals between
+neighboring ones:</p>
+<dl class="simple">
+<dt>Elastic scattering</dt><dd><p>32 intervals from the bottom of the group structure to the free gas
+cutoff, and 32 from the cutoff to the top (or 32 over the whole range if
+the cutoff is above it). Added to these are, for each group boundary
+<span class="math notranslate nohighlight">\(E_g\)</span> below the top, the incoming energies at which the highest
+outgoing energy of a collision with a target at rest, <span class="math notranslate nohighlight">\(E\)</span>, and the
+lowest, <span class="math notranslate nohighlight">\(\left( \frac{A - 1}{A + 1} \right)^2 E\)</span>, reach the
+boundary: <span class="math notranslate nohighlight">\(E = E_g\)</span> and <span class="math notranslate nohighlight">\(E = E_g \left( \frac{A + 1}{A - 1}
+\right)^2\)</span>.</p>
+</dd>
+<dt>Inelastic scattering</dt><dd><p>For each incoming group and each reaction whose threshold lies below the
+top of the group, 32 intervals from the larger of the threshold and the
+bottom of the group to its top.</p>
+</dd>
+<dt>Fission spectra</dt><dd><p>For each fission reaction, 32 intervals from the larger of its threshold
+and the bottom of the group structure to the top.</p>
+</dd>
+<dt>Thermal scattering</dt><dd><p>32 intervals between each pair of neighboring points among the group
+boundaries and the ends of the tabulated data of each component, up to
+the top of the data (<a class="reference internal" href="thermal.html#methods-thermal"><span class="std std-ref">Thermal Scattering</span></a>). For
+continuous inelastic data, the tabulated incoming energies, or, with the
+nearest table, the midpoints between them and the next representable
+numbers above the midpoints, where the results jump
+(<a class="reference internal" href="thermal.html#methods-thermal"><span class="std std-ref">Thermal Scattering</span></a>).</p>
+</dd>
+</dl>
+</section>
+<section id="adaptive-refinement">
+<h2><span class="section-number">10.2. </span>Adaptive Refinement<a class="headerlink" href="#adaptive-refinement" title="Link to this heading">¶</a></h2>
+<p>Each interval <span class="math notranslate nohighlight">\([E_a, E_b]\)</span> of the initial grid is refined by recursive
+bisection. NDPP computes the group-to-group matrix <span class="math notranslate nohighlight">\(M(E)\)</span> (with the
+entries below <code class="docutils literal notranslate"><span class="pre">minimum_relative_threshold</span></code> removed, see
+<a class="reference internal" href="angular.html#methods-angular"><span class="std std-ref">Angular Representation</span></a>) at both ends and at the midpoint <span class="math notranslate nohighlight">\(E_m\)</span>, and
+compares the midpoint result with the linear interpolation of the ends,</p>
+<div class="math notranslate nohighlight" id="equation-interpolation-error">
+<span class="eqno">(1)<a class="headerlink" href="#equation-interpolation-error" title="Link to this equation">¶</a></span>\[\tilde{M}(E_m) = M(E_a) + \frac{E_m - E_a}{E_b - E_a} \big( M(E_b) -
+M(E_a) \big).\]</div>
+<p>The interval is split at <span class="math notranslate nohighlight">\(E_m\)</span> if, for any outgoing group <span class="math notranslate nohighlight">\(g\)</span>
+and any Legendre order <span class="math notranslate nohighlight">\(l\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-legendre-refinement">
+<span class="eqno">(2)<a class="headerlink" href="#equation-legendre-refinement" title="Link to this equation">¶</a></span>\[\left| \tilde{M}_{l,g}(E_m) - M_{l,g}(E_m) \right| &gt;
+\epsilon \left| M_{0,g}(E_m) \right|,\]</div>
+<p>that is, every moment is measured against the <span class="math notranslate nohighlight">\(P_0\)</span> moment of its group,
+so that small higher moments do not force a needlessly fine grid. For the
+histogram representation, and for the fission spectra, each entry is
+measured against itself:
+<span class="math notranslate nohighlight">\(|\tilde{M}_{k,g} - M_{k,g}| &gt; \epsilon |M_{k,g}|\)</span>. An entry that is
+zero in both the interpolation and the midpoint result counts as no error.
+Otherwise the interval is accepted. Intervals narrower than <span class="math notranslate nohighlight">\(10^{-5}\)</span> relative to their lower end are
+accepted without the test, which bounds the refinement near
+discontinuities.</p>
+<p>The intervals are independent, so NDPP refines them in parallel, each on
+one thread.</p>
+</section>
+<section id="combination-and-thinning">
+<h2><span class="section-number">10.3. </span>Combination and Thinning<a class="headerlink" href="#combination-and-thinning" title="Link to this heading">¶</a></h2>
+<p>The inelastic reactions are each refined on their own grids, in each
+incoming group. For each incoming group, NDPP then forms the union of the
+grids of its reactions and, at each point, sums the results of the reactions
+above threshold, each interpolated linearly on its own grid. Points of the
+union grid that the sum does not need are removed as the sum is formed: when
+a new point is added, the previous point is dropped if linear interpolation
+between the point before it and the new one reproduces it to within
+<span class="math notranslate nohighlight">\(\epsilon\)</span>, relative to each entry, for both the inelastic and the
+nu-inelastic matrices. The grids of the incoming groups are then joined.</p>
+<p>The nu-inelastic matrix is the sum of <span class="math notranslate nohighlight">\(\sigma_r \nu_r S_r\)</span> over the
+reactions; the inelastic matrix is formed in the same way from the results of
+each reaction divided by its yield, <span class="math notranslate nohighlight">\(\sigma_r S_r\)</span>, and then scaled at
+each incoming energy so that its <span class="math notranslate nohighlight">\(P_0\)</span> moments (or bins) sum exactly to
+the summed cross section of the reactions.</p>
+<p>Fission spectra with several partial fission reactions are combined in the
+same way, weighted by the reactions’ cross sections, on the union of their
+grids and the fission cross section grid, without thinning
+(<a class="reference internal" href="chi.html#methods-chi"><span class="std std-ref">Fission Spectra</span></a>). Elastic and thermal scattering have a single reaction
+and need no combination; their results are normalized at each incoming
+energy.</p>
+<p>Finally, the elastic, inelastic and fission tables get one more point,
+0.1 eV above the top of the grid, that repeats the results of the top
+point, so that an interpolation at the top energy itself has a point on
+either side.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/ndpp_small.png" alt="Logo of NDPP"/>
+            </a></p>
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">10. Incoming Energy Grids</a><ul>
+<li><a class="reference internal" href="#initial-grids">10.1. Initial Grids</a></li>
+<li><a class="reference internal" href="#adaptive-refinement">10.2. Adaptive Refinement</a></li>
+<li><a class="reference internal" href="#combination-and-thinning">10.3. Combination and Thinning</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="chi.html"
+                          title="previous chapter"><span class="section-number">9. </span>Fission Spectra</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="../verification.html"
+                          title="next chapter">Verification</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/methods/energy_grid.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../verification.html" title="Verification"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="chi.html" title="9. Fission Spectra"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">10. </span>Incoming Energy Grids</a></li> 
+      </ul>
+    </div>
+
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2013-2026, Adam G Nelson and Contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-30411614-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+  </body>
+</html>

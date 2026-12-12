@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6. Free Gas Elastic Scattering &#8212; NDPP Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <script src="../_static/documentation_options.js?v=25d36582"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7. Continuum Energy-Angle Distributions" href="continuum.html" />
+    <link rel="prev" title="5. Two-Body Scattering, Target at Rest" href="two_body.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="continuum.html" title="7. Continuum Energy-Angle Distributions"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="two_body.html" title="5. Two-Body Scattering, Target at Rest"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">6. </span>Free Gas Elastic Scattering</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="free-gas-elastic-scattering">
+<span id="methods-free-gas"></span><h1><span class="section-number">6. </span>Free Gas Elastic Scattering<a class="headerlink" href="#free-gas-elastic-scattering" title="Link to this heading">¶</a></h1>
+<p>At incoming energies comparable to the thermal energy of the target nuclei,
+the motion of the target changes the outcome of elastic scattering: the
+neutron can gain energy, and the angular distribution in the laboratory frame
+broadens. NDPP accounts for this with the free gas model, in which the
+target nuclei move with a Maxwellian distribution of velocities at the
+temperature <span class="math notranslate nohighlight">\(T\)</span> and the elastic cross section is constant. It is used for
+elastic scattering at incoming energies up to <code class="docutils literal notranslate"><span class="pre">freegas_cutoff</span></code> times
+<span class="math notranslate nohighlight">\(kT\)</span> (400 by default; at all energies for nuclides lighter than a
+neutron, that is, hydrogen-1); above the cutoff the target is treated as at
+rest (<a class="reference internal" href="two_body.html#methods-two-body"><span class="std std-ref">Two-Body Scattering, Target at Rest</span></a>).</p>
+<section id="the-free-gas-kernel">
+<h2><span class="section-number">6.1. </span>The Free Gas Kernel<a class="headerlink" href="#the-free-gas-kernel" title="Link to this heading">¶</a></h2>
+<p>For isotropic scattering in the center-of-mass frame, the double-differential
+scattering kernel of a free gas is, up to a constant factor that cancels when
+the result is normalized,</p>
+<div class="math notranslate nohighlight" id="equation-free-gas-kernel">
+<span class="eqno">(1)<a class="headerlink" href="#equation-free-gas-kernel" title="Link to this equation">¶</a></span>\[\sigma(E \rightarrow E', \mu) \propto \sqrt{\frac{E'}{E}}
+\frac{1}{\sqrt{4 \pi \alpha}} \exp\left( -\frac{(\alpha + \beta)^2}{4
+\alpha} \right),\]</div>
+<p>with the momentum and energy transfers</p>
+<div class="math notranslate nohighlight" id="equation-free-gas-alpha-beta">
+<span class="eqno">(2)<a class="headerlink" href="#equation-free-gas-alpha-beta" title="Link to this equation">¶</a></span>\[\alpha = \frac{E + E' - 2 \mu \sqrt{E E'}}{A kT}, \qquad
+\beta = \frac{E' - E}{kT}.\]</div>
+<p>The kernel is singular at <span class="math notranslate nohighlight">\(\alpha = 0\)</span>, that is, forward scattering
+with no change of energy, and at incoming energies well above <span class="math notranslate nohighlight">\(kT\)</span> it
+is sharply peaked in <span class="math notranslate nohighlight">\(\mu\)</span> at each <span class="math notranslate nohighlight">\(E'\)</span>. Both make
+<a class="reference internal" href="#equation-free-gas-kernel">(1)</a> hard to integrate directly in <span class="math notranslate nohighlight">\(\mu\)</span>.</p>
+</section>
+<section id="cosine-integral">
+<h2><span class="section-number">6.2. </span>Cosine Integral<a class="headerlink" href="#cosine-integral" title="Link to this heading">¶</a></h2>
+<p>Both difficulties disappear in the variable <span class="math notranslate nohighlight">\(s = \sqrt{\alpha}\)</span>. Since
+<span class="math notranslate nohighlight">\(\alpha\)</span> is linear in <span class="math notranslate nohighlight">\(\mu\)</span>,
+<span class="math notranslate nohighlight">\(d\mu = -A kT \, s \, ds / \sqrt{E E'}\)</span>, and the cosine integral of the
+kernel times a Legendre polynomial becomes</p>
+<div class="math notranslate nohighlight" id="equation-free-gas-s-integral">
+<span class="eqno">(3)<a class="headerlink" href="#equation-free-gas-s-integral" title="Link to this equation">¶</a></span>\[\int_{-1}^{1} \sigma(E \rightarrow E', \mu) P_l(\mu) \, d\mu \propto
+\frac{A kT}{E \sqrt{4 \pi}} \int_{s_-}^{s_+} \exp\left( -\frac{1}{4}
+\left( s + \frac{\beta}{s} \right)^2 \right) P_l\big(\mu(s)\big) \, ds,\]</div>
+<p>with</p>
+<div class="math notranslate nohighlight" id="equation-free-gas-mu-of-s">
+<span class="eqno">(4)<a class="headerlink" href="#equation-free-gas-mu-of-s" title="Link to this equation">¶</a></span>\[\mu(s) = \frac{E + E' - A kT \, s^2}{2 \sqrt{E E'}}, \qquad
+s_\mp = \frac{\left| \sqrt{E} \mp \sqrt{E'} \right|}{\sqrt{A kT}}.\]</div>
+<p>The integrand is a smooth, bounded bump with its maximum at
+<span class="math notranslate nohighlight">\(s = \sqrt{|\beta|}\)</span>. NDPP limits the integral to the window in which
+the exponential exceeds <span class="math notranslate nohighlight">\(10^{-14}\)</span> of its maximum, that is, where</p>
+<div class="math notranslate nohighlight" id="equation-free-gas-window">
+<span class="eqno">(5)<a class="headerlink" href="#equation-free-gas-window" title="Link to this equation">¶</a></span>\[\left| s + \frac{\beta}{s} \right| \le 2 \sqrt{\max(\beta, 0) -
+\ln 10^{-14}},\]</div>
+<p>intersected with <span class="math notranslate nohighlight">\([s_-, s_+]\)</span>, and integrates it with a 32-point
+Gauss-Legendre rule on each side of the peak. For the histogram
+representation, <span class="math notranslate nohighlight">\(s\)</span> decreases as <span class="math notranslate nohighlight">\(\mu\)</span> increases, so the cosine
+bin <span class="math notranslate nohighlight">\([\mu_{k-1}, \mu_k]\)</span> is the interval <span class="math notranslate nohighlight">\([s(\mu_k),
+s(\mu_{k-1})]\)</span>, and each bin’s part of the window is integrated the same way.</p>
+<p>Because the cosine integral is a deterministic quadrature of a smooth
+integrand, the result is a smooth function of <span class="math notranslate nohighlight">\(E'\)</span>, apart from kinks
+at <span class="math notranslate nohighlight">\(E' = E\)</span> and at <span class="math notranslate nohighlight">\(E' = \left( \frac{A - 1}{A + 1} \right)^2 E\)</span>,
+the lowest outgoing energy of a collision with a target at rest.</p>
+</section>
+<section id="outgoing-energy-integral">
+<h2><span class="section-number">6.3. </span>Outgoing Energy Integral<a class="headerlink" href="#outgoing-energy-integral" title="Link to this heading">¶</a></h2>
+<p>The cosine integrals are integrated over the outgoing energies of each group
+with adaptive Simpson quadrature, separately on the pieces of the group
+between the two kinks above. The outgoing energies are limited to</p>
+<div class="math notranslate nohighlight" id="equation-free-gas-emax">
+<span class="eqno">(6)<a class="headerlink" href="#equation-free-gas-emax" title="Link to this equation">¶</a></span>\[E' \le \left( \sqrt{E} + 40 \sqrt{\frac{(A + 1) kT}{A}} \right)^2,\]</div>
+<p>beyond which the kernel is negligible. Each interval is halved until the
+two-panel and one-panel Simpson estimates of every Legendre moment (or every
+bin) differ by less than 15 times its share of the absolute tolerance, and the
+two-panel estimate with Richardson’s correction is kept. Every interval is
+halved at least four times, so that a narrow peak inside a wide interval is
+not missed by the first error estimate, and at most 30 times. All moments are
+checked, not only <span class="math notranslate nohighlight">\(P_0\)</span>, because the higher moments have structure
+that the <span class="math notranslate nohighlight">\(P_0\)</span> integrand lacks, in particular at incoming energies far
+below <span class="math notranslate nohighlight">\(kT\)</span> and for light targets.</p>
+<p>The absolute tolerance is <span class="math notranslate nohighlight">\(10^{-7}\)</span> times an estimate of the integral
+of the <span class="math notranslate nohighlight">\(P_0\)</span> kernel over all outgoing energies, from a 256-point midpoint
+rule on each side of <span class="math notranslate nohighlight">\(E\)</span>. The results are normalized over the outgoing
+groups at the end (<a class="reference internal" href="angular.html#methods-angular"><span class="std std-ref">Angular Representation</span></a>).</p>
+</section>
+<section id="anisotropic-center-of-mass-scattering">
+<h2><span class="section-number">6.4. </span>Anisotropic Center-of-Mass Scattering<a class="headerlink" href="#anisotropic-center-of-mass-scattering" title="Link to this heading">¶</a></h2>
+<p>Elastic scattering becomes anisotropic in the center-of-mass frame as the
+incoming energy increases. NDPP includes the
+anisotropy in the free gas kernel, with the center-of-mass cosine
+distribution <span class="math notranslate nohighlight">\(p(\mu_{cm})\)</span> of the nuclear data at the incoming energy
+<span class="math notranslate nohighlight">\(E\)</span> independent of the target velocity, as OpenMC samples it. The kernel
+<a class="reference internal" href="#equation-free-gas-kernel">(1)</a> at each <span class="math notranslate nohighlight">\((E', \mu)\)</span> is multiplied by the ratio of
+the anisotropic kernel to the isotropic one, which this section derives.</p>
+<p>Write velocities in units in which a neutron of energy <span class="math notranslate nohighlight">\(E\)</span> has speed
+<span class="math notranslate nohighlight">\(\sqrt{E}\)</span>, and let <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{v}'\)</span> be the
+neutron velocities before and after the collision, with
+<span class="math notranslate nohighlight">\(\mathbf{q} = \mathbf{v} - \mathbf{v}'\)</span>. The velocity of the center of
+mass is <span class="math notranslate nohighlight">\(\mathbf{V}_c = (\mathbf{v} + A \mathbf{V})/(A + 1)\)</span>, where
+<span class="math notranslate nohighlight">\(\mathbf{V}\)</span> is the target velocity. Elastic scattering conserves the
+neutron’s speed in the center-of-mass frame, <span class="math notranslate nohighlight">\(|\mathbf{v} -
+\mathbf{V}_c| = |\mathbf{v}' - \mathbf{V}_c|\)</span>, so <span class="math notranslate nohighlight">\(\mathbf{V}_c\)</span> lies in
+the plane that bisects the segment from <span class="math notranslate nohighlight">\(\mathbf{v}'\)</span> to
+<span class="math notranslate nohighlight">\(\mathbf{v}\)</span>. If it lies a distance <span class="math notranslate nohighlight">\(r\)</span> from the midpoint
+<span class="math notranslate nohighlight">\((\mathbf{v} + \mathbf{v}')/2\)</span> of that segment, the center-of-mass
+scattering cosine is</p>
+<div class="math notranslate nohighlight" id="equation-free-gas-cm-cosine">
+<span class="eqno">(7)<a class="headerlink" href="#equation-free-gas-cm-cosine" title="Link to this equation">¶</a></span>\[\mu_{cm}(r) = \frac{r^2 - q^2/4}{r^2 + q^2/4}.\]</div>
+<p>For a Maxwellian target, <span class="math notranslate nohighlight">\(\mathbf{V}_c\)</span> is normally distributed about
+<span class="math notranslate nohighlight">\(\mathbf{v}/(A + 1)\)</span> with variance <span class="math notranslate nohighlight">\(\sigma^2 = A kT / (2 (A +
+1)^2)\)</span> in each direction. Restricted to the plane, its distance <span class="math notranslate nohighlight">\(r\)</span> from
+the midpoint therefore follows a Rice distribution,</p>
+<div class="math notranslate nohighlight" id="equation-free-gas-rice">
+<span class="eqno">(8)<a class="headerlink" href="#equation-free-gas-rice" title="Link to this equation">¶</a></span>\[p(r) = \frac{r}{\sigma^2} \exp\left( -\frac{r^2 + \nu^2}{2 \sigma^2}
+\right) I_0\left( \frac{r \nu}{\sigma^2} \right),\]</div>
+<p>where <span class="math notranslate nohighlight">\(\nu\)</span> is the distance from the midpoint to the projection of
+<span class="math notranslate nohighlight">\(\mathbf{v}/(A + 1)\)</span> onto the plane and <span class="math notranslate nohighlight">\(I_0\)</span> is the modified
+Bessel function of order zero. The ratio of the anisotropic kernel to the
+isotropic one, whose cosine distribution is 1/2, is then</p>
+<div class="math notranslate nohighlight" id="equation-free-gas-cm-weight">
+<span class="eqno">(9)<a class="headerlink" href="#equation-free-gas-cm-weight" title="Link to this equation">¶</a></span>\[w(E', \mu) = 2 \int_0^\infty p(r) \, p\big(\mu_{cm}(r)\big) \, dr.\]</div>
+<p>The center-of-mass cosine increases with <span class="math notranslate nohighlight">\(r\)</span>, and each tabulated cosine
+<span class="math notranslate nohighlight">\(\mu_{cm,j}\)</span> corresponds to the distance
+<span class="math notranslate nohighlight">\(r_j = (q/2) \sqrt{(1 + \mu_{cm,j}) / (1 - \mu_{cm,j})}\)</span>, where the
+integrand has a kink (or, for a histogram table, a jump). NDPP integrates
+<a class="reference internal" href="#equation-free-gas-cm-weight">(9)</a> over <span class="math notranslate nohighlight">\(r \in [\max(\nu - 9 \sigma, 0), \nu + 9
+\sigma]\)</span>, divided into four equal panels and further split at the
+<span class="math notranslate nohighlight">\(r_j\)</span>, with an 8-point Gauss-Legendre rule on each piece, and divides by
+the integral of <span class="math notranslate nohighlight">\(p(r)\)</span> with the same rule. Splitting at the
+<span class="math notranslate nohighlight">\(r_j\)</span> keeps the ratio smooth in <span class="math notranslate nohighlight">\(E'\)</span>; integrating across the
+kinks makes it slightly noisy, and the adaptive outgoing energy integral then
+subdivides far more than it needs to. The cosine distribution must be a
+histogram or linear-linear table on <span class="math notranslate nohighlight">\([-1, 1]\)</span> (Legendre series and
+uniform distributions are converted to such tables first, as described in
+<a class="reference internal" href="interpolation.html#methods-interpolation"><span class="std std-ref">Distributions at an Incoming Energy</span></a>); NDPP stops with an error for other forms.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/ndpp_small.png" alt="Logo of NDPP"/>
+            </a></p>
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">6. Free Gas Elastic Scattering</a><ul>
+<li><a class="reference internal" href="#the-free-gas-kernel">6.1. The Free Gas Kernel</a></li>
+<li><a class="reference internal" href="#cosine-integral">6.2. Cosine Integral</a></li>
+<li><a class="reference internal" href="#outgoing-energy-integral">6.3. Outgoing Energy Integral</a></li>
+<li><a class="reference internal" href="#anisotropic-center-of-mass-scattering">6.4. Anisotropic Center-of-Mass Scattering</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="two_body.html"
+                          title="previous chapter"><span class="section-number">5. </span>Two-Body Scattering, Target at Rest</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="continuum.html"
+                          title="next chapter"><span class="section-number">7. </span>Continuum Energy-Angle Distributions</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/methods/free_gas.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="continuum.html" title="7. Continuum Energy-Angle Distributions"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="two_body.html" title="5. Two-Body Scattering, Target at Rest"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">6. </span>Free Gas Elastic Scattering</a></li> 
+      </ul>
+    </div>
+
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2013-2026, Adam G Nelson and Contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-30411614-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+  </body>
+</html>

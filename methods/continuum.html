@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7. Continuum Energy-Angle Distributions &#8212; NDPP Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <script src="../_static/documentation_options.js?v=25d36582"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8. Thermal Scattering" href="thermal.html" />
+    <link rel="prev" title="6. Free Gas Elastic Scattering" href="free_gas.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="thermal.html" title="8. Thermal Scattering"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="free_gas.html" title="6. Free Gas Elastic Scattering"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">7. </span>Continuum Energy-Angle Distributions</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="continuum-energy-angle-distributions">
+<span id="methods-continuum"></span><h1><span class="section-number">7. </span>Continuum Energy-Angle Distributions<a class="headerlink" href="#continuum-energy-angle-distributions" title="Link to this heading">¶</a></h1>
+<p>Reactions other than two-body scattering emit neutrons with a continuous
+distribution in both energy and angle: inelastic scattering to the continuum,
+<span class="math notranslate nohighlight">\((n,xn)\)</span> reactions, and fission. Their secondary distributions are given
+either in the laboratory frame or in the center-of-mass frame, in one of four
+forms:</p>
+<dl>
+<dt>Uncorrelated</dt><dd><p>The outgoing energy and the cosine are independent,
+<span class="math notranslate nohighlight">\(f(E', \mu) = g(E') \, p(\mu)\)</span>, with <span class="math notranslate nohighlight">\(g\)</span> a tabulated or
+analytic spectrum and <span class="math notranslate nohighlight">\(p\)</span> a tabulated cosine distribution (or
+isotropic) that depends on the incoming energy only.</p>
+</dd>
+<dt>Kalbach-Mann</dt><dd><p>The systematics of Kalbach,</p>
+<div class="math notranslate nohighlight" id="equation-kalbach-mann">
+<span class="eqno">(1)<a class="headerlink" href="#equation-kalbach-mann" title="Link to this equation">¶</a></span>\[f(E', \mu) = g(E') \frac{a}{2 \sinh a} \left[ \cosh(a \mu) + r
+\sinh(a \mu) \right],\]</div>
+<p>with the outgoing energy distribution <span class="math notranslate nohighlight">\(g\)</span>, the slope <span class="math notranslate nohighlight">\(a\)</span> and
+the precompound fraction <span class="math notranslate nohighlight">\(r\)</span> tabulated as functions of <span class="math notranslate nohighlight">\(E'\)</span>
+(a zero slope is the isotropic limit). These data are always in the
+center-of-mass frame.</p>
+</dd>
+<dt>Correlated</dt><dd><p>Each tabulated outgoing energy <span class="math notranslate nohighlight">\(E'_j\)</span> has its own cosine
+distribution <span class="math notranslate nohighlight">\(p_j(\mu)\)</span>, continuous or discrete. Between the
+tabulated outgoing energies, NDPP uses the cosine distribution of the
+nearer one, <span class="math notranslate nohighlight">\(f(E', \mu) = g(E') \, p_{j(E')}(\mu)\)</span>.</p>
+</dd>
+<dt>N-body phase space</dt><dd><p>For one of <span class="math notranslate nohighlight">\(n\)</span> particles (3, 4 or 5) of total mass <span class="math notranslate nohighlight">\(A_p\)</span>
+neutron masses, the outgoing energy in the center-of-mass frame has the
+density</p>
+<div class="math notranslate nohighlight" id="equation-n-body">
+<span class="eqno">(2)<a class="headerlink" href="#equation-n-body" title="Link to this equation">¶</a></span>\[f(E') = C_n \sqrt{E'} \left( E'_{max} - E' \right)^{3n/2 - 4}, \qquad
+E'_{max} = \frac{A_p - 1}{A_p} \left( \frac{A}{A + 1} E + Q \right),\]</div>
+<p>isotropic in that frame, with <span class="math notranslate nohighlight">\(C_3 = 4 / (\pi E_{max}'^2)\)</span>,
+<span class="math notranslate nohighlight">\(C_4 = 105 / (32 E_{max}'^{7/2})\)</span> and <span class="math notranslate nohighlight">\(C_5 = 256 / (14 \pi
+E_{max}'^5)\)</span>.</p>
+</dd>
+</dl>
+<p>The distribution at each incoming energy is first built from the tabulated
+ones as described in <a class="reference internal" href="interpolation.html#methods-interpolation"><span class="std std-ref">Distributions at an Incoming Energy</span></a>. NDPP then integrates it
+over the outgoing groups in the frame of its data, as the following sections
+describe, and normalizes the result (<a class="reference internal" href="angular.html#methods-angular"><span class="std std-ref">Angular Representation</span></a>). The results are
+always in the laboratory frame: only the variables of integration differ.</p>
+<section id="laboratory-frame">
+<h2><span class="section-number">7.1. </span>Laboratory Frame<a class="headerlink" href="#laboratory-frame" title="Link to this heading">¶</a></h2>
+<section id="uncorrelated-distributions">
+<h3><span class="section-number">7.1.1. </span>Uncorrelated Distributions<a class="headerlink" href="#uncorrelated-distributions" title="Link to this heading">¶</a></h3>
+<p>In the laboratory frame, an uncorrelated distribution integrates as a
+product:</p>
+<div class="math notranslate nohighlight" id="equation-uncorrelated-lab">
+<span class="eqno">(3)<a class="headerlink" href="#equation-uncorrelated-lab" title="Link to this equation">¶</a></span>\[S_{l,g}(E) = \left[ \int_{E_{g-1}}^{E_g} g(E') \, dE' \right]
+\left[ \int_{-1}^{1} P_l(\mu) \, p(\mu) \, d\mu \right].\]</div>
+<p>The energy integral is exact for histogram and linear-linear tables and uses
+an 8-point Gauss-Legendre rule on each tabulated interval for the logarithmic
+interpolation laws. The cosine integral is computed interval by interval, as in
+<a class="reference internal" href="angular.html#equation-tabular-cosine-moments">(4)</a>, or over each cosine bin split at the tabulated
+cosines for the histogram representation.</p>
+</section>
+<section id="correlated-distributions">
+<h3><span class="section-number">7.1.2. </span>Correlated Distributions<a class="headerlink" href="#correlated-distributions" title="Link to this heading">¶</a></h3>
+<p>On each tabulated interval <span class="math notranslate nohighlight">\([E'_j, E'_{j+1}]\)</span>, the cosine distribution
+is <span class="math notranslate nohighlight">\(p_j\)</span> up to the midpoint of the interval and <span class="math notranslate nohighlight">\(p_{j+1}\)</span> above
+it. NDPP computes the angular integrals of every <span class="math notranslate nohighlight">\(p_j\)</span> once (interval
+by interval, <a class="reference internal" href="angular.html#equation-tabular-cosine-moments">(4)</a>, or over each bin, for continuous
+cosines; as sums
+over the points for discrete ones) and adds each half-interval’s share of the
+outgoing energy distribution times the angular integrals of its cosine
+distribution:</p>
+<div class="math notranslate nohighlight" id="equation-correlated-lab">
+<span class="eqno">(4)<a class="headerlink" href="#equation-correlated-lab" title="Link to this equation">¶</a></span>\[S_{l,g}(E) = \sum_j \left[ \int_{[E'_j, \bar{E}'_j] \cap g} g(E') \, dE'
+\right] p_{j,l} + \left[ \int_{[\bar{E}'_j, E'_{j+1}] \cap g} g(E') \,
+dE' \right] p_{j+1,l},\]</div>
+<p>where <span class="math notranslate nohighlight">\(\bar{E}'_j\)</span> is the midpoint of the interval and <span class="math notranslate nohighlight">\(p_{j,l}\)</span>
+the moment of order <span class="math notranslate nohighlight">\(l\)</span> of <span class="math notranslate nohighlight">\(p_j\)</span>. The energy integrals are exact
+for histogram and linear-linear outgoing energy tables, and use a 20-point
+Gauss-Legendre rule for the logarithmic laws. Correlated thermal inelastic
+scattering data (<a class="reference internal" href="thermal.html#methods-thermal"><span class="std std-ref">Thermal Scattering</span></a>) are integrated the same way.</p>
+</section>
+<section id="n-body-phase-space">
+<h3><span class="section-number">7.1.3. </span>N-Body Phase Space<a class="headerlink" href="#n-body-phase-space" title="Link to this heading">¶</a></h3>
+<p>N-body data are given in the center-of-mass frame in practice. When they are
+given in the laboratory frame, NDPP integrates the laboratory density over
+each group with a composite Simpson’s 3/8 rule on 202 outgoing energies, and,
+at each one, over the cosine with a 20-point Gauss-Legendre rule (for
+Legendre moments) or exactly (for cosine bins), from the smallest cosine at
+which the density is positive.</p>
+</section>
+</section>
+<section id="center-of-mass-frame">
+<h2><span class="section-number">7.2. </span>Center-of-Mass Frame<a class="headerlink" href="#center-of-mass-frame" title="Link to this heading">¶</a></h2>
+<p>Distributions in the center-of-mass frame (Kalbach-Mann, correlated data
+with continuous cosines, uncorrelated, and N-body data) are integrated over
+laboratory-frame groups and cosines with one method, in which the variables
+of integration are the center-of-mass outgoing energy and cosine.</p>
+<section id="change-of-variables">
+<h3><span class="section-number">7.2.1. </span>Change of Variables<a class="headerlink" href="#change-of-variables" title="Link to this heading">¶</a></h3>
+<p>Write velocities in units in which a neutron of energy <span class="math notranslate nohighlight">\(E\)</span> has speed
+<span class="math notranslate nohighlight">\(\sqrt{E}\)</span>. The center of mass moves with speed
+<span class="math notranslate nohighlight">\(a = \sqrt{E}/(A + 1)\)</span> along the incoming direction. A neutron leaving
+with center-of-mass energy <span class="math notranslate nohighlight">\(E'_{cm} = t^2\)</span> and cosine <span class="math notranslate nohighlight">\(\mu_{cm}\)</span>
+has the laboratory energy and cosine</p>
+<div class="math notranslate nohighlight" id="equation-cm-to-lab">
+<span class="eqno">(5)<a class="headerlink" href="#equation-cm-to-lab" title="Link to this equation">¶</a></span>\[E' = t^2 + a^2 + 2 a t \mu_{cm}, \qquad
+\mu = \frac{t \mu_{cm} + a}{\sqrt{E'}}.\]</div>
+<p>The laboratory density times <span class="math notranslate nohighlight">\(dE' \, d\mu\)</span> equals the center-of-mass
+density times <span class="math notranslate nohighlight">\(dE'_{cm} \, d\mu_{cm}\)</span> (both are the probability of the
+same set of outcomes), so the group integrals need no Jacobian:</p>
+<div class="math notranslate nohighlight" id="equation-cm-moments">
+<span class="eqno">(6)<a class="headerlink" href="#equation-cm-moments" title="Link to this equation">¶</a></span>\[S_{l,g}(E) = \int dE'_{cm} \int_{\mu_{cm} : E' \in g} d\mu_{cm} \,
+f_{cm}(E'_{cm}, \mu_{cm}) \, P_l\big(\mu(E'_{cm}, \mu_{cm})\big).\]</div>
+<p>At each <span class="math notranslate nohighlight">\(E'_{cm}\)</span>, the laboratory energy <a class="reference internal" href="#equation-cm-to-lab">(5)</a> is linear in
+<span class="math notranslate nohighlight">\(\mu_{cm}\)</span>, from <span class="math notranslate nohighlight">\((t - a)^2\)</span> to <span class="math notranslate nohighlight">\((t + a)^2\)</span>, so the range of
+<span class="math notranslate nohighlight">\(\mu_{cm}\)</span> that lands in each group is known exactly:</p>
+<div class="math notranslate nohighlight" id="equation-cm-group-range">
+<span class="eqno">(7)<a class="headerlink" href="#equation-cm-group-range" title="Link to this equation">¶</a></span>\[\frac{E_{g-1} - t^2 - a^2}{2 a t} \le \mu_{cm} \le
+\frac{E_g - t^2 - a^2}{2 a t},\]</div>
+<p>limited to <span class="math notranslate nohighlight">\([-1, 1]\)</span>. The center-of-mass energies that reach the groups
+at all lie between <span class="math notranslate nohighlight">\((\sqrt{E_0} - a)^2\)</span> (when <span class="math notranslate nohighlight">\(\sqrt{E_0} &gt; a\)</span>) and
+<span class="math notranslate nohighlight">\((\sqrt{E_G} + a)^2\)</span>, within the range of the distribution.</p>
+</section>
+<section id="cosine-integral">
+<h3><span class="section-number">7.2.2. </span>Cosine Integral<a class="headerlink" href="#cosine-integral" title="Link to this heading">¶</a></h3>
+<p>The inner integral, over <span class="math notranslate nohighlight">\(\mu_{cm}\)</span> at fixed <span class="math notranslate nohighlight">\(E'_{cm}\)</span>, is taken
+over the range <a class="reference internal" href="#equation-cm-group-range">(7)</a> of each group, split at the points where
+the integrand is not smooth:</p>
+<ul>
+<li><p>the tabulated center-of-mass cosines of the distribution (uncorrelated
+and correlated data);</p></li>
+<li><p>for the histogram representation, the center-of-mass cosines at which the
+laboratory cosine equals an interior bin boundary <span class="math notranslate nohighlight">\(m\)</span>. From
+<a class="reference internal" href="#equation-cm-to-lab">(5)</a>, these are the roots of</p>
+<div class="math notranslate nohighlight" id="equation-cm-bin-roots">
+<span class="eqno">(8)<a class="headerlink" href="#equation-cm-bin-roots" title="Link to this equation">¶</a></span>\[t^2 \mu_{cm}^2 + 2 a t (1 - m^2) \mu_{cm} + a^2 - m^2 (t^2 + a^2) = 0,\]</div>
+<p><span class="math notranslate nohighlight">\(\mu_{cm} = \left( -a (1 - m^2) \pm m \sqrt{t^2 - a^2 (1 - m^2)}
+\right) / t\)</span>, kept where <span class="math notranslate nohighlight">\(t \mu_{cm} + a\)</span> has the sign of <span class="math notranslate nohighlight">\(m\)</span>.
+When <span class="math notranslate nohighlight">\(t &lt; a\)</span>, the laboratory cosine has a minimum at
+<span class="math notranslate nohighlight">\(\mu_{cm} = -t/a\)</span> and a boundary can be crossed twice.</p>
+</li>
+</ul>
+<p>Each piece is integrated with a 20-point Gauss-Legendre rule, and each
+quadrature point adds to the Legendre moments, or to the bin, of its
+laboratory cosine. With the pieces split at the bin crossings, every point of
+a piece lies in one bin.</p>
+<p>The laboratory cosine, written as a function of the laboratory energy,
+<span class="math notranslate nohighlight">\(\mu = (E' - t^2 + a^2)/(2 a \sqrt{E'})\)</span>, has a branch point at
+<span class="math notranslate nohighlight">\(E' = 0\)</span>. When <span class="math notranslate nohighlight">\(t\)</span> is close to <span class="math notranslate nohighlight">\(a\)</span>, which happens for light
+targets, the lowest laboratory energies of the range approach it and the
+integrand changes rapidly there. NDPP therefore splits each piece further,
+from its top down, so that the laboratory energies of the sub-pieces shrink
+by factors of 10 (at most 15 times). The branch point then stays at a fixed
+relative distance from each sub-piece, where the Gauss-Legendre rule converges
+quickly.</p>
+</section>
+<section id="outgoing-energy-integral">
+<h3><span class="section-number">7.2.3. </span>Outgoing Energy Integral<a class="headerlink" href="#outgoing-energy-integral" title="Link to this heading">¶</a></h3>
+<p>The outer integral, over <span class="math notranslate nohighlight">\(E'_{cm}\)</span>, uses the variable <span class="math notranslate nohighlight">\(\theta\)</span>
+defined by</p>
+<div class="math notranslate nohighlight" id="equation-cm-theta">
+<span class="eqno">(9)<a class="headerlink" href="#equation-cm-theta" title="Link to this equation">¶</a></span>\[E'_{cm} = E'_{cm,max} \sin^2 \theta, \qquad
+dE'_{cm} = 2 t \sqrt{E'_{cm,max}} \cos \theta \, d\theta,\]</div>
+<p>in which <span class="math notranslate nohighlight">\(\sqrt{E'_{cm}}\)</span> and <span class="math notranslate nohighlight">\(\sqrt{E'_{cm,max} - E'_{cm}}\)</span> are
+smooth. This removes the square-root behavior of the N-body density at
+<span class="math notranslate nohighlight">\(E'_{cm} = 0\)</span> and of the 3-body density at <span class="math notranslate nohighlight">\(E'_{cm,max}\)</span>, and is
+harmless for densities that are smooth there. The range is divided into
+panels whose ends are the energies at which the inner integral is not smooth
+in <span class="math notranslate nohighlight">\(E'_{cm}\)</span>:</p>
+<ul class="simple">
+<li><p>the distribution’s own breakpoints: its tabulated outgoing energies, and,
+for correlated data, the midpoints between them, where the cosine
+distribution in use changes;</p></li>
+<li><p>the energies at which a group boundary <span class="math notranslate nohighlight">\(E_g\)</span> is first or last
+reached, at <span class="math notranslate nohighlight">\(\mu_{cm} = \pm 1\)</span>: <span class="math notranslate nohighlight">\(t = |\sqrt{E_g} - a|\)</span> and
+<span class="math notranslate nohighlight">\(t = \sqrt{E_g} + a\)</span>;</p></li>
+<li><p>the energies at which a tabulated center-of-mass cosine <span class="math notranslate nohighlight">\(x\)</span> meets a
+group boundary, <span class="math notranslate nohighlight">\(t^2 + 2 a x t + a^2 = E_g\)</span>, or, for the histogram
+representation, a bin boundary; and those at which a group boundary meets
+a bin boundary, <span class="math notranslate nohighlight">\(E'_{cm} = E_g + a^2 - 2 a \sqrt{E_g} \, m\)</span>. At each
+of these, two curves that split the inner integral cross, and the integral
+over a piece has a kink;</p></li>
+<li><p>for the histogram representation, the energies <span class="math notranslate nohighlight">\(E'_c = a^2 (1 - m^2)\)</span>
+at which the minimum laboratory cosine reaches a bin boundary <span class="math notranslate nohighlight">\(m &gt; 0\)</span>.</p></li>
+</ul>
+<p>Each panel is integrated with a 20-point Gauss-Legendre rule in
+<span class="math notranslate nohighlight">\(\theta\)</span>. Above an energy <span class="math notranslate nohighlight">\(E'_c\)</span>, the bin boundary <span class="math notranslate nohighlight">\(m\)</span> is
+crossed at two cosines that separate like <span class="math notranslate nohighlight">\(\sqrt{E'_{cm} - E'_c}\)</span>, and
+the bin integrals inherit that behavior. For a panel that starts within its
+own width of such a point, NDPP integrates in <span class="math notranslate nohighlight">\(v\)</span> with <span class="math notranslate nohighlight">\(\theta =
+\theta_c + v^2\)</span>, in which the integrand is smooth.</p>
+<p>Comparisons with adaptive quadrature of <a class="reference internal" href="#equation-cm-moments">(6)</a> on synthetic data
+of every center-of-mass form agree to within <span class="math notranslate nohighlight">\(10^{-10}\)</span>, for both
+angular representations.</p>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/ndpp_small.png" alt="Logo of NDPP"/>
+            </a></p>
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">7. Continuum Energy-Angle Distributions</a><ul>
+<li><a class="reference internal" href="#laboratory-frame">7.1. Laboratory Frame</a><ul>
+<li><a class="reference internal" href="#uncorrelated-distributions">7.1.1. Uncorrelated Distributions</a></li>
+<li><a class="reference internal" href="#correlated-distributions">7.1.2. Correlated Distributions</a></li>
+<li><a class="reference internal" href="#n-body-phase-space">7.1.3. N-Body Phase Space</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#center-of-mass-frame">7.2. Center-of-Mass Frame</a><ul>
+<li><a class="reference internal" href="#change-of-variables">7.2.1. Change of Variables</a></li>
+<li><a class="reference internal" href="#cosine-integral">7.2.2. Cosine Integral</a></li>
+<li><a class="reference internal" href="#outgoing-energy-integral">7.2.3. Outgoing Energy Integral</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="free_gas.html"
+                          title="previous chapter"><span class="section-number">6. </span>Free Gas Elastic Scattering</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="thermal.html"
+                          title="next chapter"><span class="section-number">8. </span>Thermal Scattering</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/methods/continuum.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="thermal.html" title="8. Thermal Scattering"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="free_gas.html" title="6. Free Gas Elastic Scattering"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">7. </span>Continuum Energy-Angle Distributions</a></li> 
+      </ul>
+    </div>
+
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2013-2026, Adam G Nelson and Contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-30411614-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+  </body>
+</html>

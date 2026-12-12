@@ -1,35 +1,22 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>4. Troubleshooting NDPP &mdash; NDPP Documentation</title>
-    
-    <link rel="stylesheet" href="../_static/sphinxdoc.css" type="text/css" />
-    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.0',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../_static/jquery.js"></script>
-    <script type="text/javascript" src="../_static/underscore.js"></script>
-    <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="NDPP Documentation" href="../index.html" />
-    <link rel="up" title="User’s Guide" href="index.html" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5. Troubleshooting &#8212; NDPP Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <script src="../_static/documentation_options.js?v=25d36582"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Theory and Methodology" href="../methods/index.html" />
-    <link rel="prev" title="3. NDPP Utilities" href="utilities.html" /> 
-  </head>
-  <body>
-    <div class="related">
+    <link rel="prev" title="4. Using NDPP from Python" href="utilities.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -39,137 +26,217 @@
           <a href="../methods/index.html" title="Theory and Methodology"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="utilities.html" title="3. NDPP Utilities"
+          <a href="utilities.html" title="4. Using NDPP from Python"
              accesskey="P">previous</a> |</li>
-        <li><a href="../index.html">NDPP Documentation</a> &raquo;</li>
-          <li><a href="index.html" accesskey="U">User&#8217;s Guide</a> &raquo;</li> 
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">User’s Guide</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">5. </span>Troubleshooting</a></li> 
       </ul>
-    </div>
-      <div class="sphinxsidebar">
-        <div class="sphinxsidebarwrapper">
-            <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/ndpp_small.png" alt="Logo"/>
-            </a></p>
-  <h3><a href="../index.html">Table Of Contents</a></h3>
-  <ul>
-<li><a class="reference internal" href="#">4. Troubleshooting NDPP</a><ul>
-<li><a class="reference internal" href="#problems-with-compilation">4.1. Problems with Compilation</a><ul>
-<li><a class="reference internal" href="#fatal-error-file-xml-data-settings-t-mod-opened-at-1-is-not-a-gfortran-module-file">4.1.1. Fatal Error: File &#8216;xml_data_settings_t.mod&#8217; opened at (1) is not a GFORTRAN module file</a></li>
-<li><a class="reference internal" href="#gfortran-unrecognized-option-cpp">4.1.2. gfortran: unrecognized option &#8216;-cpp&#8217;</a></li>
-<li><a class="reference internal" href="#f951-error-unrecognized-command-line-option-fbacktrace">4.1.3. f951: error: unrecognized command line option &#8220;-fbacktrace&#8221;</a></li>
-<li><a class="reference internal" href="#make-1-ifort-command-not-found">4.1.4. make[1]: ifort: Command not found</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#problems-with-ndpp-execution">4.2. Problems with NDPP Execution</a><ul>
-<li><a class="reference internal" href="#segmentation-fault">4.2.1. Segmentation Fault</a></li>
-<li><a class="reference internal" href="#error-no-cross-sections-xml-file-was-specified-in-ndpp-xml-or-in-the-cross-sections-environment-variable">4.2.2. ERROR: No cross_sections.xml file was specified in ndpp.xml or in the CROSS_SECTIONS environment variable.</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-
-  <h4>Previous topic</h4>
-  <p class="topless"><a href="utilities.html"
-                        title="previous chapter">3. NDPP Utilities</a></p>
-  <h4>Next topic</h4>
-  <p class="topless"><a href="../methods/index.html"
-                        title="next chapter">Theory and Methodology</a></p>
-  <h3>This Page</h3>
-  <ul class="this-page-menu">
-    <li><a href="../_sources/usersguide/troubleshoot.txt"
-           rel="nofollow">Show Source</a></li>
-  </ul>
-<div id="searchbox" style="display: none">
-  <h3>Quick search</h3>
-    <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" />
-      <input type="submit" value="Go" />
-      <input type="hidden" name="check_keywords" value="yes" />
-      <input type="hidden" name="area" value="default" />
-    </form>
-    <p class="searchtip" style="font-size: 90%">
-    Enter search terms or a module, class or function name.
-    </p>
-</div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
-        </div>
-      </div>
+    </div>  
 
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
-          <div class="body">
+          <div class="body" role="main">
             
-  <div class="section" id="troubleshooting-ndpp">
-<span id="usersguide-troubleshoot"></span><h1>4. Troubleshooting NDPP<a class="headerlink" href="#troubleshooting-ndpp" title="Permalink to this headline">¶</a></h1>
-<div class="section" id="problems-with-compilation">
-<h2>4.1. Problems with Compilation<a class="headerlink" href="#problems-with-compilation" title="Permalink to this headline">¶</a></h2>
-<p>If you are experiencing problems trying to compile NDPP, first check if the
-error you are receiving is among the following options.</p>
-<div class="section" id="fatal-error-file-xml-data-settings-t-mod-opened-at-1-is-not-a-gfortran-module-file">
-<h3>4.1.1. Fatal Error: File &#8216;xml_data_settings_t.mod&#8217; opened at (1) is not a GFORTRAN module file<a class="headerlink" href="#fatal-error-file-xml-data-settings-t-mod-opened-at-1-is-not-a-gfortran-module-file" title="Permalink to this headline">¶</a></h3>
-<p>When NDPP compiles, the first thing it needs to do is compile source in the
-xml-fortran subdirectory. If you compiled everything with a compiler other than
-gfortran, performed a <strong class="program">make clean</strong>, and then tried to <strong class="program">make</strong>
-with gfortran, the xml-fortran modules would have been compiled with a different
-compiler. To fix this, try clearing out all modules and object files with
-<strong class="program">make distclean</strong> and then recompiling.</p>
-</div>
-<div class="section" id="gfortran-unrecognized-option-cpp">
-<h3>4.1.2. gfortran: unrecognized option &#8216;-cpp&#8217;<a class="headerlink" href="#gfortran-unrecognized-option-cpp" title="Permalink to this headline">¶</a></h3>
-<p>You are probably using a version of the gfortran compiler that is too
-old. Download and install the latest version of <a class="reference external" href="http://gcc.gnu.org/wiki/GFortran">gfortran</a>.</p>
-</div>
-<div class="section" id="f951-error-unrecognized-command-line-option-fbacktrace">
-<h3>4.1.3. f951: error: unrecognized command line option &#8220;-fbacktrace&#8221;<a class="headerlink" href="#f951-error-unrecognized-command-line-option-fbacktrace" title="Permalink to this headline">¶</a></h3>
-<p>You are probably using a version of the gfortran compiler that is too
-old. Download and install the latest version of <a class="reference external" href="http://gcc.gnu.org/wiki/GFortran">gfortran</a>.</p>
-</div>
-<div class="section" id="make-1-ifort-command-not-found">
-<h3>4.1.4. make[1]: ifort: Command not found<a class="headerlink" href="#make-1-ifort-command-not-found" title="Permalink to this headline">¶</a></h3>
-<p>You tried compiling with the Intel Fortran compiler and it was not found on your
-<span class="target" id="index-0"></span><tt class="xref std std-envvar docutils literal"><span class="pre">PATH</span></tt>. If you have the Intel compiler installed, make sure the shell
-can locate it (this can be tested with <strong class="program">which ifort</strong>).</p>
-</div>
-</div>
-<div class="section" id="problems-with-ndpp-execution">
-<h2>4.2. Problems with NDPP Execution<a class="headerlink" href="#problems-with-ndpp-execution" title="Permalink to this headline">¶</a></h2>
-<div class="section" id="segmentation-fault">
-<h3>4.2.1. Segmentation Fault<a class="headerlink" href="#segmentation-fault" title="Permalink to this headline">¶</a></h3>
-<p>A segmentation fault occurs when the program tries to access a variable in
-memory that was outside the memory allocated for the program. The best way to
-debug a segmentation fault is to re-compile NDPP with debug options turned
-on. First go to your <tt class="docutils literal"><span class="pre">ndpp/src</span></tt> directory where NDPP was compiled and type
-the following commands:</p>
-<div class="highlight-sh"><div class="highlight"><pre>make distclean
-make <span class="nv">DEBUG</span><span class="o">=</span>yes
+  <section id="troubleshooting">
+<span id="usersguide-troubleshoot"></span><h1><span class="section-number">5. </span>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h1>
+<section id="installation-problems">
+<h2><span class="section-number">5.1. </span>Installation Problems<a class="headerlink" href="#installation-problems" title="Link to this heading">¶</a></h2>
+<section id="no-matching-distribution-found-for-openmc">
+<h3><span class="section-number">5.1.1. </span>No matching distribution found for openmc<a class="headerlink" href="#no-matching-distribution-found-for-openmc" title="Link to this heading">¶</a></h3>
+<p>NDPP needs OpenMC’s Python package, which is not on PyPI, so <code class="docutils literal notranslate"><span class="pre">pip</span></code> cannot
+find it by itself. Install it first, from source or with conda, as described
+in <a class="reference internal" href="install.html#usersguide-install"><span class="std std-ref">Installation and Configuration</span></a>, then install NDPP again.</p>
+</section>
+<section id="the-c-core-does-not-compile">
+<h3><span class="section-number">5.1.2. </span>The C++ core does not compile<a class="headerlink" href="#the-c-core-does-not-compile" title="Link to this heading">¶</a></h3>
+<p>The C++ core needs a compiler that supports C++17. Check the compiler that
+CMake found, which <code class="docutils literal notranslate"><span class="pre">pip</span></code> prints when run with <code class="docutils literal notranslate"><span class="pre">-v</span></code>, and update it if it is
+older than gcc 9 or clang 10. To use another compiler, set it before
+installing, for example:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nv">CXX</span><span class="o">=</span>clang++<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-v<span class="w"> </span>.
 </pre></div>
 </div>
-<p>Now when you re-run your problem, it should report exactly where the program
-failed. If after reading the debug output, you are still unsure why the program
-failed, send inquiries to the NDPP Users <a class="reference external" href="TODO">Group</a>.</p>
-</div>
-<div class="section" id="error-no-cross-sections-xml-file-was-specified-in-ndpp-xml-or-in-the-cross-sections-environment-variable">
-<h3>4.2.2. ERROR: No cross_sections.xml file was specified in ndpp.xml or in the CROSS_SECTIONS environment variable.<a class="headerlink" href="#error-no-cross-sections-xml-file-was-specified-in-ndpp-xml-or-in-the-cross-sections-environment-variable" title="Permalink to this headline">¶</a></h3>
-<p>NDPP needs to know where to find cross section data for each nuclide. This
-information is provided by the <cite>cross_sections.xml</cite> file. You need to tell
-NDPP where to find the <cite>cross_sections.xml</cite> file either with the
-<cite>cross_sections</cite> element in ndpp.xml or with the <span class="target" id="index-1"></span><tt class="xref std std-envvar docutils literal"><span class="pre">CROSS_SECTIONS</span></tt>
-environment variable. It is recommended to add a line in your <tt class="docutils literal"><span class="pre">.profile</span></tt>,
-<tt class="docutils literal"><span class="pre">.bash_profile</span></tt>, <tt class="docutils literal"><span class="pre">.bashrc</span></tt> (or equivalent)
-setting the <span class="target" id="index-2"></span><tt class="xref std std-envvar docutils literal"><span class="pre">CROSS_SECTIONS</span></tt> environment variable.</p>
-</div>
-</div>
-</div>
+<p>For an editable install, which builds without isolation, <code class="docutils literal notranslate"><span class="pre">scikit-build-core</span></code>
+and <code class="docutils literal notranslate"><span class="pre">nanobind</span></code> must be installed in the environment first (see
+<a class="reference internal" href="install.html#usersguide-install"><span class="std std-ref">Installation and Configuration</span></a>).</p>
+</section>
+<section id="ndpp-runs-on-one-thread-only">
+<h3><span class="section-number">5.1.3. </span>NDPP runs on one thread only<a class="headerlink" href="#ndpp-runs-on-one-thread-only" title="Link to this heading">¶</a></h3>
+<p>If OpenMP was not found when the C++ core was built, NDPP is built without it
+and ignores the number of threads. With <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-v</span> <span class="pre">.</span></code>, CMake reports
+whether it found OpenMP. On macOS, Apple’s clang needs the <code class="docutils literal notranslate"><span class="pre">libomp</span></code> library
+(<code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">libomp</span></code>); after installing it, build NDPP again.</p>
+</section>
+<section id="python-cannot-import-ndpp-core">
+<h3><span class="section-number">5.1.4. </span>Python cannot import ndpp._core<a class="headerlink" href="#python-cannot-import-ndpp-core" title="Link to this heading">¶</a></h3>
+<p>Python is importing the <code class="docutils literal notranslate"><span class="pre">ndpp</span></code> source directory, in which the C++ core has
+not been built, instead of the installed package. This happens when Python is
+started from the root of the NDPP source code. Run from another directory, or
+use an editable install with <code class="docutils literal notranslate"><span class="pre">-Ceditable.mode=inplace</span></code>, which builds the core
+inside the source tree.</p>
+</section>
+</section>
+<section id="problems-with-the-input">
+<h2><span class="section-number">5.2. </span>Problems with the Input<a class="headerlink" href="#problems-with-the-input" title="Link to this heading">¶</a></h2>
+<p>NDPP checks the input file and the nuclear data it names before it processes
+anything, and reports every problem it finds at once as <code class="docutils literal notranslate"><span class="pre">ndpp:</span> <span class="pre">error:</span></code>
+lines. The messages say what is wrong and, where a name looks misspelled,
+suggest the name that was probably meant. Run <code class="docutils literal notranslate"><span class="pre">ndpp</span> <span class="pre">--check</span></code> on the input
+to see these messages without starting a run. The most common ones are
+described here.</p>
+<section id="no-cross-sections-file-given">
+<h3><span class="section-number">5.2.1. </span>No cross_sections file given<a class="headerlink" href="#no-cross-sections-file-given" title="Link to this heading">¶</a></h3>
+<p>NDPP needs to know where to find the <code class="docutils literal notranslate"><span class="pre">cross_sections.xml</span></code> file that lists
+the nuclear data. Give it with the <code class="docutils literal notranslate"><span class="pre">cross_sections</span></code> key of the input file,
+or set the <span class="target" id="index-0"></span><code class="xref std std-envvar docutils literal notranslate"><span class="pre">OPENMC_CROSS_SECTIONS</span></code> environment variable to its path.
+Setting the variable in your <code class="docutils literal notranslate"><span class="pre">.profile</span></code>, <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> (or equivalent) saves
+giving it in every input.</p>
+</section>
+<section id="a-library-is-not-in-the-cross-sections-file">
+<h3><span class="section-number">5.2.2. </span>A library is not in the cross_sections file<a class="headerlink" href="#a-library-is-not-in-the-cross-sections-file" title="Link to this heading">¶</a></h3>
+<p>Library names must match the names in <code class="docutils literal notranslate"><span class="pre">cross_sections.xml</span></code> exactly,
+including case: <code class="docutils literal notranslate"><span class="pre">U235</span></code> and <code class="docutils literal notranslate"><span class="pre">c_H_in_H2O</span></code>, not <code class="docutils literal notranslate"><span class="pre">U-235</span></code> or <code class="docutils literal notranslate"><span class="pre">h-h2o</span></code>.
+Neutron libraries go in <code class="docutils literal notranslate"><span class="pre">libraries</span></code> and thermal scattering libraries in
+<code class="docutils literal notranslate"><span class="pre">thermal</span></code>; the message says so if one is in the wrong list.</p>
+</section>
+<section id="a-library-has-no-temperature-within-the-tolerance">
+<h3><span class="section-number">5.2.3. </span>A library has no temperature within the tolerance<a class="headerlink" href="#a-library-has-no-temperature-within-the-tolerance" title="Link to this heading">¶</a></h3>
+<p>This warning means that a requested temperature is not in that library (for
+example, 600 K in a library that only has 294 K and 900 K). NDPP skips that
+temperature for that library and goes on. Use <code class="docutils literal notranslate"><span class="pre">temperatures</span> <span class="pre">=</span> <span class="pre">&quot;all&quot;</span></code> to
+process whatever temperatures each library has, set different temperatures
+for one library in a <code class="docutils literal notranslate"><span class="pre">[library.&lt;name&gt;]</span></code> table, or raise
+<code class="docutils literal notranslate"><span class="pre">temperature_tolerance</span></code>.</p>
+</section>
+<section id="the-output-file-was-written-with-different-settings">
+<h3><span class="section-number">5.2.4. </span>The output file was written with different settings<a class="headerlink" href="#the-output-file-was-written-with-different-settings" title="Link to this heading">¶</a></h3>
+<p>By default, NDPP appends to an existing output file, so that a stopped run can
+be resumed. That is only possible if the file was made with the same group
+structure, scattering format and order, and settings, since a file holds one
+set of each. Either write to a new file (<code class="docutils literal notranslate"><span class="pre">[output]</span> <span class="pre">path</span></code>), or replace the
+file with <code class="docutils literal notranslate"><span class="pre">[output]</span> <span class="pre">mode</span> <span class="pre">=</span> <span class="pre">&quot;overwrite&quot;</span></code>.</p>
+</section>
+</section>
+<section id="problems-while-processing">
+<h2><span class="section-number">5.3. </span>Problems While Processing<a class="headerlink" href="#problems-while-processing" title="Link to this heading">¶</a></h2>
+<section id="a-library-cannot-be-processed">
+<h3><span class="section-number">5.3.1. </span>A library cannot be processed<a class="headerlink" href="#a-library-cannot-be-processed" title="Link to this heading">¶</a></h3>
+<p>If a library holds a kind of data that NDPP does not support, the run stops
+with an <code class="docutils literal notranslate"><span class="pre">UnsupportedDataError</span></code> that describes the data; the progress output
+shows which library was being processed. Every
+reaction in the ENDF/B-VII.1 neutron and thermal scattering libraries is
+supported. The libraries processed before the error are already in the output
+file; remove the unsupported library from the input and run it again to
+process the rest.</p>
+</section>
+<section id="processing-is-slow">
+<h3><span class="section-number">5.3.2. </span>Processing is slow<a class="headerlink" href="#processing-is-slow" title="Link to this heading">¶</a></h3>
+<p>Most of the time goes into elastic scattering at low energies, where the
+thermal motion of the target nucleus (the free gas model) is accounted for.
+It takes longest for nuclides whose elastic scattering is strongly
+anisotropic at low energies and for high temperatures, and a complete
+evaluated library can take many hours. Some ways to make a run shorter:</p>
+<ul class="simple">
+<li><p>Process only the libraries and temperatures that are needed.</p></li>
+<li><p>Use all of the processors: <code class="docutils literal notranslate"><span class="pre">[run]</span> <span class="pre">threads</span> <span class="pre">=</span> <span class="pre">&quot;all&quot;</span></code> (the default).</p></li>
+<li><p>Loosen <code class="docutils literal notranslate"><span class="pre">grid_tolerance</span></code>, at the cost of accuracy.</p></li>
+<li><p>Use a lower <code class="docutils literal notranslate"><span class="pre">freegas_cutoff</span></code> (in a <code class="docutils literal notranslate"><span class="pre">[library.&lt;name&gt;]</span></code> table for the slow
+libraries only), if the free gas model is not needed up to 400 kT.</p></li>
+</ul>
+<p>Run with <code class="docutils literal notranslate"><span class="pre">[run]</span> <span class="pre">verbosity</span> <span class="pre">=</span> <span class="pre">2</span></code> to see how long each step of each library
+takes.</p>
+</section>
+<section id="the-progress-output-appears-late-in-a-log-file">
+<h3><span class="section-number">5.3.3. </span>The progress output appears late in a log file<a class="headerlink" href="#the-progress-output-appears-late-in-a-log-file" title="Link to this heading">¶</a></h3>
+<p>NDPP writes each progress line out as soon as it is printed, so the output of
+<code class="docutils literal notranslate"><span class="pre">nohup</span> <span class="pre">ndpp</span> <span class="pre">ndpp.toml</span> <span class="pre">&gt;</span> <span class="pre">ndpp.log</span> <span class="pre">2&gt;&amp;1</span> <span class="pre">&amp;</span></code> appears in <code class="docutils literal notranslate"><span class="pre">ndpp.log</span></code> at once.
+At the default verbosity, a line is printed only when a library starts and
+when it is written, and one library can take a long time; use
+<code class="docutils literal notranslate"><span class="pre">verbosity</span> <span class="pre">=</span> <span class="pre">2</span></code> to see each step.</p>
+</section>
+</section>
+<section id="getting-help">
+<h2><span class="section-number">5.4. </span>Getting Help<a class="headerlink" href="#getting-help" title="Link to this heading">¶</a></h2>
+<p>If you are still stuck, or think you have found a bug, open an issue on the
+NDPP <a class="reference external" href="https://github.com/ndpp/ndpp/issues">GitHub repository</a> with the input file, the full output, and the
+versions of NDPP, OpenMC’s Python package and Python.</p>
+</section>
+</section>
 
 
+            <div class="clearer"></div>
           </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/ndpp_small.png" alt="Logo of NDPP"/>
+            </a></p>
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">5. Troubleshooting</a><ul>
+<li><a class="reference internal" href="#installation-problems">5.1. Installation Problems</a><ul>
+<li><a class="reference internal" href="#no-matching-distribution-found-for-openmc">5.1.1. No matching distribution found for openmc</a></li>
+<li><a class="reference internal" href="#the-c-core-does-not-compile">5.1.2. The C++ core does not compile</a></li>
+<li><a class="reference internal" href="#ndpp-runs-on-one-thread-only">5.1.3. NDPP runs on one thread only</a></li>
+<li><a class="reference internal" href="#python-cannot-import-ndpp-core">5.1.4. Python cannot import ndpp._core</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#problems-with-the-input">5.2. Problems with the Input</a><ul>
+<li><a class="reference internal" href="#no-cross-sections-file-given">5.2.1. No cross_sections file given</a></li>
+<li><a class="reference internal" href="#a-library-is-not-in-the-cross-sections-file">5.2.2. A library is not in the cross_sections file</a></li>
+<li><a class="reference internal" href="#a-library-has-no-temperature-within-the-tolerance">5.2.3. A library has no temperature within the tolerance</a></li>
+<li><a class="reference internal" href="#the-output-file-was-written-with-different-settings">5.2.4. The output file was written with different settings</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#problems-while-processing">5.3. Problems While Processing</a><ul>
+<li><a class="reference internal" href="#a-library-cannot-be-processed">5.3.1. A library cannot be processed</a></li>
+<li><a class="reference internal" href="#processing-is-slow">5.3.2. Processing is slow</a></li>
+<li><a class="reference internal" href="#the-progress-output-appears-late-in-a-log-file">5.3.3. The progress output appears late in a log file</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#getting-help">5.4. Getting Help</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="utilities.html"
+                          title="previous chapter"><span class="section-number">4. </span>Using NDPP from Python</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="../methods/index.html"
+                          title="next chapter">Theory and Methodology</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/usersguide/troubleshoot.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -179,16 +246,17 @@ setting the <span class="target" id="index-2"></span><tt class="xref std std-env
           <a href="../methods/index.html" title="Theory and Methodology"
              >next</a> |</li>
         <li class="right" >
-          <a href="utilities.html" title="3. NDPP Utilities"
+          <a href="utilities.html" title="4. Using NDPP from Python"
              >previous</a> |</li>
-        <li><a href="../index.html">NDPP Documentation</a> &raquo;</li>
-          <li><a href="index.html" >User&#8217;s Guide</a> &raquo;</li> 
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >User’s Guide</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">5. </span>Troubleshooting</a></li> 
       </ul>
     </div>
 
-    <div class="footer">
-        &copy; Copyright 2013-2014, Adam G Nelson and Contributors.
-      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.2.2.
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2013-2026, Adam G Nelson and Contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
 <script type="text/javascript">
 

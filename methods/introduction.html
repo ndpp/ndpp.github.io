@@ -1,35 +1,23 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>1. Introduction &mdash; NDPP Documentation</title>
-    
-    <link rel="stylesheet" href="../_static/sphinxdoc.css" type="text/css" />
-    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.0',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../_static/jquery.js"></script>
-    <script type="text/javascript" src="../_static/underscore.js"></script>
-    <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="NDPP Documentation" href="../index.html" />
-    <link rel="up" title="Theory and Methodology" href="index.html" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1. Introduction &#8212; NDPP Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <script src="../_static/documentation_options.js?v=25d36582"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="2. Cross Section Representation" href="cross_sections.html" />
     <link rel="prev" title="Theory and Methodology" href="index.html" /> 
-  </head>
-  <body>
-    <div class="related">
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -41,146 +29,243 @@
         <li class="right" >
           <a href="index.html" title="Theory and Methodology"
              accesskey="P">previous</a> |</li>
-        <li><a href="../index.html">NDPP Documentation</a> &raquo;</li>
-          <li><a href="index.html" accesskey="U">Theory and Methodology</a> &raquo;</li> 
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">1. </span>Introduction</a></li> 
       </ul>
-    </div>
-      <div class="sphinxsidebar">
-        <div class="sphinxsidebarwrapper">
-            <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/ndpp_small.png" alt="Logo"/>
-            </a></p>
-  <h3><a href="../index.html">Table Of Contents</a></h3>
-  <ul>
-<li><a class="reference internal" href="#">1. Introduction</a><ul>
-<li><a class="reference internal" href="#overview-of-program-flow">1.1. Overview of Program Flow</a></li>
-</ul>
-</li>
-</ul>
-
-  <h4>Previous topic</h4>
-  <p class="topless"><a href="index.html"
-                        title="previous chapter">Theory and Methodology</a></p>
-  <h4>Next topic</h4>
-  <p class="topless"><a href="cross_sections.html"
-                        title="next chapter">2. Cross Section Representation</a></p>
-  <h3>This Page</h3>
-  <ul class="this-page-menu">
-    <li><a href="../_sources/methods/introduction.txt"
-           rel="nofollow">Show Source</a></li>
-  </ul>
-<div id="searchbox" style="display: none">
-  <h3>Quick search</h3>
-    <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" />
-      <input type="submit" value="Go" />
-      <input type="hidden" name="check_keywords" value="yes" />
-      <input type="hidden" name="area" value="default" />
-    </form>
-    <p class="searchtip" style="font-size: 90%">
-    Enter search terms or a module, class or function name.
-    </p>
-</div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
-        </div>
-      </div>
+    </div>  
 
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
-          <div class="body">
+          <div class="body" role="main">
             
-  <div class="section" id="introduction">
-<span id="methods-introduction"></span><h1>1. Introduction<a class="headerlink" href="#introduction" title="Permalink to this headline">¶</a></h1>
-<p><a class="reference external" href="http://en.wikipedia.org/wiki/Monte_Carlo_method">Monte Carlo</a> tallies are multi-variate functions integrated over some portion
-of phase-space.  The variables of these functions for neutron simulation include
-the neutron&#8217;s incoming and outgoing energies (<img class="math" src="../_images/math/fdbdb6243522f89db716f229b94be1c028a97b8a.png" alt="E'"/> and
-<img class="math" src="../_images/math/cfd13a0f26eb7ef0093319a7669da7dd3771dbac.png" alt="E"/>, respectively), direction of motion and change in angle
-(<img class="math" src="../_images/math/b39932b8cbb311eeee9815738f6be3757737b2ff.png" alt="\Omega"/> and <img class="math" src="../_images/math/126e84ba38f7dece5f0ad64e929b9588b20f6440.png" alt="\mu"/>, respectively), and space (<img class="math" src="../_images/math/7c345e599060f3e52c048d5c559a7f851bba7605.png" alt="\vec{r}"/>).
-In an analog tally, each of these dimensions must be adequately represented by
-the sample population. In a production environment it can become prohibitively
-costly to perform this tallying to a sufficient degree of convergence.  The
-prime example of this is tallying multi-group scattering moments in a system
-with anisotropic scattering. The analog Monte Carlo estimator for multi-group
-scattering moments is:</p>
-<div class="math">
-<p><img src="../_images/math/bf20a08120111c3feefae8e6d9435fdfda6d5c16.png" alt="\Sigma_{s,l,g' \rightarrow g,i}\ =\ {\sum\limits_n\:\sum\limits_{MT}\:
-\int\limits_{V_i} \int\limits_{E_{g'}}^{E_{g'-1}}\int\limits_{E_{g}}^{E_{g-1}}
-\int\limits_{-1}^{1} \:N_{n,i}\:\sigma_{s,n,MT}(E')\:f_{n,MT}(E',E,\mu)\:
-P_l(\mu)\:\phi(\vec{r},E')\:d\mu\:dE\:dE'\:dr^3
-\over{\int\limits_{V_i}\int\limits_{E_{g'}}^{E_{g'-1}}\:\phi(\vec{r},E')\:
-dE'\:dr^3}}"/></p>
-</div><p>where <img class="math" src="../_images/math/d99efde75c84ef402a92cd4497530d2366fb112f.png" alt="l"/> is the Legendre-moment order, <img class="math" src="../_images/math/77ea69585373a2a91cba61906df6c6ae76dadc80.png" alt="g'"/> and <img class="math" src="../_images/math/67f4714f065d485540ad40829e0717bf75e9dd85.png" alt="g"/> are the
-incoming and outgoing energy groups, <img class="math" src="../_images/math/413f8a8e40062a9090d9d50b88bc7b551b314c26.png" alt="n"/> and <img class="math" src="../_images/math/b23fd097196da132bfccfaa5980c954995a00d08.png" alt="MT"/> are the nuclide
-and reaction channels, and <img class="math" src="../_images/math/a581f053bbfa5115f42c13094857cdd12a37ec49.png" alt="i"/> is the volumetric region of interest.</p>
-<p>However, for certain tallies some of these variables are actually dependent
-variables and the function relating the variables is known from the nuclear data
-present in the continuous-energy ACE file.  In the above example of multi-group
-scattering moments, the <img class="math" src="../_images/math/f15b28cde718abb61cad1dca635bfad7d86029dc.png" alt="f_{n,MT}(E',E,\mu)"/> is tabulated in the ACE file
-as a function of the incoming energy, <img class="math" src="../_images/math/fdbdb6243522f89db716f229b94be1c028a97b8a.png" alt="E'"/>. If this continuous functional
-form is tallied instead of a discrete event (like with an analog estimator), the
-tallies&#8217; rate of convergence will increased, as discussed in <a class="reference external" href="AdamG.NelsonandWilliamR.Martin,&quot;ImprovedConvergenceofMonteCarloGeneratedMulti-GroupScatteringMoments,&quot;*Proc.Int.Conf.MathematicsandComputationalMethodsAppliedtoNuclearScienceandEngineering*,SunValley,Idaho,May5--9(2013).">Moment Tally</a>.</p>
-<p>However, these functions exist in various, non-concise forms within the ACE
-data.  To convert these functions to a consistent and concise format such as
-functional expansion moments as the neutron tracking takes place would be
-quite costly, outweighing any increase in convergence rate by the method.</p>
-<p>The Nuclear Data PreProcessor (NDPP) solves this problem by converting all the
-various forms of these functions for each nuclide in to a single format for each
-tally type as a function of <img class="math" src="../_images/math/fdbdb6243522f89db716f229b94be1c028a97b8a.png" alt="E'"/>.  The integration over outgoing energies
-is also performed, further lessening the dimensionality which must be resolved
-statistically.</p>
-<p>If a Monte Carlo code takes advantage of the pre-processing performed by NDPP,
-the analog Monte Carlo estimator above is reduced to:</p>
-<div class="math">
-<p><img src="../_images/math/3389a29ca06cee51cb544861cacf6d6d4467e43d.png" alt="\Sigma_{s,E' \rightarrow g,i}(E',\mu)\ =\ \sum\limits_n\:\sum\limits_{MT}
-\int\limits_{E_{g}}^{E_{g-1}}N_{n,i}\:\sigma_{s,n,MT}(E')\:
-f_{n,MT}(E',E,\mu)dE"/></p>
-</div><p>where <img class="math" src="../_images/math/1aaa6e57e86b8bf6551f58f4db9062ee1f2cbd94.png" alt="\int\limits_{E_{g}}^{E_{g-1}}f_{n,MT}(E',E,\mu)dE"/> is the term
-provided (as) a function of <img class="math" src="../_images/math/fdbdb6243522f89db716f229b94be1c028a97b8a.png" alt="E'"/>) by NDPP.</p>
-<p>NDPP currently only provides the values shown above for the scattering angular
-distribution and provides pre-integrated values of <img class="math" src="../_images/math/53a6d17e8c9a67f8cb9eb5239f0d859db87fe1e2.png" alt="\chi_g"/>.</p>
-<div class="section" id="overview-of-program-flow">
-<h2>1.1. Overview of Program Flow<a class="headerlink" href="#overview-of-program-flow" title="Permalink to this headline">¶</a></h2>
+  <section id="introduction">
+<span id="methods-introduction"></span><h1><span class="section-number">1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h1>
+<p>A Monte Carlo transport code can estimate multi-group cross sections, such as
+the scattering moment matrices and fission spectra a deterministic code needs,
+by tallying neutron interactions as they are simulated. The quantities that
+depend on what leaves a collision are the hardest to converge. The analog
+estimator of the group-to-group scattering moments of order <span class="math notranslate nohighlight">\(l\)</span> in a
+region <span class="math notranslate nohighlight">\(V\)</span>, for example, is</p>
+<div class="math notranslate nohighlight" id="equation-analog-moments">
+<span class="eqno">(1)<a class="headerlink" href="#equation-analog-moments" title="Link to this equation">¶</a></span>\[\Sigma_{s,l,g' \rightarrow g} = \frac{\displaystyle \int_V dV
+\int_{E_{g'-1}}^{E_{g'}} dE \sum_{n} \sum_{r} N_n \sigma_{n,r}(E)
+\int_{E_{g-1}}^{E_g} dE' \int_{-1}^{1} d\mu \, \nu_{n,r}(E)
+f_{n,r}(E \rightarrow E', \mu) P_l(\mu) \, \phi(\mathbf{r}, E)}
+{\displaystyle \int_V dV \int_{E_{g'-1}}^{E_{g'}} dE \, \phi(\mathbf{r},
+E)}\]</div>
+<p>where <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(E'\)</span> are the incoming and outgoing neutron energies,
+<span class="math notranslate nohighlight">\(\mu\)</span> is the cosine of the scattering angle in the laboratory frame,
+<span class="math notranslate nohighlight">\(n\)</span> runs over the nuclides of the region with number densities
+<span class="math notranslate nohighlight">\(N_n\)</span>, <span class="math notranslate nohighlight">\(r\)</span> over their scattering reactions with cross sections
+<span class="math notranslate nohighlight">\(\sigma_{n,r}\)</span>, neutron yields <span class="math notranslate nohighlight">\(\nu_{n,r}\)</span>, and secondary energy
+and angle distributions <span class="math notranslate nohighlight">\(f_{n,r}\)</span>, and <span class="math notranslate nohighlight">\(P_l\)</span> is the Legendre
+polynomial of order <span class="math notranslate nohighlight">\(l\)</span>. An analog estimator samples every one of these
+variables: a collision only scores when the outgoing neutron lands in group
+<span class="math notranslate nohighlight">\(g\)</span>, and then with the Legendre polynomial of the cosine it happened to
+take. With many groups and anisotropic scattering, most collisions score to
+few entries of the matrix, and the variance of the higher moments converges
+slowly.</p>
+<p>The integrals over <span class="math notranslate nohighlight">\(E'\)</span> and <span class="math notranslate nohighlight">\(\mu\)</span> in <a class="reference internal" href="#equation-analog-moments">(1)</a> need not
+be sampled, since <span class="math notranslate nohighlight">\(f_{n,r}\)</span> is known from the evaluated nuclear data.
+If, at every collision, the tally scores the integral of the distribution over
+the outgoing group and the Legendre polynomial instead of the outcome of one
+sampled event, every collision contributes to every outgoing group it can
+reach, and the moments converge much faster <a class="reference internal" href="#nelson2013" id="id1"><span>[Nelson2013]</span></a>. Evaluating those
+integrals during the simulation would be far too costly, however: the
+secondary distributions come in a dozen forms (tabulated or analytic,
+correlated or not, in the laboratory or the center-of-mass frame), and each
+must be integrated over every outgoing group at every collision.</p>
+<p>The Nuclear Data Pre-Processor (NDPP) moves this work out of the transport
+code. For each nuclide and temperature it integrates the secondary
+distributions over the outgoing groups once, as functions of the incoming
+energy, and writes them as tables that the transport code interpolates at
+each collision. The estimator of <a class="reference internal" href="#equation-analog-moments">(1)</a> then reduces to
+scoring, at each collision or along each track, the product of the cross
+section and the pre-integrated matrix row at the particle’s energy:</p>
+<div class="math notranslate nohighlight" id="equation-ndpp-estimator">
+<span class="eqno">(2)<a class="headerlink" href="#equation-ndpp-estimator" title="Link to this equation">¶</a></span>\[\Sigma_{s,l,E \rightarrow g} = \sum_n \sum_r N_n \sigma_{n,r}(E)
+\nu_{n,r}(E) \, S_{n,r,l,g}(E),\]</div>
+<p>where <span class="math notranslate nohighlight">\(S_{n,r,l,g}(E)\)</span> is the quantity NDPP provides.</p>
+<section id="notation">
+<h2><span class="section-number">1.1. </span>Notation<a class="headerlink" href="#notation" title="Link to this heading">¶</a></h2>
+<p>The rest of this manual uses the following conventions.</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(E\)</span> is the incoming neutron energy and <span class="math notranslate nohighlight">\(E'\)</span> the outgoing
+neutron energy, both in the laboratory frame and in eV.</p></li>
+<li><p>The outgoing groups are bounded by energies <span class="math notranslate nohighlight">\(E_0 &lt; E_1 &lt; \dots &lt;
+E_G\)</span>, the <code class="docutils literal notranslate"><span class="pre">groups</span></code> of the input, and group <span class="math notranslate nohighlight">\(g\)</span> is the interval
+<span class="math notranslate nohighlight">\([E_{g-1}, E_g]\)</span>. Group 1 is the lowest energy group, as in the
+output file.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mu\)</span> is the cosine of the angle between the incoming and outgoing
+directions in the laboratory frame. Quantities in the center-of-mass frame
+carry the subscript <span class="math notranslate nohighlight">\(cm\)</span>: <span class="math notranslate nohighlight">\(E'_{cm}\)</span> and <span class="math notranslate nohighlight">\(\mu_{cm}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(A\)</span> is the atomic weight ratio of the target (its mass in neutron
+masses), and <span class="math notranslate nohighlight">\(kT\)</span> its temperature in eV.</p></li>
+<li><p><span class="math notranslate nohighlight">\(f(E \rightarrow E', \mu)\)</span> is a secondary distribution normalized so
+that its integral over all <span class="math notranslate nohighlight">\(E'\)</span> and <span class="math notranslate nohighlight">\(\mu\)</span> is one.</p></li>
+</ul>
+</section>
+<section id="quantities-computed-by-ndpp">
+<h2><span class="section-number">1.2. </span>Quantities Computed by NDPP<a class="headerlink" href="#quantities-computed-by-ndpp" title="Link to this heading">¶</a></h2>
+<p>For a distribution <span class="math notranslate nohighlight">\(f\)</span>, NDPP computes either the Legendre moments of
+each outgoing group,</p>
+<div class="math notranslate nohighlight" id="equation-legendre-moments">
+<span class="eqno">(3)<a class="headerlink" href="#equation-legendre-moments" title="Link to this equation">¶</a></span>\[S_{l,g}(E) = \int_{E_{g-1}}^{E_g} dE' \int_{-1}^{1} d\mu \, P_l(\mu)
+f(E \rightarrow E', \mu), \qquad l = 0, 1, \dots, L,\]</div>
+<p>or, for the histogram representation, the probabilities of <span class="math notranslate nohighlight">\(K\)</span>
+equal-width bins in the laboratory cosine,
+<span class="math notranslate nohighlight">\(\mu_k = -1 + 2k/K\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-histogram-bins">
+<span class="eqno">(4)<a class="headerlink" href="#equation-histogram-bins" title="Link to this equation">¶</a></span>\[H_{k,g}(E) = \int_{E_{g-1}}^{E_g} dE' \int_{\mu_{k-1}}^{\mu_k} d\mu \,
+f(E \rightarrow E', \mu), \qquad k = 1, \dots, K.\]</div>
+<p>The order <span class="math notranslate nohighlight">\(L\)</span> (at most 10) or the number of bins <span class="math notranslate nohighlight">\(K\)</span> (at most 32)
+is the <code class="docutils literal notranslate"><span class="pre">order</span></code> of the input. Both representations are discussed in
+<a class="reference internal" href="angular.html#methods-angular"><span class="std std-ref">Angular Representation</span></a>. From these, NDPP builds the following tables for each
+library, each a function of <span class="math notranslate nohighlight">\(E\)</span>:</p>
+<dl class="simple">
+<dt>Elastic scattering</dt><dd><p><span class="math notranslate nohighlight">\(S_{l,g}(E)\)</span> or <span class="math notranslate nohighlight">\(H_{k,g}(E)\)</span> of elastic scattering (MT 2) at
+each temperature, normalized so that the <span class="math notranslate nohighlight">\(P_0\)</span> moments (or all
+bins) sum to one over the outgoing groups. Below the free gas cutoff, the
+distribution includes the thermal motion of the target
+(<a class="reference internal" href="free_gas.html#methods-free-gas"><span class="std std-ref">Free Gas Elastic Scattering</span></a>); above it, the target is at rest
+(<a class="reference internal" href="two_body.html#methods-two-body"><span class="std std-ref">Two-Body Scattering, Target at Rest</span></a>). For a thermal scattering library, this table
+holds all of its scattering, elastic and inelastic
+(<a class="reference internal" href="thermal.html#methods-thermal"><span class="std std-ref">Thermal Scattering</span></a>).</p>
+</dd>
+<dt>Inelastic scattering</dt><dd><p>The sum over the non-elastic, non-fission reactions <span class="math notranslate nohighlight">\(r\)</span> that emit
+prompt neutrons (the discrete inelastic levels and the continuum,
+<span class="math notranslate nohighlight">\((n,xn)\)</span>, and reactions such as <span class="math notranslate nohighlight">\((n,n'\alpha)\)</span>) of the cross
+section times the moments of each, <span class="math notranslate nohighlight">\(\sum_r \sigma_r(E) S_{r,l,g}(E)\)</span>, so that the
+<span class="math notranslate nohighlight">\(P_0\)</span> moments sum to the total inelastic cross section. These
+reactions do not depend on temperature.</p>
+</dd>
+<dt>Nu-inelastic scattering</dt><dd><p>The same sum with each reaction also weighted by its neutron yield,
+<span class="math notranslate nohighlight">\(\sum_r \sigma_r(E) \nu_r(E) S_{r,l,g}(E)\)</span>, so that an
+<span class="math notranslate nohighlight">\((n,2n)\)</span> reaction counts twice. This is the matrix used for
+transport.</p>
+</dd>
+<dt>Fission spectra</dt><dd><p>For fissionable nuclides, the total, prompt, and delayed (one per
+precursor group) fission neutron spectra, integrated over each outgoing
+group and normalized to one (<a class="reference internal" href="chi.html#methods-chi"><span class="std std-ref">Fission Spectra</span></a>).</p>
+</dd>
+</dl>
+<p>Each of these tables is computed on its own grid of incoming energies, chosen
+so that linear interpolation between the grid points reproduces the
+integrals to within <code class="docutils literal notranslate"><span class="pre">grid_tolerance</span></code> (<a class="reference internal" href="energy_grid.html#methods-energy-grid"><span class="std std-ref">Incoming Energy Grids</span></a>).</p>
+</section>
+<section id="overview-of-program-flow">
+<h2><span class="section-number">1.3. </span>Overview of Program Flow<a class="headerlink" href="#overview-of-program-flow" title="Link to this heading">¶</a></h2>
 <p>To provide the pre-integrated nuclear data to a Monte Carlo code, NDPP performs
 the following steps:</p>
-<p>1. Read input files to determine the user&#8217;s desired putput format, energy
-group structure, representation of angular data, and a list of
-libraries/nuclides/temperatures to perform the pre-processing for.</p>
-<p>2. NDPP will then perform the following for each library/nuclide/temperature
-requested by the user:</p>
-<blockquote>
-<div><p>2.a. Read the ACE-formatted nuclear data in to memory.</p>
-<p>2.b. Write the header information for the pre-processed data library to be
-output from NDPP.</p>
-<p>2.c. For each scattering reaction type, step through each of the incoming
-energies and perform the following:</p>
-<blockquote>
-<div><p>2.c.1. Determine the angular distribution boundaries corresponding
-to the energy group structure requested.</p>
-<p>2.c.2. Perform integration over the outgoing energy and angle
-dimensions to generate Legendre moments or tabular bins as
-requested.</p>
-</div></blockquote>
-<p>2.d. Combine all the reaction type&#8217;s data on to a unionized incoming energy
-grid.</p>
-<p>2.e. Perform optional energy grid thinning.</p>
-<p>2.f. Write the scattering data to the output library.</p>
-<p>2.g. Perform steps similar to 2.c to 2.f but for the fission neutron
-outgoing energy distribution, <img class="math" src="../_images/math/f632c791f693410fc1bf07ad7cb02c6fcfef9aed.png" alt="\chi"/>.</p>
-</div></blockquote>
-<ol class="arabic simple" start="3">
-<li>Print NDPP summary output data for the user&#8217;s information.</li>
+<ol class="arabic simple">
+<li><p>Read the input file, which gives the libraries and temperatures to process,
+the outgoing energy group structure, and the representation of the angular
+data (Legendre moments or cosine bins). Check it, the nuclear data it names,
+and the output file, and stop if there are any problems.</p></li>
+<li><p>For each library:</p>
+<ol class="loweralpha simple">
+<li><p>Read the nuclear data with the OpenMC Python API.</p></li>
+<li><p>For each kind of data (inelastic scattering once, since it does not
+depend on temperature; then elastic scattering and fission spectra, or
+thermal scattering, at each temperature):</p>
+<ol class="lowerroman simple">
+<li><p>For each reaction, start from a coarse grid of incoming energies and
+compute, at each one, the outgoing group-to-group matrix: the
+integral of the secondary energy and angle distribution over each
+outgoing group, as Legendre moments or cosine bins.</p></li>
+<li><p>Add incoming energies between neighboring points wherever linear
+interpolation between them does not reproduce the matrix computed
+at the midpoint to within the tolerance.</p></li>
+<li><p>Combine the reactions on the union of their grids, weighted by
+their cross sections, and remove the points that linear
+interpolation reproduces to within the tolerance.</p></li>
 </ol>
+</li>
+<li><p>Write the library’s results to the output file.</p></li>
+</ol>
+</li>
+</ol>
+<p>All of step 2b is done by NDPP’s C++ core, in parallel over incoming energies.</p>
+<p>The chapters that follow describe, in turn, the nuclear data NDPP reads
+(<a class="reference internal" href="cross_sections.html#methods-cross-sections"><span class="std std-ref">Cross Section Representation</span></a>), how the angular dependence is represented
+(<a class="reference internal" href="angular.html#methods-angular"><span class="std std-ref">Angular Representation</span></a>), how a distribution is formed at an incoming energy
+between its tabulated ones (<a class="reference internal" href="interpolation.html#methods-interpolation"><span class="std std-ref">Distributions at an Incoming Energy</span></a>), the integration of
+each kind of distribution (<a class="reference internal" href="two_body.html#methods-two-body"><span class="std std-ref">Two-Body Scattering, Target at Rest</span></a>, <a class="reference internal" href="free_gas.html#methods-free-gas"><span class="std std-ref">Free Gas Elastic Scattering</span></a>,
+<a class="reference internal" href="continuum.html#methods-continuum"><span class="std std-ref">Continuum Energy-Angle Distributions</span></a> and <a class="reference internal" href="thermal.html#methods-thermal"><span class="std std-ref">Thermal Scattering</span></a>), the fission spectra
+(<a class="reference internal" href="chi.html#methods-chi"><span class="std std-ref">Fission Spectra</span></a>), and the construction of the incoming energy grids
+(<a class="reference internal" href="energy_grid.html#methods-energy-grid"><span class="std std-ref">Incoming Energy Grids</span></a>).</p>
+</section>
+<section id="references">
+<h2><span class="section-number">1.4. </span>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<div role="list" class="citation-list">
+<div class="citation" id="nelson2013" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">Nelson2013</a><span class="fn-bracket">]</span></span>
+<p>Adam G. Nelson and William R. Martin, “Improved Convergence of
+Monte Carlo Generated Multi-Group Scattering Moments,” <em>Proc. Int. Conf.
+Mathematics and Computational Methods Applied to Nuclear Science and
+Engineering</em>, Sun Valley, Idaho, May 5–9 (2013).</p>
 </div>
 </div>
+</section>
+</section>
 
 
+            <div class="clearer"></div>
           </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/ndpp_small.png" alt="Logo of NDPP"/>
+            </a></p>
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">1. Introduction</a><ul>
+<li><a class="reference internal" href="#notation">1.1. Notation</a></li>
+<li><a class="reference internal" href="#quantities-computed-by-ndpp">1.2. Quantities Computed by NDPP</a></li>
+<li><a class="reference internal" href="#overview-of-program-flow">1.3. Overview of Program Flow</a></li>
+<li><a class="reference internal" href="#references">1.4. References</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="index.html"
+                          title="previous chapter">Theory and Methodology</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="cross_sections.html"
+                          title="next chapter"><span class="section-number">2. </span>Cross Section Representation</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/methods/introduction.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -192,14 +277,15 @@ outgoing energy distribution, <img class="math" src="../_images/math/f632c791f69
         <li class="right" >
           <a href="index.html" title="Theory and Methodology"
              >previous</a> |</li>
-        <li><a href="../index.html">NDPP Documentation</a> &raquo;</li>
-          <li><a href="index.html" >Theory and Methodology</a> &raquo;</li> 
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">1. </span>Introduction</a></li> 
       </ul>
     </div>
 
-    <div class="footer">
-        &copy; Copyright 2013-2014, Adam G Nelson and Contributors.
-      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.2.2.
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2013-2026, Adam G Nelson and Contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
 <script type="text/javascript">
 

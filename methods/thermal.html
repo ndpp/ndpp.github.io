@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8. Thermal Scattering &#8212; NDPP Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <script src="../_static/documentation_options.js?v=25d36582"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="9. Fission Spectra" href="chi.html" />
+    <link rel="prev" title="7. Continuum Energy-Angle Distributions" href="continuum.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="chi.html" title="9. Fission Spectra"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="continuum.html" title="7. Continuum Energy-Angle Distributions"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">8. </span>Thermal Scattering</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="thermal-scattering">
+<span id="methods-thermal"></span><h1><span class="section-number">8. </span>Thermal Scattering<a class="headerlink" href="#thermal-scattering" title="Link to this heading">¶</a></h1>
+<p>Below a few eV, neutrons scattering from nuclei bound in a molecule or a
+crystal exchange energy with the vibrations and rotations of the material,
+and the free gas model of <a class="reference internal" href="free_gas.html#methods-free-gas"><span class="std std-ref">Free Gas Elastic Scattering</span></a> no longer describes them.
+Thermal scattering libraries describe this scattering with the scattering
+law <span class="math notranslate nohighlight">\(S(\alpha, \beta, T)\)</span>, processed into the cross sections and
+secondary distributions of up to three components:</p>
+<ul class="simple">
+<li><p>coherent elastic scattering, from the Bragg planes of a crystal;</p></li>
+<li><p>incoherent elastic scattering, from hydrogen in solids such as polyethylene
+and zirconium hydride;</p></li>
+<li><p>incoherent inelastic scattering, which every library has.</p></li>
+</ul>
+<p>NDPP processes a thermal scattering library at each requested temperature
+into a single table, written as the library’s elastic data
+(<a class="reference internal" href="../usersguide/output.html#usersguide-output"><span class="std std-ref">The Output File Format</span></a>): the sum of the components, each weighted by its
+cross section, normalized at each incoming energy so that the <span class="math notranslate nohighlight">\(P_0\)</span>
+moments (or all bins) sum to one over the outgoing groups. The incoming
+energies run up to the top of the library’s data: the larger of its highest
+energy (above which a transport code does not use the library) and the end of
+its tabulated cross sections, or the top of the group structure if that is
+lower. The elastic components contribute only up to the highest energy of the
+library.</p>
+<section id="coherent-elastic-scattering">
+<h2><span class="section-number">8.1. </span>Coherent Elastic Scattering<a class="headerlink" href="#coherent-elastic-scattering" title="Link to this heading">¶</a></h2>
+<p>Coherent elastic scattering changes the direction of the neutron but not its
+energy, so it lands entirely in the outgoing group that holds <span class="math notranslate nohighlight">\(E\)</span> (the
+lower one if <span class="math notranslate nohighlight">\(E\)</span> is a group boundary). Each Bragg edge <span class="math notranslate nohighlight">\(E_i\)</span>
+below <span class="math notranslate nohighlight">\(E\)</span> scatters the neutron to the single laboratory cosine</p>
+<div class="math notranslate nohighlight" id="equation-bragg-cosine">
+<span class="eqno">(1)<a class="headerlink" href="#equation-bragg-cosine" title="Link to this equation">¶</a></span>\[\mu_i = 1 - \frac{2 E_i}{E},\]</div>
+<p>with a cross section <span class="math notranslate nohighlight">\(s_i / E\)</span>, where <span class="math notranslate nohighlight">\(s_i\)</span> is the structure
+factor of the edge (the difference of the cumulative structure factors of the
+library). The cross section-weighted moments of the component are therefore</p>
+<div class="math notranslate nohighlight" id="equation-coherent-moments">
+<span class="eqno">(2)<a class="headerlink" href="#equation-coherent-moments" title="Link to this equation">¶</a></span>\[\sigma S_{l}(E) = \sum_{E_i &lt; E} \frac{s_i}{E} P_l(\mu_i),\]</div>
+<p>and, for the histogram representation, each edge adds <span class="math notranslate nohighlight">\(s_i / E\)</span> to the
+bin that holds <span class="math notranslate nohighlight">\(\mu_i\)</span>.</p>
+</section>
+<section id="incoherent-elastic-scattering">
+<h2><span class="section-number">8.2. </span>Incoherent Elastic Scattering<a class="headerlink" href="#incoherent-elastic-scattering" title="Link to this heading">¶</a></h2>
+<p>Incoherent elastic scattering also keeps the neutron’s energy. Its cosine
+distribution, with the Debye-Waller integral <span class="math notranslate nohighlight">\(W\)</span>, is</p>
+<div class="math notranslate nohighlight" id="equation-incoherent-elastic">
+<span class="eqno">(3)<a class="headerlink" href="#equation-incoherent-elastic" title="Link to this equation">¶</a></span>\[p(\mu) = \frac{c \, e^{-c (1 - \mu)}}{1 - e^{-2c}}, \qquad c = 2 E W,\]</div>
+<p>and its cross section is either tabulated or given by the bound cross section
+<span class="math notranslate nohighlight">\(\sigma_b\)</span> as</p>
+<div class="math notranslate nohighlight" id="equation-incoherent-elastic-xs">
+<span class="eqno">(4)<a class="headerlink" href="#equation-incoherent-elastic-xs" title="Link to this equation">¶</a></span>\[\sigma(E) = \frac{\sigma_b}{2} \frac{1 - e^{-4 E W}}{2 E W}.\]</div>
+<p>NDPP computes the Legendre moments of <a class="reference internal" href="#equation-incoherent-elastic">(3)</a> with a
+64-point Gauss-Legendre rule and the bin probabilities exactly, from the
+integral of the exponential. Some libraries give the incoherent elastic
+cosines instead as equally probable discrete cosines at each tabulated
+incoming energy; NDPP interpolates each cosine linearly in <span class="math notranslate nohighlight">\(E\)</span> between
+the tabulated energies and adds the moments (or the bins) of the resulting
+cosines, each with probability <span class="math notranslate nohighlight">\(1/N_\mu\)</span>.</p>
+</section>
+<section id="incoherent-inelastic-scattering">
+<h2><span class="section-number">8.3. </span>Incoherent Inelastic Scattering<a class="headerlink" href="#incoherent-inelastic-scattering" title="Link to this heading">¶</a></h2>
+<p>Inelastic thermal scattering is given in one of two forms.</p>
+<section id="discrete-form">
+<h3><span class="section-number">8.3.1. </span>Discrete Form<a class="headerlink" href="#discrete-form" title="Link to this heading">¶</a></h3>
+<p>At each tabulated incoming energy, the discrete form gives <span class="math notranslate nohighlight">\(N_E\)</span>
+outgoing energies, each with <span class="math notranslate nohighlight">\(N_\mu\)</span> equally probable cosines. The
+outgoing energies are equally probable, unless the data are <em>skewed</em>, in
+which case the first and last two have the relative weights 0.1 and 0.4
+against 1 for the others. At an incoming energy between two tabulated ones,
+NDPP interpolates each outgoing energy and each cosine linearly in <span class="math notranslate nohighlight">\(E\)</span>,
+as a Monte Carlo code that samples these data does, and adds each
+outgoing energy’s weight, times the cross section, to the Legendre moments
+of each of its cosines (or to the bins of its cosines) in its outgoing group.
+Outgoing energies outside the group structure are dropped.</p>
+</section>
+<section id="continuous-form">
+<h3><span class="section-number">8.3.2. </span>Continuous Form<a class="headerlink" href="#continuous-form" title="Link to this heading">¶</a></h3>
+<p>The continuous form is a correlated energy-angle distribution in the
+laboratory frame, with an outgoing energy distribution at each tabulated
+incoming energy and a set of discrete cosines at each of its outgoing
+energies. NDPP integrates each tabulated incoming energy once, as described
+in <a class="reference internal" href="continuum.html#methods-continuum"><span class="std std-ref">Continuum Energy-Angle Distributions</span></a>, and normalizes the result. Between the tabulated
+incoming energies, it uses the results of the nearest table (the default,
+which is how a Monte Carlo code samples these data) or interpolates linearly
+between the two tables on either side, as the <code class="docutils literal notranslate"><span class="pre">thermal_interpolation</span></code>
+setting selects. The result is then multiplied by the inelastic cross
+section.</p>
+<p>The result of the nearest table jumps at the midpoints between tabulated
+incoming energies, and the linearly interpolated one has kinks at the
+tabulated energies. NDPP adds these points to the initial incoming energy
+grid (<a class="reference internal" href="energy_grid.html#methods-energy-grid"><span class="std std-ref">Incoming Energy Grids</span></a>) so that the grid resolves them.</p>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/ndpp_small.png" alt="Logo of NDPP"/>
+            </a></p>
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">8. Thermal Scattering</a><ul>
+<li><a class="reference internal" href="#coherent-elastic-scattering">8.1. Coherent Elastic Scattering</a></li>
+<li><a class="reference internal" href="#incoherent-elastic-scattering">8.2. Incoherent Elastic Scattering</a></li>
+<li><a class="reference internal" href="#incoherent-inelastic-scattering">8.3. Incoherent Inelastic Scattering</a><ul>
+<li><a class="reference internal" href="#discrete-form">8.3.1. Discrete Form</a></li>
+<li><a class="reference internal" href="#continuous-form">8.3.2. Continuous Form</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="continuum.html"
+                          title="previous chapter"><span class="section-number">7. </span>Continuum Energy-Angle Distributions</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="chi.html"
+                          title="next chapter"><span class="section-number">9. </span>Fission Spectra</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/methods/thermal.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="chi.html" title="9. Fission Spectra"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="continuum.html" title="7. Continuum Energy-Angle Distributions"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">8. </span>Thermal Scattering</a></li> 
+      </ul>
+    </div>
+
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2013-2026, Adam G Nelson and Contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-30411614-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+  </body>
+</html>
