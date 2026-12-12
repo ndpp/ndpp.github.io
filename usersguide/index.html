@@ -1,34 +1,22 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>User’s Guide &mdash; NDPP Documentation</title>
-    
-    <link rel="stylesheet" href="../_static/sphinxdoc.css" type="text/css" />
-    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.0',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../_static/jquery.js"></script>
-    <script type="text/javascript" src="../_static/underscore.js"></script>
-    <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="NDPP Documentation" href="../index.html" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>User’s Guide &#8212; NDPP Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <script src="../_static/documentation_options.js?v=25d36582"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="1. Installation and Configuration" href="install.html" />
     <link rel="prev" title="Quick Install Guide" href="../quickinstall.html" /> 
-  </head>
-  <body>
-    <div class="related">
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -40,126 +28,128 @@
         <li class="right" >
           <a href="../quickinstall.html" title="Quick Install Guide"
              accesskey="P">previous</a> |</li>
-        <li><a href="../index.html">NDPP Documentation</a> &raquo;</li> 
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">User’s Guide</a></li> 
       </ul>
-    </div>
-      <div class="sphinxsidebar">
-        <div class="sphinxsidebarwrapper">
-            <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/ndpp_small.png" alt="Logo"/>
-            </a></p>
-  <h4>Previous topic</h4>
-  <p class="topless"><a href="../quickinstall.html"
-                        title="previous chapter">Quick Install Guide</a></p>
-  <h4>Next topic</h4>
-  <p class="topless"><a href="install.html"
-                        title="next chapter">1. Installation and Configuration</a></p>
-  <h3>This Page</h3>
-  <ul class="this-page-menu">
-    <li><a href="../_sources/usersguide/index.txt"
-           rel="nofollow">Show Source</a></li>
-  </ul>
-<div id="searchbox" style="display: none">
-  <h3>Quick search</h3>
-    <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" />
-      <input type="submit" value="Go" />
-      <input type="hidden" name="check_keywords" value="yes" />
-      <input type="hidden" name="area" value="default" />
-    </form>
-    <p class="searchtip" style="font-size: 90%">
-    Enter search terms or a module, class or function name.
-    </p>
-</div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
-        </div>
-      </div>
+    </div>  
 
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
-          <div class="body">
+          <div class="body" role="main">
             
-  <div class="section" id="user-s-guide">
-<span id="usersguide"></span><h1>User&#8217;s Guide<a class="headerlink" href="#user-s-guide" title="Permalink to this headline">¶</a></h1>
-<p>Welcome to the NDPP User&#8217;s Guide!  This tutorial will guide you through the
-essential aspects of using NDPP to convert continuous-energy data in to a
-form which can be readily tallied in a Monte Carlo neutron transport code with a
-significantly enhanced Figure-of-Merit.</p>
+  <section id="user-s-guide">
+<span id="usersguide"></span><h1>User’s Guide<a class="headerlink" href="#user-s-guide" title="Link to this heading">¶</a></h1>
+<p>Welcome to the NDPP User’s Guide! It covers installing NDPP, writing its input
+file, running it, the format of its output, using it from Python, and solving
+common problems.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="install.html">1. Installation and Configuration</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="install.html#building-from-source">1.1. Building from Source</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="install.html#prerequisites">1.1.1. Prerequisites</a></li>
-<li class="toctree-l3"><a class="reference internal" href="install.html#obtaining-the-source">1.1.2. Obtaining the Source</a></li>
-<li class="toctree-l3"><a class="reference internal" href="install.html#build-configuration">1.1.3. Build Configuration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="install.html#compiling-on-linux-and-mac-os-x">1.1.4. Compiling on Linux and Mac OS X</a></li>
-<li class="toctree-l3"><a class="reference internal" href="install.html#compiling-on-windows">1.1.5. Compiling on Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install.html#prerequisites">1.1. Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install.html#obtaining-the-source">1.2. Obtaining the Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install.html#installing-the-code">1.3. Installing the Code</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="install.html#installing-for-development">1.3.1. Installing for Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="install.html#running-the-tests">1.3.2. Running the Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="install.html#building-the-documentation">1.3.3. Building the Documentation</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#cross-section-configuration">1.2. Cross Section Configuration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="install.html#using-endf-b-vii-1-cross-sections-from-nndc">1.2.1. Using ENDF/B-VII.1 Cross Sections from NNDC</a></li>
-<li class="toctree-l3"><a class="reference internal" href="install.html#using-jeff-cross-sections-from-oecd-nea">1.2.2. Using JEFF Cross Sections from OECD/NEA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="install.html#using-cross-sections-from-mcnp">1.2.3. Using Cross Sections from MCNP</a></li>
-<li class="toctree-l3"><a class="reference internal" href="install.html#using-cross-sections-from-serpent">1.2.4. Using Cross Sections from Serpent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install.html#nuclear-data-for-processing">1.4. Nuclear Data for Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install.html#running-ndpp">1.5. Running NDPP</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#running-ndpp">1.3. Running NDPP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">2. Writing the Input File</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="input.html#toml-basics">2.1. TOML Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input.html#a-short-example">2.2. A Short Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input.html#running-the-input">2.3. Running the Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input.html#top-level-keys">2.4. Top-Level Keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input.html#scatter-table">2.5. <code class="docutils literal notranslate"><span class="pre">[scatter]</span></code> Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input.html#settings-table">2.6. <code class="docutils literal notranslate"><span class="pre">[settings]</span></code> Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input.html#library-name-tables">2.7. <code class="docutils literal notranslate"><span class="pre">[library.&lt;name&gt;]</span></code> Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input.html#output-table">2.8. <code class="docutils literal notranslate"><span class="pre">[output]</span></code> Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input.html#run-table">2.9. <code class="docutils literal notranslate"><span class="pre">[run]</span></code> Table</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="input.html">2. Writing XML Input Files</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="input.html#overview-of-files">2.1. Overview of Files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="input.html#ndpp-options-specification-ndpp-xml">2.2. NDPP Options Specification &#8211; ndpp.xml</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="input.html#scatt-type-element">2.2.1. <tt class="docutils literal"><span class="pre">&lt;scatt_type&gt;</span></tt> Element</a></li>
-<li class="toctree-l3"><a class="reference internal" href="input.html#scatt-order-element">2.2.2. <tt class="docutils literal"><span class="pre">&lt;scatt_order&gt;</span></tt> Element</a></li>
-<li class="toctree-l3"><a class="reference internal" href="input.html#nuscatter-element">2.2.3. <tt class="docutils literal"><span class="pre">&lt;nuscatter&gt;</span></tt> Element</a></li>
-<li class="toctree-l3"><a class="reference internal" href="input.html#mu-bins-element">2.2.4. <tt class="docutils literal"><span class="pre">&lt;mu_bins&gt;</span></tt> Element</a></li>
-<li class="toctree-l3"><a class="reference internal" href="input.html#freegas-cutoff-element">2.2.5. <tt class="docutils literal"><span class="pre">&lt;freegas_cutoff&gt;</span></tt> Element</a></li>
-<li class="toctree-l3"><a class="reference internal" href="input.html#cross-sections-element">2.2.6. <tt class="docutils literal"><span class="pre">&lt;cross_sections&gt;</span></tt> Element</a></li>
-<li class="toctree-l3"><a class="reference internal" href="input.html#energy-bins-element">2.2.7. <tt class="docutils literal"><span class="pre">&lt;energy_bins&gt;</span></tt> Element</a></li>
-<li class="toctree-l3"><a class="reference internal" href="input.html#integrate-chi-element">2.2.8. <tt class="docutils literal"><span class="pre">&lt;integrate_chi&gt;</span></tt> Element</a></li>
-<li class="toctree-l3"><a class="reference internal" href="input.html#thinning-tol-element">2.2.9. <tt class="docutils literal"><span class="pre">&lt;thinning_tol&gt;</span></tt> Element</a></li>
-<li class="toctree-l3"><a class="reference internal" href="input.html#print-tol-element">2.2.10. <tt class="docutils literal"><span class="pre">&lt;print_tol&gt;</span></tt> Element</a></li>
-<li class="toctree-l3"><a class="reference internal" href="input.html#output-format-element">2.2.11. <tt class="docutils literal"><span class="pre">&lt;output_format&gt;</span></tt> Element</a></li>
-<li class="toctree-l3"><a class="reference internal" href="input.html#threads-element">2.2.12. <tt class="docutils literal"><span class="pre">&lt;threads&gt;</span></tt> Element</a></li>
+<li class="toctree-l1"><a class="reference internal" href="output.html">3. The Output File Format</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="output.html#file-contents">3.1. File Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="output.html#sparse-layout">3.2. Sparse Layout</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="input.html#cross-section-library-specification-cross-sections-xml">2.3. Cross-Section Library Specification &#8211; cross_sections.xml</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="input.html#freegas-cutoff-attribute">2.3.1. <tt class="docutils literal"><span class="pre">&lt;freegas_cutoff&gt;</span></tt> Attribute</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utilities.html">4. Using NDPP from Python</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="utilities.html#running-from-python">4.1. Running from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utilities.html#reading-the-output">4.2. Reading the Output</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshoot.html">5. Troubleshooting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="troubleshoot.html#installation-problems">5.1. Installation Problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#no-matching-distribution-found-for-openmc">5.1.1. No matching distribution found for openmc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#the-c-core-does-not-compile">5.1.2. The C++ core does not compile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#ndpp-runs-on-one-thread-only">5.1.3. NDPP runs on one thread only</a></li>
+<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#python-cannot-import-ndpp-core">5.1.4. Python cannot import ndpp._core</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="utilities.html">3. NDPP Utilities</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="utilities.html#ndpp-data-library">3.1. NDPP_DATA Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshoot.html#problems-with-the-input">5.2. Problems with the Input</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#no-cross-sections-file-given">5.2.1. No cross_sections file given</a></li>
+<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#a-library-is-not-in-the-cross-sections-file">5.2.2. A library is not in the cross_sections file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#a-library-has-no-temperature-within-the-tolerance">5.2.3. A library has no temperature within the tolerance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#the-output-file-was-written-with-different-settings">5.2.4. The output file was written with different settings</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="troubleshoot.html">4. Troubleshooting NDPP</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="troubleshoot.html#problems-with-compilation">4.1. Problems with Compilation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#fatal-error-file-xml-data-settings-t-mod-opened-at-1-is-not-a-gfortran-module-file">4.1.1. Fatal Error: File &#8216;xml_data_settings_t.mod&#8217; opened at (1) is not a GFORTRAN module file</a></li>
-<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#gfortran-unrecognized-option-cpp">4.1.2. gfortran: unrecognized option &#8216;-cpp&#8217;</a></li>
-<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#f951-error-unrecognized-command-line-option-fbacktrace">4.1.3. f951: error: unrecognized command line option &#8220;-fbacktrace&#8221;</a></li>
-<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#make-1-ifort-command-not-found">4.1.4. make[1]: ifort: Command not found</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshoot.html#problems-while-processing">5.3. Problems While Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#a-library-cannot-be-processed">5.3.1. A library cannot be processed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#processing-is-slow">5.3.2. Processing is slow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#the-progress-output-appears-late-in-a-log-file">5.3.3. The progress output appears late in a log file</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshoot.html#problems-with-ndpp-execution">4.2. Problems with NDPP Execution</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#segmentation-fault">4.2.1. Segmentation Fault</a></li>
-<li class="toctree-l3"><a class="reference internal" href="troubleshoot.html#error-no-cross-sections-xml-file-was-specified-in-ndpp-xml-or-in-the-cross-sections-environment-variable">4.2.2. ERROR: No cross_sections.xml file was specified in ndpp.xml or in the CROSS_SECTIONS environment variable.</a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshoot.html#getting-help">5.4. Getting Help</a></li>
 </ul>
 </li>
 </ul>
 </div>
-</div>
+</section>
 
 
+            <div class="clearer"></div>
           </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/ndpp_small.png" alt="Logo of NDPP"/>
+            </a></p>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="../quickinstall.html"
+                          title="previous chapter">Quick Install Guide</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="install.html"
+                          title="next chapter"><span class="section-number">1. </span>Installation and Configuration</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/usersguide/index.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -171,13 +161,14 @@ significantly enhanced Figure-of-Merit.</p>
         <li class="right" >
           <a href="../quickinstall.html" title="Quick Install Guide"
              >previous</a> |</li>
-        <li><a href="../index.html">NDPP Documentation</a> &raquo;</li> 
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">User’s Guide</a></li> 
       </ul>
     </div>
 
-    <div class="footer">
-        &copy; Copyright 2013-2014, Adam G Nelson and Contributors.
-      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.2.2.
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2013-2026, Adam G Nelson and Contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
 <script type="text/javascript">
 

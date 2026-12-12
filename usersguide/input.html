@@ -1,332 +1,355 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>2. Writing XML Input Files &mdash; NDPP Documentation</title>
-    
-    <link rel="stylesheet" href="../_static/sphinxdoc.css" type="text/css" />
-    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.0',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../_static/jquery.js"></script>
-    <script type="text/javascript" src="../_static/underscore.js"></script>
-    <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="NDPP Documentation" href="../index.html" />
-    <link rel="up" title="User’s Guide" href="index.html" />
-    <link rel="next" title="3. NDPP Utilities" href="utilities.html" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2. Writing the Input File &#8212; NDPP Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <script src="../_static/documentation_options.js?v=25d36582"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3. The Output File Format" href="output.html" />
     <link rel="prev" title="1. Installation and Configuration" href="install.html" /> 
-  </head>
-  <body>
-    <div class="related">
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
           <a href="../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="utilities.html" title="3. NDPP Utilities"
+          <a href="output.html" title="3. The Output File Format"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="install.html" title="1. Installation and Configuration"
              accesskey="P">previous</a> |</li>
-        <li><a href="../index.html">NDPP Documentation</a> &raquo;</li>
-          <li><a href="index.html" accesskey="U">User&#8217;s Guide</a> &raquo;</li> 
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">User’s Guide</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">2. </span>Writing the Input File</a></li> 
       </ul>
-    </div>
-      <div class="sphinxsidebar">
-        <div class="sphinxsidebarwrapper">
-            <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/ndpp_small.png" alt="Logo"/>
-            </a></p>
-  <h3><a href="../index.html">Table Of Contents</a></h3>
-  <ul>
-<li><a class="reference internal" href="#">2. Writing XML Input Files</a><ul>
-<li><a class="reference internal" href="#overview-of-files">2.1. Overview of Files</a></li>
-<li><a class="reference internal" href="#ndpp-options-specification-ndpp-xml">2.2. NDPP Options Specification &#8211; ndpp.xml</a><ul>
-<li><a class="reference internal" href="#scatt-type-element">2.2.1. <tt class="docutils literal"><span class="pre">&lt;scatt_type&gt;</span></tt> Element</a></li>
-<li><a class="reference internal" href="#scatt-order-element">2.2.2. <tt class="docutils literal"><span class="pre">&lt;scatt_order&gt;</span></tt> Element</a></li>
-<li><a class="reference internal" href="#nuscatter-element">2.2.3. <tt class="docutils literal"><span class="pre">&lt;nuscatter&gt;</span></tt> Element</a></li>
-<li><a class="reference internal" href="#mu-bins-element">2.2.4. <tt class="docutils literal"><span class="pre">&lt;mu_bins&gt;</span></tt> Element</a></li>
-<li><a class="reference internal" href="#freegas-cutoff-element">2.2.5. <tt class="docutils literal"><span class="pre">&lt;freegas_cutoff&gt;</span></tt> Element</a></li>
-<li><a class="reference internal" href="#cross-sections-element">2.2.6. <tt class="docutils literal"><span class="pre">&lt;cross_sections&gt;</span></tt> Element</a></li>
-<li><a class="reference internal" href="#energy-bins-element">2.2.7. <tt class="docutils literal"><span class="pre">&lt;energy_bins&gt;</span></tt> Element</a></li>
-<li><a class="reference internal" href="#integrate-chi-element">2.2.8. <tt class="docutils literal"><span class="pre">&lt;integrate_chi&gt;</span></tt> Element</a></li>
-<li><a class="reference internal" href="#thinning-tol-element">2.2.9. <tt class="docutils literal"><span class="pre">&lt;thinning_tol&gt;</span></tt> Element</a></li>
-<li><a class="reference internal" href="#print-tol-element">2.2.10. <tt class="docutils literal"><span class="pre">&lt;print_tol&gt;</span></tt> Element</a></li>
-<li><a class="reference internal" href="#output-format-element">2.2.11. <tt class="docutils literal"><span class="pre">&lt;output_format&gt;</span></tt> Element</a></li>
-<li><a class="reference internal" href="#threads-element">2.2.12. <tt class="docutils literal"><span class="pre">&lt;threads&gt;</span></tt> Element</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#cross-section-library-specification-cross-sections-xml">2.3. Cross-Section Library Specification &#8211; cross_sections.xml</a><ul>
-<li><a class="reference internal" href="#freegas-cutoff-attribute">2.3.1. <tt class="docutils literal"><span class="pre">&lt;freegas_cutoff&gt;</span></tt> Attribute</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-
-  <h4>Previous topic</h4>
-  <p class="topless"><a href="install.html"
-                        title="previous chapter">1. Installation and Configuration</a></p>
-  <h4>Next topic</h4>
-  <p class="topless"><a href="utilities.html"
-                        title="next chapter">3. NDPP Utilities</a></p>
-  <h3>This Page</h3>
-  <ul class="this-page-menu">
-    <li><a href="../_sources/usersguide/input.txt"
-           rel="nofollow">Show Source</a></li>
-  </ul>
-<div id="searchbox" style="display: none">
-  <h3>Quick search</h3>
-    <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" />
-      <input type="submit" value="Go" />
-      <input type="hidden" name="check_keywords" value="yes" />
-      <input type="hidden" name="area" value="default" />
-    </form>
-    <p class="searchtip" style="font-size: 90%">
-    Enter search terms or a module, class or function name.
-    </p>
-</div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
-        </div>
-      </div>
+    </div>  
 
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
-          <div class="body">
+          <div class="body" role="main">
             
-  <div class="section" id="writing-xml-input-files">
-<span id="usersguide-input"></span><h1>2. Writing XML Input Files<a class="headerlink" href="#writing-xml-input-files" title="Permalink to this headline">¶</a></h1>
-<p>The input files for NDPP are a set of <a class="reference external" href="http://www.w3.org/XML/">XML</a> files. XML, which stands for
-eXtensible Markup Language, is a simple format that allows data to be exchanged
-efficiently between different programs and interfaces.</p>
-<div class="section" id="overview-of-files">
-<h2>2.1. Overview of Files<a class="headerlink" href="#overview-of-files" title="Permalink to this headline">¶</a></h2>
-<p>To provide the input parameters for NDPP, there are two input files required:
-<tt class="docutils literal"><span class="pre">ndpp.xml</span></tt>, and a <tt class="docutils literal"><span class="pre">cross_sections</span></tt> file.  The <tt class="docutils literal"><span class="pre">ndpp.xml</span></tt> file provides NDPP with
-the options the user wishes to use when processing a set of nuclides.  This
-file must be named <tt class="docutils literal"><span class="pre">ndpp.xml</span></tt>.  The set of nuclides to be pre-processed is
-provided in the <tt class="docutils literal"><span class="pre">cross_sections</span></tt> file, which can be named however the user wishes,
-but typically is named <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt>.
-This file is very similar to the <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file used by <a class="reference external" href="https://github.com/mit-crpg/openmc">OpenMC</a>,
-and the <a class="reference external" href="https://github.com/mit-crpg/openmc">OpenMC</a> <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file can be read directly by NDPP as a good
-starting point. If an explicit <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file is not provided
-(and the path and filename provided in <tt class="docutils literal"><span class="pre">ndpp.xml</span></tt>), then the default
-<tt class="docutils literal"><span class="pre">cross_sections</span></tt> file referenced by the <span class="target" id="index-0"></span><tt class="xref std std-envvar docutils literal"><span class="pre">CROSS_SECTIONS</span></tt> environment
-variable will be used.  For most cases this means that the user&#8217;s entire
-cross-section library (in the default <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file) will be
-processed, unless a reduced set is provided with a local <tt class="docutils literal"><span class="pre">cross_sections</span></tt> file.</p>
-</div>
-<div class="section" id="ndpp-options-specification-ndpp-xml">
-<span id="ndpp"></span><h2>2.2. NDPP Options Specification &#8211; ndpp.xml<a class="headerlink" href="#ndpp-options-specification-ndpp-xml" title="Permalink to this headline">¶</a></h2>
-<p>All calculational parameters and desired output options are specified in
-the <tt class="docutils literal"><span class="pre">ndpp.xml</span></tt> file.  In the following discussion, if a default value is listed for a
-parameter, then that is the value which NDPP will use if the parameter is not
-provided in the input file.</p>
-<div class="section" id="scatt-type-element">
-<h3>2.2.1. <tt class="docutils literal"><span class="pre">&lt;scatt_type&gt;</span></tt> Element<a class="headerlink" href="#scatt-type-element" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;scatt_type&gt;</span></tt> element has no attributes and has an accepted
-value of &#8220;tabular&#8221; or &#8220;legendre&#8221;. If set to &#8220;tabular&#8221;, the incoming
-energy-to-group scattering distributions will be output in a tabular format
-with the number of bins defined by the <tt class="docutils literal"><span class="pre">&lt;scatt_order&gt;</span></tt> element.  If this
-element is set to &#8220;legendre&#8221;, the Legendre moments of the angular distribution
-will be output with the scattering order defined in the <tt class="docutils literal"><span class="pre">&lt;scatt_order&gt;</span></tt> element.</p>
-<blockquote>
-<div><p><em>Default</em>: <tt class="docutils literal"><span class="pre">legendre</span></tt></p>
-<p><em>NOTE</em>: The <tt class="docutils literal"><span class="pre">tabular</span></tt> format has not yet been implemented in NDPP</p>
-</div></blockquote>
-</div>
-<div class="section" id="scatt-order-element">
-<h3>2.2.2. <tt class="docutils literal"><span class="pre">&lt;scatt_order&gt;</span></tt> Element<a class="headerlink" href="#scatt-order-element" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;scatt_order&gt;</span></tt> element has no attributes and contains a single integer.
-As discussed in the <tt class="docutils literal"><span class="pre">&lt;scatt_type&gt;</span></tt> section, the <tt class="docutils literal"><span class="pre">&lt;scatt_order&gt;</span></tt> element
-provides either the number of tabular bins or the scattering order to NDPP,
-depending on the value of <tt class="docutils literal"><span class="pre">&lt;scatt_type&gt;</span></tt>.</p>
-<blockquote>
-<div><em>Default</em>: <tt class="docutils literal"><span class="pre">5</span></tt></div></blockquote>
-</div>
-<div class="section" id="nuscatter-element">
-<h3>2.2.3. <tt class="docutils literal"><span class="pre">&lt;nuscatter&gt;</span></tt> Element<a class="headerlink" href="#nuscatter-element" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;nuscatter&gt;</span></tt> element has no attributes and has an accepted value of
-&#8220;true&#8221; or &#8220;false&#8221;. If set to &#8220;true&#8221;, then the library produced by NDPP will
-contain a dataset representing the total production of neutrons due to scatter
-(that is, <img class="math" src="../_images/math/416cf0cfec922aef228e2ef7df667bbaa763d690.png" alt="\frac{\nu\sigma_{s,l,E'\rightarrow g}\left(E'\right)}{\sigma_s\left(E'\right)}"/>).
-This data will be included in addition to the standard scattering data
-(<img class="math" src="../_images/math/911be61c01834dbc9d0ad8e2384c3d597b783f14.png" alt="\frac{\sigma_{s,l,E'\rightarrow g}\left(E'\right)}{\sigma_s\left(E'\right)}"/>).
-If &#8220;false&#8221;, then the scattering production of neutrons will not be included.</p>
-<blockquote>
-<div><em>Default</em>: <tt class="docutils literal"><span class="pre">True</span></tt></div></blockquote>
-</div>
-<div class="section" id="mu-bins-element">
-<h3>2.2.4. <tt class="docutils literal"><span class="pre">&lt;mu_bins&gt;</span></tt> Element<a class="headerlink" href="#mu-bins-element" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;mu_bins&gt;</span></tt> element has no attributes and contains a single integer.  This
-value represents the number of angular points used when converting the ACE-
-format angular distributions to an intermediate tabular representation.  This
-intermediate representation is the data which is numerically integrated by NDPP, and
-therefore increasing the number of points increases the accuracy of the results,
-however, it comes at a cost of an increase in NDPP memory usage and
-computational cost.  This parameter does not affect NDPP processing of thermal
-scattering tables.  This parameter has no impact on the runtime memory or
-computational costs of the target Monte Carlo code.</p>
-<blockquote>
-<div><em>Default</em>: <tt class="docutils literal"><span class="pre">2001</span></tt></div></blockquote>
-</div>
-<div class="section" id="freegas-cutoff-element">
-<span id="freegas-cutoff"></span><h3>2.2.5. <tt class="docutils literal"><span class="pre">&lt;freegas_cutoff&gt;</span></tt> Element<a class="headerlink" href="#freegas-cutoff-element" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;freegas_cutoff&gt;</span></tt> element has no attributes and accepts a double-precision
-number.  This number represents the maximum incoming energy (divided by each
-library&#8217;s value of kT) at which the free gas treatment is disabled.  For example, if
-a value of <tt class="docutils literal"><span class="pre">800.0</span></tt> is entered for a library with a kT value of <tt class="docutils literal"><span class="pre">2.53E-8</span> <span class="pre">MeV</span></tt>, then
-the free gas treatment will be disabled at <tt class="docutils literal"><span class="pre">800.0</span> <span class="pre">*</span> <span class="pre">2.53E-8</span> <span class="pre">MeV</span></tt>,
-or <tt class="docutils literal"><span class="pre">2.024E-5</span> <span class="pre">MeV</span></tt>. If the free gas treatment is desired over the entire energy range
-for all nuclides/temperatures to be evaluated, a value of <tt class="docutils literal"><span class="pre">-1</span></tt> can be provided for
-this element. To disable the free gas treatment, a value of <tt class="docutils literal"><span class="pre">0.0</span></tt> can be entered.
-This cutoff value applies to all nuclides in the <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file, but can
-be overridden on a per-nuclide basis in the <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file.  This
-parameter does not affect NDPP processing of thermal scattering tables.</p>
-<blockquote>
-<div><em>Default</em>: <tt class="docutils literal"><span class="pre">400.0</span></tt></div></blockquote>
-</div>
-<div class="section" id="cross-sections-element">
-<span id="cross-sections"></span><h3>2.2.6. <tt class="docutils literal"><span class="pre">&lt;cross_sections&gt;</span></tt> Element<a class="headerlink" href="#cross-sections-element" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;cross_sections&gt;</span></tt> element has no attributes and simply indicates the path
-to an XML cross section listing file (usually named <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt>).</p>
-<blockquote>
-<div><em>Default</em>: The <span class="target" id="index-1"></span><tt class="xref std std-envvar docutils literal"><span class="pre">CROSS_SECTIONS</span></tt> environment variable will be used to
-find the path to the XML cross section listing.</div></blockquote>
-</div>
-<div class="section" id="energy-bins-element">
-<h3>2.2.7. <tt class="docutils literal"><span class="pre">&lt;energy_bins&gt;</span></tt> Element<a class="headerlink" href="#energy-bins-element" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;energy_bins&gt;</span></tt> element provides the energy group structure to NDPP.
-<tt class="docutils literal"><span class="pre">&lt;energy_bins&gt;</span></tt> simply contains a list (in increasing order) of
-bounding energies for a number of groups. The list must be in increasing order
-to avoid errors during the execution of NDPP. For example, if this element is
-specified as <tt class="docutils literal"><span class="pre">&lt;energy_bins&gt;</span> <span class="pre">0.0</span> <span class="pre">1.0</span> <span class="pre">20.0</span> <span class="pre">&lt;/energy_bins&gt;</span></tt>, then two energy
-groups will be created, one with energies between 0 and 1 MeV and the other with
-energies between 1 and 20 MeV.</p>
-</div>
-<div class="section" id="integrate-chi-element">
-<h3>2.2.8. <tt class="docutils literal"><span class="pre">&lt;integrate_chi&gt;</span></tt> Element<a class="headerlink" href="#integrate-chi-element" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;integrate_chi&gt;</span></tt> element has no attributes and has an accepted value of
-&#8220;true&#8221; or &#8220;false&#8221;. If set to &#8220;true&#8221;, all fissionable nuclides will have their
-fission neutron spectrum (<img class="math" src="../_images/math/8d40e36abc06fb461a32aa67f8d3822b9922af36.png" alt="\chi\left(E\right)"/>) integrated over the
-provided energy group structure and written to the output files.
-If &#8220;false&#8221;, then the <img class="math" src="../_images/math/8d40e36abc06fb461a32aa67f8d3822b9922af36.png" alt="\chi\left(E\right)"/> integration will not be performed.</p>
-<blockquote>
-<div><em>Default</em>: <tt class="docutils literal"><span class="pre">True</span></tt></div></blockquote>
-</div>
-<div class="section" id="thinning-tol-element">
-<h3>2.2.9. <tt class="docutils literal"><span class="pre">&lt;thinning_tol&gt;</span></tt> Element<a class="headerlink" href="#thinning-tol-element" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;thinning_tol&gt;</span></tt> element has no attributes and accepts a single
-floating-point number representing the percent tolerance for thinning the
-incoming energy grid of the pre-processed data. The thinning algorithm applied
-essentially discards incoming energy grid points which provide the same
-result to within the error of the provided thinning tolerance when the
-neighboring points are interpolated across. The larger the provided value is the
-smaller the memory footprint of the resultant data library, but with decreased
-accuracy.</p>
-<blockquote>
-<div><em>Default</em>: <tt class="docutils literal"><span class="pre">0.0</span></tt></div></blockquote>
-</div>
-<div class="section" id="print-tol-element">
-<h3>2.2.10. <tt class="docutils literal"><span class="pre">&lt;print_tol&gt;</span></tt> Element<a class="headerlink" href="#print-tol-element" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;print_tol&gt;</span></tt> element has no attributes and accepts a single
-floating-point number.  This element is used to set the minimum value of
-group-to-group transfers that will be printed.  Increasing this value
-decreases the output file size but can reduce accuracy of the resultant
-preprocessed data library.</p>
-<blockquote>
-<div><em>Default</em>: <tt class="docutils literal"><span class="pre">1.0E-8</span></tt> (1.0E-6%)</div></blockquote>
-</div>
-<div class="section" id="output-format-element">
-<h3>2.2.11. <tt class="docutils literal"><span class="pre">&lt;output_format&gt;</span></tt> Element<a class="headerlink" href="#output-format-element" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;output_format&gt;</span></tt> element determines what format the preprocessed data
-libraries should use.  This element accepts a string.
-Valid options are &#8220;ascii&#8221;, &#8220;binary&#8221;, &#8220;hdf5&#8221;, and &#8220;human&#8221;.  If &#8220;ascii&#8221; is
-specified, an output library will be written for each entry in the
-<cite>cross_sections.xml</cite> file which contains the requested data in ASCII text.
-If &#8220;binary&#8221; is specified, the same will be written, but in a
-machine-readable binary format.  These first two are similar to the Type 1 and
-Type 2 ACE formats, respectively.  If &#8220;hdf5&#8221; is specified, a single binary HDF5
-file will be created which contains the data for all the <cite>cross_sections.xml</cite>
-file entries. If &#8220;human&#8221; is specified, then a more verbose form of the &#8220;ascii&#8221;
-format will be written which is useful for manual inspection of results.</p>
-<blockquote>
-<div><em>Default</em>: <tt class="docutils literal"><span class="pre">ascii</span></tt></div></blockquote>
-</div>
-<div class="section" id="threads-element">
-<h3>2.2.12. <tt class="docutils literal"><span class="pre">&lt;threads&gt;</span></tt> Element<a class="headerlink" href="#threads-element" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;threads&gt;</span></tt> element has no attributes and contains a single integer.  This
-value is the number of OpenMP threads to use.  This element has no effect when
-NDPP is not compiled with OpenMP support.</p>
-<blockquote>
-<div><em>Default</em>: Use all available threads (or one, if NDPP was not compiled with
-OpenMP support).</div></blockquote>
-</div>
-</div>
-<div class="section" id="cross-section-library-specification-cross-sections-xml">
-<h2>2.3. Cross-Section Library Specification &#8211; cross_sections.xml<a class="headerlink" href="#cross-section-library-specification-cross-sections-xml" title="Permalink to this headline">¶</a></h2>
-<p>The <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file uses a very similar format to that used in <a class="reference external" href="https://github.com/mit-crpg/openmc">OpenMC</a>
-with deviations noted here.  For a full discussion of the format
-and generation strategies see the OpenMC manual <a class="reference external" href="http://mit-crpg.github.io/openmc/usersguide/install.html#cross-section-configuration">discussion</a>.</p>
-<div class="section" id="freegas-cutoff-attribute">
-<h3>2.3.1. <tt class="docutils literal"><span class="pre">&lt;freegas_cutoff&gt;</span></tt> Attribute<a class="headerlink" href="#freegas-cutoff-attribute" title="Permalink to this headline">¶</a></h3>
-<p>The <tt class="docutils literal"><span class="pre">&lt;freegas_cutoff&gt;</span></tt> attribute is a member of the <tt class="docutils literal"><span class="pre">&lt;ace_table&gt;</span></tt> element and
-accepts a single floating-point number. The value provided will override the
-value of <a class="reference internal" href="#freegas-cutoff">freegas_cutoff</a> specified in the <tt class="docutils literal"><span class="pre">ndpp.xml</span></tt> file for the library it is
-an attribute of. If none is provided, the value provided in the <tt class="docutils literal"><span class="pre">ndpp.xml</span></tt> input
-will be applied.  The syntax for this attribute is the same as is used for the
-<a class="reference internal" href="#freegas-cutoff">freegas_cutoff</a> element discussed above.  This attribute has no affect on thermal
-scattering tables.</p>
-<p>As an example (which could be commonly utilized), the following shows how to set
-the H-1 free gas treatment to be applied over the entire energy range:</p>
-<div class="highlight-xml"><div class="highlight"><pre><span class="nt">&lt;ace_table</span> <span class="na">alias=</span><span class="s">&quot;H-1.70c&quot;</span> <span class="na">freegas_cutoff=</span><span class="s">&quot;-1.0&quot;</span> <span class="na">awr=</span><span class="s">&quot;0.999167&quot;</span> <span class="na">location=</span><span class="s">&quot;1&quot;</span> <span class="na">name=</span><span class="s">&quot;1001.70c&quot;</span> <span class="na">path=</span><span class="s">&quot;endf70a&quot;</span> <span class="na">temperature=</span><span class="s">&quot;2.5301e-08&quot;</span> <span class="na">zaid=</span><span class="s">&quot;1001&quot;</span><span class="nt">/&gt;</span>
+  <section id="writing-the-input-file">
+<span id="usersguide-input"></span><h1><span class="section-number">2. </span>Writing the Input File<a class="headerlink" href="#writing-the-input-file" title="Link to this heading">¶</a></h1>
+<p>An NDPP run is described by one input file written in <a class="reference external" href="https://toml.io">TOML</a>. The file can have
+any name; <code class="docutils literal notranslate"><span class="pre">ndpp.toml</span></code> is used in the examples here.</p>
+<p>NDPP processes the HDF5 nuclear data libraries listed in a
+<code class="docutils literal notranslate"><span class="pre">cross_sections.xml</span></code> file in OpenMC’s format. One run processes libraries for
+one incident particle and writes them to one HDF5 file, which holds one group
+structure. Processing a second group structure, or another particle, is a
+second run with its own output file, so a change to one never forces the other
+to be redone.</p>
+<section id="toml-basics">
+<h2><span class="section-number">2.1. </span>TOML Basics<a class="headerlink" href="#toml-basics" title="Link to this heading">¶</a></h2>
+<p>TOML is a small, readable configuration format. The parts of it that NDPP
+input uses are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">=</span> <span class="pre">value</span></code> lines, one setting per line.</p></li>
+<li><p>Strings, which must be in double quotes: <code class="docutils literal notranslate"><span class="pre">groups</span> <span class="pre">=</span> <span class="pre">&quot;CASMO-70&quot;</span></code>. A word
+without quotes is an error.</p></li>
+<li><p>Numbers, which are written without quotes: <code class="docutils literal notranslate"><span class="pre">order</span> <span class="pre">=</span> <span class="pre">3</span></code>,
+<code class="docutils literal notranslate"><span class="pre">grid_tolerance</span> <span class="pre">=</span> <span class="pre">1e-3</span></code>, <code class="docutils literal notranslate"><span class="pre">temperatures</span> <span class="pre">=</span> <span class="pre">[294.0]</span></code>. <code class="docutils literal notranslate"><span class="pre">inf</span></code> is infinity.</p></li>
+<li><p>Lists, which are in square brackets with their entries separated by commas:
+<code class="docutils literal notranslate"><span class="pre">libraries</span> <span class="pre">=</span> <span class="pre">[&quot;H1&quot;,</span> <span class="pre">&quot;O16&quot;]</span></code>. A list can span several lines.</p></li>
+<li><p>Tables, which start with a header in square brackets, such as
+<code class="docutils literal notranslate"><span class="pre">[settings]</span></code>, on a line of its own. Every key after a header belongs to
+that table, until the next header, so the top-level keys must come before
+the first table.</p></li>
+<li><p>Comments, which start with <code class="docutils literal notranslate"><span class="pre">#</span></code> and run to the end of the line.</p></li>
+</ul>
+<p>The <a class="reference external" href="https://toml.io/en/">TOML website</a> has a short introduction to the whole format.</p>
+</section>
+<section id="a-short-example">
+<h2><span class="section-number">2.2. </span>A Short Example<a class="headerlink" href="#a-short-example" title="Link to this heading">¶</a></h2>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">cross_sections</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"~/xs/endfb71/cross_sections.xml"</span>
+<span class="n">libraries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"H1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"O16"</span><span class="p">,</span><span class="w"> </span><span class="s2">"U235"</span><span class="p">]</span>
+<span class="n">thermal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"c_H_in_H2O"</span><span class="p">]</span>
+<span class="n">temperatures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">294.0</span><span class="p">,</span><span class="w"> </span><span class="mf">600.0</span><span class="p">]</span>
+<span class="n">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"CASMO-70"</span>
+
+<span class="k">[scatter]</span>
+<span class="n">format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"legendre"</span>
+<span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+
+<span class="k">[settings]</span>
+<span class="n">grid_tolerance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-3</span>
+
+<span class="k">[library.H1]</span>
+<span class="n">grid_tolerance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-4</span>
+
+<span class="k">[output]</span>
+<span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ndpp_casmo70.h5"</span>
 </pre></div>
 </div>
+<p>Only <code class="docutils literal notranslate"><span class="pre">groups</span></code> and the libraries (<code class="docutils literal notranslate"><span class="pre">libraries</span></code>, <code class="docutils literal notranslate"><span class="pre">thermal</span></code> or both) are
+required; everything else has a default.
+Relative paths are taken relative to the folder that holds the input file, and
+<code class="docutils literal notranslate"><span class="pre">~</span></code> and environment variables such as <code class="docutils literal notranslate"><span class="pre">$HOME</span></code> are expanded.</p>
+</section>
+<section id="running-the-input">
+<h2><span class="section-number">2.3. </span>Running the Input<a class="headerlink" href="#running-the-input" title="Link to this heading">¶</a></h2>
+<p>NDPP is run with the <code class="docutils literal notranslate"><span class="pre">ndpp</span></code> command (or <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">ndpp</span></code>):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>ndpp<span class="w"> </span>&lt;input_file.toml&gt;
+</pre></div>
 </div>
+<p>where <code class="docutils literal notranslate"><span class="pre">&lt;input_file.toml&gt;</span></code> is the path of the input file. The command takes these options:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">--check</span></code></dt><dd><p>Read and check the input against the nuclear data, print what would be
+processed, and stop without processing anything.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--threads</span> <span class="pre">N</span></code></dt><dd><p>Use <code class="docutils literal notranslate"><span class="pre">N</span></code> threads, overriding <code class="docutils literal notranslate"><span class="pre">[run]</span> <span class="pre">threads</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--output</span> <span class="pre">PATH</span></code></dt><dd><p>Write to <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, overriding <code class="docutils literal notranslate"><span class="pre">[output]</span> <span class="pre">path</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--list-groups</span></code></dt><dd><p>Print the names of the predefined group structures that <code class="docutils literal notranslate"><span class="pre">groups</span></code>
+accepts, with their numbers of groups, then exit. No input file is needed.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--help</span></code></dt><dd><p>Print a summary of the command and its options.</p>
+</dd>
+</dl>
+<p>Before processing starts, NDPP checks the whole input and the nuclear data it
+names, and reports every problem it finds at once, so that a typo is found in
+seconds rather than after hours of processing. Problems that stop the run are
+printed as <code class="docutils literal notranslate"><span class="pre">ndpp:</span> <span class="pre">error:</span></code> lines, and the command exits with status 2. Problems
+that do not stop the run, such as a requested temperature that a library does
+not have, are printed as <code class="docutils literal notranslate"><span class="pre">ndpp:</span> <span class="pre">warning:</span></code> lines. Where a name looks like a
+misspelling, the message suggests the name that was probably meant.</p>
+<p>The same checks are available from Python with <code class="xref py py-func docutils literal notranslate"><span class="pre">ndpp.read_input()</span></code> and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">ndpp.resolve_input()</span></code>.</p>
+</section>
+<section id="top-level-keys">
+<h2><span class="section-number">2.4. </span>Top-Level Keys<a class="headerlink" href="#top-level-keys" title="Link to this heading">¶</a></h2>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">particle</span></code></dt><dd><p>The incident particle of every library in the run. Only <code class="docutils literal notranslate"><span class="pre">&quot;neutron&quot;</span></code> is
+supported now.</p>
+<p><em>Default</em>: <code class="docutils literal notranslate"><span class="pre">&quot;neutron&quot;</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cross_sections</span></code></dt><dd><p>Path of the <code class="docutils literal notranslate"><span class="pre">cross_sections.xml</span></code> file that lists the libraries.</p>
+<p><em>Default</em>: the path in the <span class="target" id="index-0"></span><code class="xref std std-envvar docutils literal notranslate"><span class="pre">OPENMC_CROSS_SECTIONS</span></code> environment
+variable</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">libraries</span></code></dt><dd><p>The incident-neutron libraries to process: either a list of names as they
+appear in <code class="docutils literal notranslate"><span class="pre">cross_sections.xml</span></code> (for example <code class="docutils literal notranslate"><span class="pre">[&quot;H1&quot;,</span> <span class="pre">&quot;U235&quot;]</span></code>), or
+<code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> for every neutron library in the file. If it is left out, no
+neutron libraries are processed.</p>
+<p><em>Default</em>: none</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">thermal</span></code></dt><dd><p>The thermal scattering (S(a,b)) libraries to process: a list of names (for
+example <code class="docutils literal notranslate"><span class="pre">[&quot;c_H_in_H2O&quot;,</span> <span class="pre">&quot;c_Graphite&quot;]</span></code>), or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>. If it is left out, no thermal
+libraries are processed. At least one of <code class="docutils literal notranslate"><span class="pre">libraries</span></code> and <code class="docutils literal notranslate"><span class="pre">thermal</span></code> is
+required.</p>
+<p><em>Default</em>: none</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">temperatures</span></code></dt><dd><p>The temperatures to process, in K: a list of numbers or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> for every
+temperature each library holds. Each requested temperature is matched to the
+nearest temperature tabulated in the library. A requested temperature that
+a library does not have within <code class="docutils literal notranslate"><span class="pre">temperature_tolerance</span></code> is skipped for that
+library, with a warning; a library left with no
+temperatures is skipped, with a warning. Inelastic data do not depend on
+temperature and are written once per library; elastic scattering and fission
+data are written for each temperature.</p>
+<p><em>Default</em>: <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">temperature_tolerance</span></code></dt><dd><p>The largest allowed difference, in K, between a requested temperature and the
+library temperature it is matched to.</p>
+<p><em>Default</em>: <code class="docutils literal notranslate"><span class="pre">50.0</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">groups</span></code></dt><dd><p>The outgoing energy group structure: either the name of a predefined
+structure, such as <code class="docutils literal notranslate"><span class="pre">&quot;CASMO-70&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">ndpp</span> <span class="pre">--list-groups</span></code> lists them all),
+or a list of group edges in eV in increasing order, such as
+<code class="docutils literal notranslate"><span class="pre">[0.0,</span> <span class="pre">0.625,</span> <span class="pre">2.0e7]</span></code> for two groups.</p>
+<p><em>Required</em></p>
+</dd>
+</dl>
+</section>
+<section id="scatter-table">
+<h2><span class="section-number">2.5. </span><code class="docutils literal notranslate"><span class="pre">[scatter]</span></code> Table<a class="headerlink" href="#scatter-table" title="Link to this heading">¶</a></h2>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">format</span></code></dt><dd><p>How the angular distribution of scattering is represented:
+<code class="docutils literal notranslate"><span class="pre">&quot;legendre&quot;</span></code> for Legendre moments, or <code class="docutils literal notranslate"><span class="pre">&quot;histogram&quot;</span></code> for equal-width
+bins in the scattering cosine.</p>
+<p><em>Default</em>: <code class="docutils literal notranslate"><span class="pre">&quot;legendre&quot;</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">order</span></code></dt><dd><p>The Legendre order (0 to 10) for <code class="docutils literal notranslate"><span class="pre">&quot;legendre&quot;</span></code>, or the number of bins
+(1 to 32) for <code class="docutils literal notranslate"><span class="pre">&quot;histogram&quot;</span></code>.</p>
+<p><em>Default</em>: <code class="docutils literal notranslate"><span class="pre">5</span></code></p>
+</dd>
+</dl>
+</section>
+<section id="settings-table">
+<h2><span class="section-number">2.6. </span><code class="docutils literal notranslate"><span class="pre">[settings]</span></code> Table<a class="headerlink" href="#settings-table" title="Link to this heading">¶</a></h2>
+<p>These settings apply to every library in the run. Any of them can be changed
+for one library, as described in <a class="reference internal" href="#usersguide-library-tables"><span class="std std-ref">[library.&lt;name&gt;] Tables</span></a>.</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">grid_tolerance</span></code></dt><dd><p>The relative tolerance used when building and thinning the incoming energy
+grid. Must be greater than 0 and at most 1.</p>
+<p><em>Default</em>: <code class="docutils literal notranslate"><span class="pre">1e-3</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">minimum_relative_threshold</span></code></dt><dd><p>At each incoming energy, the outgoing groups whose total (the P0 moment, or
+the sum over cosine bins) is below this fraction of the total over all
+groups are not stored. Must be from 0 to 1.</p>
+<p><em>Default</em>: <code class="docutils literal notranslate"><span class="pre">1e-6</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">freegas_cutoff</span></code></dt><dd><p>The energy, as a multiple of kT, below which the free gas target motion
+treatment is used for elastic scattering. <code class="docutils literal notranslate"><span class="pre">inf</span></code> (written <code class="docutils literal notranslate"><span class="pre">inf</span></code> in TOML)
+uses it at all energies. Only used by neutron libraries.</p>
+<p><em>Default</em>: 400, except infinity for nuclides lighter than a neutron
+(H-1)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">thermal_interpolation</span></code></dt><dd><p>How continuous S(a,b) inelastic data are used between the tabulated incoming
+energies: <code class="docutils literal notranslate"><span class="pre">&quot;nearest&quot;</span></code> uses the table nearest in incoming energy, which is
+how a Monte Carlo code samples these data; <code class="docutils literal notranslate"><span class="pre">&quot;linear&quot;</span></code> interpolates
+linearly between the two tables on either side. Only used by thermal
+libraries.</p>
+<p><em>Default</em>: <code class="docutils literal notranslate"><span class="pre">&quot;nearest&quot;</span></code></p>
+</dd>
+</dl>
+<p>A setting that has no effect on a library (<code class="docutils literal notranslate"><span class="pre">freegas_cutoff</span></code> on a thermal
+library, for example) is reported with a warning.</p>
+</section>
+<section id="library-name-tables">
+<span id="usersguide-library-tables"></span><h2><span class="section-number">2.7. </span><code class="docutils literal notranslate"><span class="pre">[library.&lt;name&gt;]</span></code> Tables<a class="headerlink" href="#library-name-tables" title="Link to this heading">¶</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">[library.&lt;name&gt;]</span></code> table changes settings for the library <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code>
+alone. It accepts every <code class="docutils literal notranslate"><span class="pre">[settings]</span></code> key, and <code class="docutils literal notranslate"><span class="pre">temperatures</span></code>, which
+replaces the top-level <code class="docutils literal notranslate"><span class="pre">temperatures</span></code> for that library. The library must be
+one of those being processed.</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[library.c_H_in_H2O]</span>
+<span class="n">temperatures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">293.6</span><span class="p">]</span>
+<span class="n">thermal_interpolation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"linear"</span>
+</pre></div>
 </div>
-</div>
+</section>
+<section id="output-table">
+<h2><span class="section-number">2.8. </span><code class="docutils literal notranslate"><span class="pre">[output]</span></code> Table<a class="headerlink" href="#output-table" title="Link to this heading">¶</a></h2>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">path</span></code></dt><dd><p>Path of the HDF5 file to write.</p>
+<p><em>Default</em>: <code class="docutils literal notranslate"><span class="pre">&quot;ndpp_lib.h5&quot;</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mode</span></code></dt><dd><p>What to do if the file already exists. <code class="docutils literal notranslate"><span class="pre">&quot;append&quot;</span></code> adds the libraries the
+file does not already hold and leaves the rest untouched, so a run that was
+stopped can be restarted; the file must have been written with the same
+group structure, scattering format and order, and settings, otherwise the
+run stops with an error. <code class="docutils literal notranslate"><span class="pre">&quot;overwrite&quot;</span></code> replaces the file. <code class="docutils literal notranslate"><span class="pre">&quot;new&quot;</span></code> stops
+with an error if the file exists.</p>
+<p><em>Default</em>: <code class="docutils literal notranslate"><span class="pre">&quot;append&quot;</span></code></p>
+</dd>
+</dl>
+<p>Each library in the output records the input it was made from; see
+<a class="reference internal" href="output.html#usersguide-output"><span class="std std-ref">The Output File Format</span></a>.</p>
+</section>
+<section id="run-table">
+<h2><span class="section-number">2.9. </span><code class="docutils literal notranslate"><span class="pre">[run]</span></code> Table<a class="headerlink" href="#run-table" title="Link to this heading">¶</a></h2>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">threads</span></code></dt><dd><p>The number of threads to use: a positive integer, or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> for every
+available processor.</p>
+<p><em>Default</em>: <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></dt><dd><p>How much progress is printed: 0 prints only warnings and errors; 1 prints a
+summary of the run, then the name of each library as it starts and its wall
+time when it is written; 2 also prints each step of each library as it
+starts, with its wall time when it ends. A step is one kind of data, with
+the reactions it includes, at one temperature, for example
+<code class="docutils literal notranslate"><span class="pre">Inelastic</span> <span class="pre">scattering</span> <span class="pre">(MT</span> <span class="pre">16-17,</span> <span class="pre">51-91)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">Elastic</span> <span class="pre">scattering</span> <span class="pre">(MT</span> <span class="pre">2)</span> <span class="pre">at</span> <span class="pre">294K</span></code>. The inelastic reactions are processed
+together, in parallel, so they make up one step. Progress is written out as
+soon as it is printed, so it also appears at once when the output is
+redirected to a file (for example, with <code class="docutils literal notranslate"><span class="pre">nohup</span></code>).</p>
+<p><em>Default</em>: <code class="docutils literal notranslate"><span class="pre">1</span></code></p>
+</dd>
+</dl>
+</section>
+</section>
 
 
+            <div class="clearer"></div>
           </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/ndpp_small.png" alt="Logo of NDPP"/>
+            </a></p>
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">2. Writing the Input File</a><ul>
+<li><a class="reference internal" href="#toml-basics">2.1. TOML Basics</a></li>
+<li><a class="reference internal" href="#a-short-example">2.2. A Short Example</a></li>
+<li><a class="reference internal" href="#running-the-input">2.3. Running the Input</a></li>
+<li><a class="reference internal" href="#top-level-keys">2.4. Top-Level Keys</a></li>
+<li><a class="reference internal" href="#scatter-table">2.5. <code class="docutils literal notranslate"><span class="pre">[scatter]</span></code> Table</a></li>
+<li><a class="reference internal" href="#settings-table">2.6. <code class="docutils literal notranslate"><span class="pre">[settings]</span></code> Table</a></li>
+<li><a class="reference internal" href="#library-name-tables">2.7. <code class="docutils literal notranslate"><span class="pre">[library.&lt;name&gt;]</span></code> Tables</a></li>
+<li><a class="reference internal" href="#output-table">2.8. <code class="docutils literal notranslate"><span class="pre">[output]</span></code> Table</a></li>
+<li><a class="reference internal" href="#run-table">2.9. <code class="docutils literal notranslate"><span class="pre">[run]</span></code> Table</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="install.html"
+                          title="previous chapter"><span class="section-number">1. </span>Installation and Configuration</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="output.html"
+                          title="next chapter"><span class="section-number">3. </span>The Output File Format</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/usersguide/input.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
           <a href="../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="utilities.html" title="3. NDPP Utilities"
+          <a href="output.html" title="3. The Output File Format"
              >next</a> |</li>
         <li class="right" >
           <a href="install.html" title="1. Installation and Configuration"
              >previous</a> |</li>
-        <li><a href="../index.html">NDPP Documentation</a> &raquo;</li>
-          <li><a href="index.html" >User&#8217;s Guide</a> &raquo;</li> 
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >User’s Guide</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">2. </span>Writing the Input File</a></li> 
       </ul>
     </div>
 
-    <div class="footer">
-        &copy; Copyright 2013-2014, Adam G Nelson and Contributors.
-      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.2.2.
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2013-2026, Adam G Nelson and Contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
 <script type="text/javascript">
 

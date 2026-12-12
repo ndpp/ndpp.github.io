@@ -1,411 +1,280 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>1. Installation and Configuration &mdash; NDPP Documentation</title>
-    
-    <link rel="stylesheet" href="../_static/sphinxdoc.css" type="text/css" />
-    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.0',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../_static/jquery.js"></script>
-    <script type="text/javascript" src="../_static/underscore.js"></script>
-    <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="NDPP Documentation" href="../index.html" />
-    <link rel="up" title="User’s Guide" href="index.html" />
-    <link rel="next" title="2. Writing XML Input Files" href="input.html" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1. Installation and Configuration &#8212; NDPP Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <script src="../_static/documentation_options.js?v=25d36582"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="2. Writing the Input File" href="input.html" />
     <link rel="prev" title="User’s Guide" href="index.html" /> 
-  </head>
-  <body>
-    <div class="related">
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
           <a href="../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="input.html" title="2. Writing XML Input Files"
+          <a href="input.html" title="2. Writing the Input File"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="index.html" title="User’s Guide"
              accesskey="P">previous</a> |</li>
-        <li><a href="../index.html">NDPP Documentation</a> &raquo;</li>
-          <li><a href="index.html" accesskey="U">User&#8217;s Guide</a> &raquo;</li> 
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">User’s Guide</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">1. </span>Installation and Configuration</a></li> 
       </ul>
-    </div>
-      <div class="sphinxsidebar">
-        <div class="sphinxsidebarwrapper">
-            <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/ndpp_small.png" alt="Logo"/>
-            </a></p>
-  <h3><a href="../index.html">Table Of Contents</a></h3>
-  <ul>
-<li><a class="reference internal" href="#">1. Installation and Configuration</a><ul>
-<li><a class="reference internal" href="#building-from-source">1.1. Building from Source</a><ul>
-<li><a class="reference internal" href="#prerequisites">1.1.1. Prerequisites</a></li>
-<li><a class="reference internal" href="#obtaining-the-source">1.1.2. Obtaining the Source</a></li>
-<li><a class="reference internal" href="#build-configuration">1.1.3. Build Configuration</a></li>
-<li><a class="reference internal" href="#compiling-on-linux-and-mac-os-x">1.1.4. Compiling on Linux and Mac OS X</a></li>
-<li><a class="reference internal" href="#compiling-on-windows">1.1.5. Compiling on Windows</a><ul>
-<li><a class="reference internal" href="#using-cygwin">1.1.5.1. Using Cygwin</a></li>
-<li><a class="reference internal" href="#using-mingw">1.1.5.2. Using MinGW</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a class="reference internal" href="#cross-section-configuration">1.2. Cross Section Configuration</a><ul>
-<li><a class="reference internal" href="#using-endf-b-vii-1-cross-sections-from-nndc">1.2.1. Using ENDF/B-VII.1 Cross Sections from NNDC</a></li>
-<li><a class="reference internal" href="#using-jeff-cross-sections-from-oecd-nea">1.2.2. Using JEFF Cross Sections from OECD/NEA</a></li>
-<li><a class="reference internal" href="#using-cross-sections-from-mcnp">1.2.3. Using Cross Sections from MCNP</a></li>
-<li><a class="reference internal" href="#using-cross-sections-from-serpent">1.2.4. Using Cross Sections from Serpent</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#running-ndpp">1.3. Running NDPP</a></li>
-</ul>
-</li>
-</ul>
-
-  <h4>Previous topic</h4>
-  <p class="topless"><a href="index.html"
-                        title="previous chapter">User&#8217;s Guide</a></p>
-  <h4>Next topic</h4>
-  <p class="topless"><a href="input.html"
-                        title="next chapter">2. Writing XML Input Files</a></p>
-  <h3>This Page</h3>
-  <ul class="this-page-menu">
-    <li><a href="../_sources/usersguide/install.txt"
-           rel="nofollow">Show Source</a></li>
-  </ul>
-<div id="searchbox" style="display: none">
-  <h3>Quick search</h3>
-    <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" />
-      <input type="submit" value="Go" />
-      <input type="hidden" name="check_keywords" value="yes" />
-      <input type="hidden" name="area" value="default" />
-    </form>
-    <p class="searchtip" style="font-size: 90%">
-    Enter search terms or a module, class or function name.
-    </p>
-</div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
-        </div>
-      </div>
+    </div>  
 
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
-          <div class="body">
+          <div class="body" role="main">
             
-  <div class="section" id="installation-and-configuration">
-<span id="usersguide-install"></span><h1>1. Installation and Configuration<a class="headerlink" href="#installation-and-configuration" title="Permalink to this headline">¶</a></h1>
-<div class="section" id="building-from-source">
-<h2>1.1. Building from Source<a class="headerlink" href="#building-from-source" title="Permalink to this headline">¶</a></h2>
-<div class="section" id="prerequisites">
-<h3>1.1.1. Prerequisites<a class="headerlink" href="#prerequisites" title="Permalink to this headline">¶</a></h3>
-<div class="admonition-required admonition">
-<p class="first admonition-title">Required</p>
-<ul class="last">
-<li><p class="first">A Fortran compiler such as <a class="reference external" href="http://gcc.gnu.org/wiki/GFortran">gfortran</a></p>
-<p>In order to compile NDPP, you will need to have a Fortran compiler
-installed on your machine. Since a number of Fortran 2003/2008 features
-are used in the code, it is recommended that you use the latest version of
-whatever compiler you choose. For <a class="reference external" href="http://gcc.gnu.org/wiki/GFortran">gfortran</a>, it is necessary to use
-version 4.6.0 or above.</p>
-<p>If you are using Debian or a Debian derivative such as Ubuntu, you can
-install the gfortran compiler using the following command:</p>
-<div class="highlight-python"><div class="highlight"><pre>sudo apt-get install gfortran
-</pre></div>
-</div>
+  <section id="installation-and-configuration">
+<span id="usersguide-install"></span><h1><span class="section-number">1. </span>Installation and Configuration<a class="headerlink" href="#installation-and-configuration" title="Link to this heading">¶</a></h1>
+<p>NDPP is a Python package with a compiled C++ core. The Python layer reads the
+input file and the nuclear data and writes the output; all of the numerical
+work is done by the C++ core, which is parallelized with OpenMP. Installing
+NDPP with <code class="docutils literal notranslate"><span class="pre">pip</span></code> compiles the core and installs the <code class="docutils literal notranslate"><span class="pre">ndpp</span></code> command.</p>
+<p>NDPP runs on Linux and macOS. Windows is not supported.</p>
+<section id="prerequisites">
+<h2><span class="section-number">1.1. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<div class="error admonition">
+<p class="admonition-title">Required</p>
+<ul>
+<li><p><a class="reference external" href="https://www.python.org">Python</a> 3.11 or newer, with <code class="docutils literal notranslate"><span class="pre">pip</span></code></p></li>
+<li><p>A C++17 compiler, such as <a class="reference external" href="https://gcc.gnu.org">gcc</a> 9 or newer or <a class="reference external" href="https://clang.llvm.org">clang</a> 10 or newer</p></li>
+<li><p><a class="reference external" href="https://cmake.org">CMake</a> 3.18 or newer (<code class="docutils literal notranslate"><span class="pre">pip</span></code> installs it if it is missing)</p></li>
+<li><p>The Python API of <a class="reference external" href="https://docs.openmc.org">OpenMC</a></p>
+<p>NDPP reads its nuclear data with OpenMC’s Python package,
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">openmc.data</span></code>, so that package must be installed first. It is not
+on PyPI; install it from source as described below, or with conda from
+conda-forge. Only the Python package is needed, not the OpenMC
+executable.</p>
 </li>
+<li><p><a class="reference external" href="https://numpy.org">NumPy</a>, <a class="reference external" href="https://scipy.org">SciPy</a> and <a class="reference external" href="https://www.h5py.org">h5py</a>, which <code class="docutils literal notranslate"><span class="pre">pip</span></code> installs with NDPP</p></li>
 </ul>
 </div>
-<div class="admonition-optional admonition">
-<p class="first admonition-title">Optional</p>
-<ul class="last">
-<li><p class="first">An MPI implementation for distributed-memory parallel runs</p>
+<div class="note admonition">
+<p class="admonition-title">Optional</p>
+<ul>
+<li><p><a class="reference external" href="https://www.openmp.org">OpenMP</a></p>
+<p>The C++ core uses OpenMP to process the incoming energies of a library in
+parallel. gcc and LLVM clang support it out of the box; on macOS, Apple’s
+clang needs the <code class="docutils literal notranslate"><span class="pre">libomp</span></code> library (for example, <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span>
+<span class="pre">libomp</span></code>). If OpenMP is not found, NDPP is built without it and runs on
+one thread.</p>
 </li>
-<li><p class="first">This feature is not yet implemented*</p>
-<p>To compile with support for parallel runs on a distributed-memory
-architecture, you will need to have a valid implementation of MPI
-installed on your machine. The code has been tested and is known to work
-with the latest versions of both <a class="reference external" href="http://www.open-mpi.org">OpenMPI</a> and <a class="reference external" href="http://www.mpich.org">MPICH</a>. Note that if using
-OpenMPI, make sure that &#8211;with-mpi-f90-size is not set to medium or large
-since this may prevent MPI calls from completing successfully in
-NDPP. OpenMPI and/or MPICH can be installed on Debian derivatives
+<li><p><a class="reference external" href="https://git-scm.com">git</a>, to obtain the source code and the OpenMC Python API</p></li>
+<li><p><a class="reference external" href="https://pytest.org">pytest</a>, to run the tests</p></li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org">Sphinx</a>, to build this documentation</p></li>
+</ul>
+</div>
+</section>
+<section id="obtaining-the-source">
+<h2><span class="section-number">1.2. </span>Obtaining the Source<a class="headerlink" href="#obtaining-the-source" title="Link to this heading">¶</a></h2>
+<p>All NDPP source code is hosted on <a class="reference external" href="https://github.com/ndpp/ndpp">GitHub</a>. With <a class="reference external" href="https://git-scm.com">git</a> installed, download it
 with:</p>
-<div class="highlight-python"><div class="highlight"><pre>sudo apt-get install mpich2 libmpich2-dev
-sudo apt-get install openmpi1.6-bin libopenmpi1.6-dev
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">ndpp</span><span class="o">/</span><span class="n">ndpp</span><span class="o">.</span><span class="n">git</span>
+<span class="n">cd</span> <span class="n">ndpp</span>
 </pre></div>
 </div>
-</li>
-<li><p class="first"><a class="reference external" href="http://www.hdfgroup.org/HDF5/">HDF5</a> Library for portable binary output format</p>
-<p>To compile with support for <a class="reference external" href="http://www.hdfgroup.org/HDF5/">HDF5</a> output (highly recommended), you will
-need to have HDF5 installed on your computer. The installed version will
-need to have been compiled with the same compiler you intend to compile
-NDPP with.</p>
-</li>
-<li><p class="first"><a class="reference external" href="http://git-scm.com">git</a> version control software for obtaining source code</p>
-</li>
-</ul>
-</div>
-</div>
-<div class="section" id="obtaining-the-source">
-<h3>1.1.2. Obtaining the Source<a class="headerlink" href="#obtaining-the-source" title="Permalink to this headline">¶</a></h3>
-<p>All NDPP source code is hosted on <a class="reference external" href="https://github.com/ndpp/ndpp">GitHub</a>. You can download the source code
-directly from GitHub or, if you have the <a class="reference external" href="http://git-scm.com">git</a> version control software installed
-on your computer, you can use git to obtain the source code. The latter method
-has the benefit that it is easy to receive updates directly from the GitHub
-repository. With git installed and setup, the following command will download
-the full source code from the GitHub repository:</p>
-<div class="highlight-python"><div class="highlight"><pre>git clone git@ndpp.org:ndpp/ndpp.git
+<p>The <code class="docutils literal notranslate"><span class="pre">develop</span></code> branch holds the latest development version.</p>
+</section>
+<section id="installing-the-code">
+<h2><span class="section-number">1.3. </span>Installing the Code<a class="headerlink" href="#installing-the-code" title="Link to this heading">¶</a></h2>
+<p>It is best to install NDPP in its own Python virtual environment (or conda
+environment), so that its dependencies do not affect other software:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/envs/ndpp
+<span class="nb">source</span><span class="w"> </span>~/envs/ndpp/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
 </pre></div>
 </div>
-<p>By default, the cloned repository will be set to the development branch. To
-switch to the source of the latest stable release, run the following commands:</p>
-<div class="highlight-python"><div class="highlight"><pre>cd ndpp/src
-git checkout master
+<p>Then install the OpenMC Python API, followed by NDPP from the directory that
+holds its source code:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"openmc @ git+https://github.com/openmc-dev/openmc.git@develop"</span>
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
 </pre></div>
 </div>
-</div>
-<div class="section" id="build-configuration">
-<h3>1.1.3. Build Configuration<a class="headerlink" href="#build-configuration" title="Permalink to this headline">¶</a></h3>
-<p>All configuration for NDPP is done within the Makefile located in
-<tt class="docutils literal"><span class="pre">src/Makefile</span></tt>. In the Makefile, you will see that there are a number of User
-Options which can be changed. It is recommended that you do not change anything
-else in the Makefile unless you are experienced with compiling and building
-software using Makefiles. The following parameters can be set from the User
-Options sections in the Makefile:</p>
-<dl class="docutils">
-<dt>COMPILER</dt>
-<dd>This variable tells the Makefile which compiler to use. Valid options are
-gnu, and intel The default is gnu (gfortran).</dd>
-<dt>DEBUG</dt>
-<dd>Enables debugging when compiling. The flags added are dependent on which
-compiler is used.</dd>
-<dt>PROFILE</dt>
-<dd>Enables profiling using the GNU profiler, gprof.</dd>
-<dt>OPTIMIZE</dt>
-<dd>Enables high-optimization using compiler-dependent flags. For gfortran and
-Intel Fortran, this compiles with -O3.</dd>
-<dt>MPI</dt>
-<dd>Enables parallel runs using the Message Passing Interface. The MPI_DIR
-variable should be set to the base directory of the MPI implementation.</dd>
-<dt>OPENMP</dt>
-<dd>Enables shared-memory parallelism using the OpenMP API. The Fortran compiler
-must support OpenMP.</dd>
-<dt>HDF5</dt>
-<dd>Enables HDF5 output in addition to normal screen and text file output. The
-HDF5_DIR variable should be set to the base directory of the HDF5
-installation.
-* This feature is not yet implemented*</dd>
-</dl>
-<p>It is also possible to change these options from the command line itself. For
-example, if you want to compile with DEBUG turned on without actually change the
-Makefile, you can enter the following from a terminal:</p>
-<div class="highlight-python"><div class="highlight"><pre>make DEBUG=yes
+<p>The second command compiles the C++ core, which takes a minute or two. Check
+the installation with:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>ndpp<span class="w"> </span>--help
+ndpp<span class="w"> </span>--list-groups
 </pre></div>
 </div>
-</div>
-<div class="section" id="compiling-on-linux-and-mac-os-x">
-<h3>1.1.4. Compiling on Linux and Mac OS X<a class="headerlink" href="#compiling-on-linux-and-mac-os-x" title="Permalink to this headline">¶</a></h3>
-<p>To compile NDPP on Linux or Max OS X, run the following commands from within
-the root directory of the source code:</p>
-<div class="highlight-sh"><div class="highlight"><pre><span class="nb">cd </span>src
-make
-sudo make install
+<p>The <code class="docutils literal notranslate"><span class="pre">ndpp</span></code> command is available whenever the environment is active.</p>
+<section id="installing-for-development">
+<h3><span class="section-number">1.3.1. </span>Installing for Development<a class="headerlink" href="#installing-for-development" title="Link to this heading">¶</a></h3>
+<p>To work on NDPP itself, install it in editable mode, with the tests’ extra
+requirements. The options below build the C++ core inside the source tree,
+which the tests expect:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>scikit-build-core<span class="w"> </span>nanobind
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<span class="w"> </span>-Ceditable.mode<span class="o">=</span>inplace<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[test]"</span>
 </pre></div>
 </div>
-<p>This will build an executable named <tt class="docutils literal"><span class="pre">ndpp</span></tt> and install it (by default in
-/usr/local/bin).</p>
-</div>
-<div class="section" id="compiling-on-windows">
-<h3>1.1.5. Compiling on Windows<a class="headerlink" href="#compiling-on-windows" title="Permalink to this headline">¶</a></h3>
-<div class="section" id="using-cygwin">
-<h4>1.1.5.1. Using Cygwin<a class="headerlink" href="#using-cygwin" title="Permalink to this headline">¶</a></h4>
-<p>One option for compiling NDPP on a Windows operating system is to use <a class="reference external" href="http://cygwin.com/">Cygwin</a>,
-a Linux-like environment for Windows. You will need to first <a class="reference external" href="http://cygwin.com/setup.exe">install
-Cygwin</a>. When you are asked to select packages, make sure the following are
-selected:</p>
-<ul class="simple">
-<li>Devel: gcc4-core</li>
-<li>Devel: gcc4-fortran</li>
-<li>Devel: make</li>
-</ul>
-<p>If you plan on obtaining the source code directly using git, select the
-following packages:</p>
-<ul class="simple">
-<li>Devel: git</li>
-<li>Devel: git-completion (Optional)</li>
-<li>Devel: gitk (Optional)</li>
-</ul>
-<p>In order to use the Python scripts provided with NDPP, you will also need to
-install Python. This can be done within Cygwin or directly in Windows. To
-install within Cygwin, select the following packages:</p>
-<ul class="simple">
-<li>Python: python (Version &gt; 2.7 recommended)</li>
-</ul>
-<p>Once you have obtained the source code, run the following commands from within
-the source code root directory:</p>
-<div class="highlight-sh"><div class="highlight"><pre><span class="nb">cd </span>src
-make
+<p>Changes to the Python files take effect at once. After changing the C++ core
+(<code class="docutils literal notranslate"><span class="pre">ndpp/core</span></code> or <code class="docutils literal notranslate"><span class="pre">src/bindings.cpp</span></code>), run the second command again to
+rebuild it.</p>
+</section>
+<section id="running-the-tests">
+<h3><span class="section-number">1.3.2. </span>Running the Tests<a class="headerlink" href="#running-the-tests" title="Link to this heading">¶</a></h3>
+<p>The Python tests use synthetic nuclear data, so they need no data library:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests<span class="w">              </span><span class="c1"># the quick tests</span>
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests<span class="w"> </span>--run-slow<span class="w">   </span><span class="c1"># all of them, as in continuous integration</span>
 </pre></div>
 </div>
-<p>This will build an executable named <tt class="docutils literal"><span class="pre">ndpp</span></tt>.</p>
-</div>
-<div class="section" id="using-mingw">
-<h4>1.1.5.2. Using MinGW<a class="headerlink" href="#using-mingw" title="Permalink to this headline">¶</a></h4>
-<p>An alternate option for installing NDPP on Windows is using <a class="reference external" href="http://www.mingw.org">MinGW</a>, which
-stands for Minimalist GNU for Windows. An executable for installing the MinGW
-distribution is available on <a class="reference external" href="http://sourceforge.net/projects/mingw">SourceForge</a>. When installing MinGW, make sure the
-following components are selected:</p>
-<ul class="simple">
-<li>MinGW Compiler Suite: Fortran Compiler</li>
-<li>MSYS Basic System</li>
-</ul>
-<p>Once MinGW is installed, copy the NDPP source distribution to your MinGW home
-directory (usually C:\MinGW\msys\1.0\home\YourUsername). Once you have
-the source code in place, run the following commands from within the MinGW shell
-in the root directory of the NDPP distribution:</p>
-<div class="highlight-sh"><div class="highlight"><pre><span class="nb">cd </span>src
-make
+<p>The C++ core also has unit tests of its own, built with CMake and <a class="reference external" href="https://github.com/catchorg/Catch2">Catch2</a>
+(which CMake downloads if it is not installed):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DNDPP_BUILD_PYTHON<span class="o">=</span>OFF<span class="w"> </span>-DNDPP_BUILD_TESTS<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build
+ctest<span class="w"> </span>--test-dir<span class="w"> </span>build
 </pre></div>
 </div>
-<p>This will build an executable named <tt class="docutils literal"><span class="pre">ndpp</span></tt>.</p>
-</div>
-</div>
-</div>
-<div class="section" id="cross-section-configuration">
-<h2>1.2. Cross Section Configuration<a class="headerlink" href="#cross-section-configuration" title="Permalink to this headline">¶</a></h2>
-<p>In order to run a simulation with NDPP, you will need cross section data for
-each nuclide in your problem. Since NDPP uses ACE format cross sections, you
-can use nuclear data that was processed with <a class="reference external" href="http://t2.lanl.gov/nis/codes.shtml">NJOY</a>, such as that distributed
-with <a class="reference external" href="http://mcnp.lanl.gov">MCNP</a> or <a class="reference external" href="http://montecarlo.vtt.fi">Serpent</a>. Several sources provide free processed ACE data as
-described below. The TALYS-based evaluated nuclear data library, <a class="reference external" href="ftp://ftp.nrg.eu/pub/www/talys/tendl2012/tendl2012.html">TENDL</a>, is also
-openly available in ACE format.</p>
-<p>In the following discussion, note that the <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file can be
-the same as is used by <a class="reference external" href="https://github.com/mit-crpg/openmc">OpenMC</a>.  Therefore, these steps can be skipped if
-<a class="reference external" href="https://github.com/mit-crpg/openmc">OpenMC</a> is currently installed on the system.</p>
-<div class="section" id="using-endf-b-vii-1-cross-sections-from-nndc">
-<h3>1.2.1. Using ENDF/B-VII.1 Cross Sections from NNDC<a class="headerlink" href="#using-endf-b-vii-1-cross-sections-from-nndc" title="Permalink to this headline">¶</a></h3>
-<p>The <a class="reference external" href="http://www.nndc.bnl.gov/endf/b7.1/acefiles.html">NNDC</a> provides ACE data from the ENDF/B-VII.1 neutron and thermal scattering
-sublibraries at four temperatures processed using <a class="reference external" href="http://t2.lanl.gov/nis/codes.shtml">NJOY</a>. To use this data with
-NDPP, a script is provided with NDPP that will automatically download,
-extract, and set up a configuration file:</p>
-<div class="highlight-sh"><div class="highlight"><pre><span class="nb">cd </span>ndpp/data
-python get_nndc_data.py
+</section>
+<section id="building-the-documentation">
+<h3><span class="section-number">1.3.3. </span>Building the Documentation<a class="headerlink" href="#building-the-documentation" title="Link to this heading">¶</a></h3>
+<p>The documentation is built with <a class="reference external" href="https://www.sphinx-doc.org">Sphinx</a>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>sphinx
+<span class="nb">cd</span><span class="w"> </span>docs
+make<span class="w"> </span>html
 </pre></div>
 </div>
-<p>At this point, you should set the <span class="target" id="index-0"></span><tt class="xref std std-envvar docutils literal"><span class="pre">CROSS_SECTIONS</span></tt> environment variable
-to the absolute path of the file <tt class="docutils literal"><span class="pre">ndpp/data/nndc/cross_sections.xml</span></tt>.</p>
-</div>
-<div class="section" id="using-jeff-cross-sections-from-oecd-nea">
-<h3>1.2.2. Using JEFF Cross Sections from OECD/NEA<a class="headerlink" href="#using-jeff-cross-sections-from-oecd-nea" title="Permalink to this headline">¶</a></h3>
-<p>The <a class="reference external" href="http://www.oecd-nea.org">NEA</a> provides processed ACE data from the <a class="reference external" href="http://www.oecd-nea.org/dbdata/jeff/">JEFF</a> nuclear library upon
-request. A DVD of the data can be requested <a class="reference external" href="http://www.oecd-nea.org/dbdata/pubs/jeff312-cd.html">here</a>. To use this data with NDPP,
-the following steps must be taken:</p>
-<ol class="arabic">
-<li><p class="first">Copy and unzip the data on the DVD to a directory on your computer.</p>
-</li>
-<li><p class="first">In the root directory, a file named <tt class="docutils literal"><span class="pre">xsdir</span></tt>, or some variant thereof,
-should be present. This file contains a listing of all the cross sections and
-is used by MCNP. This file should be converted to a <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt>
-file for use with NDPP. A Python script is provided in the NDPP
-distribution for this purpose:</p>
-<div class="highlight-sh"><div class="highlight"><pre>ndpp/src/utils/convert_xsdir.py xsdir31 cross_sections.xml
+<p>The pages are written to <code class="docutils literal notranslate"><span class="pre">docs/build/html</span></code>.</p>
+</section>
+</section>
+<section id="nuclear-data-for-processing">
+<h2><span class="section-number">1.4. </span>Nuclear Data for Processing<a class="headerlink" href="#nuclear-data-for-processing" title="Link to this heading">¶</a></h2>
+<p>NDPP processes nuclear data libraries in OpenMC’s HDF5 format, listed in a
+<code class="docutils literal notranslate"><span class="pre">cross_sections.xml</span></code> file. Ready-made libraries from ENDF/B, JEFF and other
+evaluations can be downloaded from the <a class="reference external" href="https://openmc.org/data/">OpenMC data libraries</a> page; each
+comes with its <code class="docutils literal notranslate"><span class="pre">cross_sections.xml</span></code>. Data in the ACE format can be converted
+to HDF5 with <code class="xref py py-mod docutils literal notranslate"><span class="pre">openmc.data</span></code> (<code class="docutils literal notranslate"><span class="pre">IncidentNeutron.from_ace</span></code> or
+<code class="docutils literal notranslate"><span class="pre">ThermalScattering.from_ace</span></code>, then <code class="docutils literal notranslate"><span class="pre">export_to_hdf5</span></code>), and data can be made
+from ENDF files with <code class="docutils literal notranslate"><span class="pre">IncidentNeutron.from_njoy</span></code>, which runs <a class="reference external" href="https://www.njoy21.io">NJOY</a>. A
+<code class="docutils literal notranslate"><span class="pre">cross_sections.xml</span></code> for your own files is written with
+<code class="docutils literal notranslate"><span class="pre">openmc.data.DataLibrary</span></code>. See the OpenMC documentation for details.</p>
+<p>Tell NDPP where the <code class="docutils literal notranslate"><span class="pre">cross_sections.xml</span></code> file is either with the
+<code class="docutils literal notranslate"><span class="pre">cross_sections</span></code> key of the input file (see <a class="reference internal" href="input.html#usersguide-input"><span class="std std-ref">Writing the Input File</span></a>) or with
+the <span class="target" id="index-0"></span><code class="xref std std-envvar docutils literal notranslate"><span class="pre">OPENMC_CROSS_SECTIONS</span></code> environment variable, which is the default.
+Setting the variable in your <code class="docutils literal notranslate"><span class="pre">.profile</span></code>, <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> (or equivalent) saves
+naming the file in every input:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">OPENMC_CROSS_SECTIONS</span><span class="o">=</span>/path/to/endfb-viii.0-hdf5/cross_sections.xml
 </pre></div>
 </div>
-</li>
-<li><p class="first">In the converted <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file, change the contents of the
-&lt;directory&gt; element to the absolute path of the directory containing the
-actual ACE files.</p>
-</li>
-<li><p class="first">Additionally, you may need to change any occurrences of upper-case &#8220;ACE&#8221;
-within the <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file to lower-case.</p>
-</li>
-<li><p class="first">Either set the <a class="reference internal" href="input.html#cross-sections"><em>&lt;cross_sections&gt; Element</em></a> in a settings.xml file or the
-<span class="target" id="index-1"></span><tt class="xref std std-envvar docutils literal"><span class="pre">CROSS_SECTIONS</span></tt> environment variable to the absolute path of the
-<tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file.</p>
-</li>
-</ol>
-</div>
-<div class="section" id="using-cross-sections-from-mcnp">
-<h3>1.2.3. Using Cross Sections from MCNP<a class="headerlink" href="#using-cross-sections-from-mcnp" title="Permalink to this headline">¶</a></h3>
-<p>To use cross sections distributed with MCNP, change the &lt;directory&gt; element in
-the <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file in the root directory of the NDPP distribution
-to the location of the MCNP cross sections. Then, either set the
-<a class="reference internal" href="input.html#cross-sections"><em>&lt;cross_sections&gt; Element</em></a> in a settings.xml file or the <span class="target" id="index-2"></span><tt class="xref std std-envvar docutils literal"><span class="pre">CROSS_SECTIONS</span></tt>
-environment variable to the absolute path of the <tt class="docutils literal"><span class="pre">cross_sections.xml</span></tt> file.</p>
-</div>
-<div class="section" id="using-cross-sections-from-serpent">
-<h3>1.2.4. Using Cross Sections from Serpent<a class="headerlink" href="#using-cross-sections-from-serpent" title="Permalink to this headline">¶</a></h3>
-<p>To use cross sections distributed with Serpent, change the &lt;directory&gt; element
-in the <tt class="docutils literal"><span class="pre">cross_sections_serpent.xml</span></tt> file in the root directory of the NDPP
-distribution to the location of the Serpent cross sections. Then, either set the
-<a class="reference internal" href="input.html#cross-sections"><em>&lt;cross_sections&gt; Element</em></a> in a settings.xml file or the <span class="target" id="index-3"></span><tt class="xref std std-envvar docutils literal"><span class="pre">CROSS_SECTIONS</span></tt>
-environment variable to the absolute path of the <tt class="docutils literal"><span class="pre">cross_sections_serpent.xml</span></tt>
-file.</p>
-</div>
-</div>
-<div class="section" id="running-ndpp">
-<h2>1.3. Running NDPP<a class="headerlink" href="#running-ndpp" title="Permalink to this headline">¶</a></h2>
-<p>Once an NDPP input file has been created (see <a class="reference internal" href="input.html#usersguide-input"><em>Writing XML Input Files</em></a>), you can
-either run the <tt class="docutils literal"><span class="pre">ndpp</span></tt> executable directly from the directory containing your
-XML input files, or you can specify as a command-line argument the directory containing
-the XML input files. For example, if the path of your NDPP executable is
-<tt class="docutils literal"><span class="pre">/home/username/ndpp/src/ndpp</span></tt> and your XML input files are in the
-directory <tt class="docutils literal"><span class="pre">/path/to/somemodel</span></tt>, one way to run the simulation would be:</p>
-<div class="highlight-sh"><div class="highlight"><pre><span class="nb">cd</span> /path/to/somemodel
-ndpp
+</section>
+<section id="running-ndpp">
+<h2><span class="section-number">1.5. </span>Running NDPP<a class="headerlink" href="#running-ndpp" title="Link to this heading">¶</a></h2>
+<p>Once an NDPP input file has been created (see <a class="reference internal" href="input.html#usersguide-input"><span class="std std-ref">Writing the Input File</span></a>), run
+it with the <code class="docutils literal notranslate"><span class="pre">ndpp</span></code> command:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>ndpp<span class="w"> </span>/path/to/somemodel/ndpp.toml
 </pre></div>
 </div>
-<p>Alternatively, you could run from any directory:</p>
-<div class="highlight-sh"><div class="highlight"><pre>ndpp /path/to/someplace
+<p>Relative paths in the input file are taken relative to the folder that holds
+it, so the command can be run from any directory. To check an input file and
+the nuclear data it names without processing anything, add <code class="docutils literal notranslate"><span class="pre">--check</span></code>; see
+<code class="docutils literal notranslate"><span class="pre">ndpp</span> <span class="pre">--help</span></code> for the other options.</p>
+<p>Processing a whole library can take hours, so on a remote machine it is
+convenient to run NDPP in the background, keeping its progress output in a
+file:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>nohup<span class="w"> </span>ndpp<span class="w"> </span>ndpp.toml<span class="w"> </span>&gt;<span class="w"> </span>ndpp.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
 </pre></div>
 </div>
-<p>Note that in the latter case, any output files will be placed in the present
-working directory which may be different from <tt class="docutils literal"><span class="pre">/path/to/somemodel</span></tt>.</p>
-</div>
-</div>
+<p>If the run is stopped, running the same input again resumes it: with the
+default <code class="docutils literal notranslate"><span class="pre">[output]</span> <span class="pre">mode</span> <span class="pre">=</span> <span class="pre">&quot;append&quot;</span></code>, the libraries that are already in the
+output file are skipped.</p>
+</section>
+</section>
 
 
+            <div class="clearer"></div>
           </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/ndpp_small.png" alt="Logo of NDPP"/>
+            </a></p>
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">1. Installation and Configuration</a><ul>
+<li><a class="reference internal" href="#prerequisites">1.1. Prerequisites</a></li>
+<li><a class="reference internal" href="#obtaining-the-source">1.2. Obtaining the Source</a></li>
+<li><a class="reference internal" href="#installing-the-code">1.3. Installing the Code</a><ul>
+<li><a class="reference internal" href="#installing-for-development">1.3.1. Installing for Development</a></li>
+<li><a class="reference internal" href="#running-the-tests">1.3.2. Running the Tests</a></li>
+<li><a class="reference internal" href="#building-the-documentation">1.3.3. Building the Documentation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nuclear-data-for-processing">1.4. Nuclear Data for Processing</a></li>
+<li><a class="reference internal" href="#running-ndpp">1.5. Running NDPP</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="index.html"
+                          title="previous chapter">User’s Guide</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="input.html"
+                          title="next chapter"><span class="section-number">2. </span>Writing the Input File</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/usersguide/install.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
           <a href="../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="input.html" title="2. Writing XML Input Files"
+          <a href="input.html" title="2. Writing the Input File"
              >next</a> |</li>
         <li class="right" >
           <a href="index.html" title="User’s Guide"
              >previous</a> |</li>
-        <li><a href="../index.html">NDPP Documentation</a> &raquo;</li>
-          <li><a href="index.html" >User&#8217;s Guide</a> &raquo;</li> 
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >User’s Guide</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">1. </span>Installation and Configuration</a></li> 
       </ul>
     </div>
 
-    <div class="footer">
-        &copy; Copyright 2013-2014, Adam G Nelson and Contributors.
-      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.2.2.
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2013-2026, Adam G Nelson and Contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
 <script type="text/javascript">
 

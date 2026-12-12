@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4. Distributions at an Incoming Energy &#8212; NDPP Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <script src="../_static/documentation_options.js?v=25d36582"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5. Two-Body Scattering, Target at Rest" href="two_body.html" />
+    <link rel="prev" title="3. Angular Representation" href="angular.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="two_body.html" title="5. Two-Body Scattering, Target at Rest"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="angular.html" title="3. Angular Representation"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">4. </span>Distributions at an Incoming Energy</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="distributions-at-an-incoming-energy">
+<span id="methods-interpolation"></span><h1><span class="section-number">4. </span>Distributions at an Incoming Energy<a class="headerlink" href="#distributions-at-an-incoming-energy" title="Link to this heading">¶</a></h1>
+<p>Secondary distributions are tabulated at a set of incoming energies
+<span class="math notranslate nohighlight">\(E_i\)</span>. NDPP integrates them at the incoming energies of its own grid
+(<a class="reference internal" href="energy_grid.html#methods-energy-grid"><span class="std std-ref">Incoming Energy Grids</span></a>), which generally fall between the tabulated
+ones, so before each integration it builds the distribution at the incoming
+energy <span class="math notranslate nohighlight">\(E\)</span> from the two tables that bound it. This chapter describes
+that construction, and the conversion of the distributions that are not
+tabulated to tabulated form.</p>
+<section id="incoming-energy-interval">
+<h2><span class="section-number">4.1. </span>Incoming Energy Interval<a class="headerlink" href="#incoming-energy-interval" title="Link to this heading">¶</a></h2>
+<p>For <span class="math notranslate nohighlight">\(E_i &lt; E \le E_{i+1}\)</span>, the tables of <span class="math notranslate nohighlight">\(E_i\)</span> and
+<span class="math notranslate nohighlight">\(E_{i+1}\)</span> are combined with the interpolation factor</p>
+<div class="math notranslate nohighlight" id="equation-interpolation-factor">
+<span class="eqno">(1)<a class="headerlink" href="#equation-interpolation-factor" title="Link to this equation">¶</a></span>\[f = \frac{E - E_i}{E_{i+1} - E_i}.\]</div>
+<p>Below the first tabulated energy the first interval is used, and above the
+last one the last interval; <span class="math notranslate nohighlight">\(f\)</span> is zero for an interval of zero width.
+The factor is linear in <span class="math notranslate nohighlight">\(E\)</span> whatever interpolation law the data give
+for the incoming energy. The one
+exception is an uncorrelated outgoing energy distribution whose incoming
+energy interpolation is a single histogram region: there the table of
+<span class="math notranslate nohighlight">\(E_i\)</span> is used as it is.</p>
+</section>
+<section id="unit-base-interpolation">
+<h2><span class="section-number">4.2. </span>Unit-Base Interpolation<a class="headerlink" href="#unit-base-interpolation" title="Link to this heading">¶</a></h2>
+<p>Outgoing energy distributions at neighboring incoming energies usually cover
+different ranges of <span class="math notranslate nohighlight">\(E'\)</span>, so interpolating their densities at the same
+<span class="math notranslate nohighlight">\(E'\)</span> would smear the end points. NDPP instead uses unit-base
+interpolation. Let the lower table have the points <span class="math notranslate nohighlight">\(x_{1,j}\)</span> and
+densities <span class="math notranslate nohighlight">\(p_{1,j}\)</span> on <span class="math notranslate nohighlight">\([a_1, b_1]\)</span>, and the upper table
+<span class="math notranslate nohighlight">\(x_{2,j}\)</span> and <span class="math notranslate nohighlight">\(p_{2,j}\)</span> on <span class="math notranslate nohighlight">\([a_2, b_2]\)</span>. Each table is mapped
+to the unit interval by</p>
+<div class="math notranslate nohighlight" id="equation-unit-base-map">
+<span class="eqno">(2)<a class="headerlink" href="#equation-unit-base-map" title="Link to this equation">¶</a></span>\[u = \frac{x - a_m}{b_m - a_m}, \qquad m = 1, 2,\]</div>
+<p>and the union of the mapped points of both tables forms the grid
+<span class="math notranslate nohighlight">\(u_k\)</span> of the result (points closer than <span class="math notranslate nohighlight">\(10^{-12}\)</span> are merged).
+At each <span class="math notranslate nohighlight">\(u_k\)</span>, the densities of the two tables at that unit-base
+position are interpolated, and the position is mapped back to an
+interpolated domain:</p>
+<div class="math notranslate nohighlight" id="equation-unit-base-interpolation">
+<span class="eqno">(3)<a class="headerlink" href="#equation-unit-base-interpolation" title="Link to this equation">¶</a></span>\[\begin{split}\begin{aligned}
+x_k &amp;= (1 - f) \left[ a_1 + u_k (b_1 - a_1) \right]
+       + f \left[ a_2 + u_k (b_2 - a_2) \right], \\
+p_k &amp;= (1 - f) \, p_1(u_k) + f \, p_2(u_k).
+\end{aligned}\end{split}\]</div>
+<p>Each table’s density is evaluated on the interval of its own mapped points
+that holds <span class="math notranslate nohighlight">\(u_k\)</span>, with the table’s interpolation law, so a histogram
+table keeps the density of the right interval at its own points. Densities
+made negative by round-off are set to zero, and the result is renormalized:
+its integral, exact for histogram and linear-linear data, is divided out. The
+result has the interpolation law of the lower table.</p>
+<p>Unit-base interpolation is applied to</p>
+<ul class="simple">
+<li><p>tabulated outgoing energy distributions (continuous tabular, Kalbach-Mann
+and correlated data);</p></li>
+<li><p>the slope and precompound fraction of Kalbach-Mann data, as functions of
+the outgoing energy (without renormalization);</p></li>
+<li><p>tabulated cosine distributions, uncorrelated, two-body or correlated. These
+all span <span class="math notranslate nohighlight">\([-1, 1]\)</span>, so the map of <a class="reference internal" href="#equation-unit-base-map">(2)</a> is the identity
+and the method reduces to interpolating the densities on the union of the
+two tables’ cosines.</p></li>
+</ul>
+<section id="correlated-cosine-distributions">
+<h3><span class="section-number">4.2.1. </span>Correlated Cosine Distributions<a class="headerlink" href="#correlated-cosine-distributions" title="Link to this heading">¶</a></h3>
+<p>In correlated energy-angle data, each tabulated outgoing energy of each
+incoming energy has its own cosine distribution. After the outgoing energy
+distribution is interpolated with <a class="reference internal" href="#equation-unit-base-interpolation">(3)</a>, NDPP builds a
+cosine distribution for each of its points <span class="math notranslate nohighlight">\(x_k\)</span>. In each bounding table
+it finds the outgoing energy at the same unit-base position <span class="math notranslate nohighlight">\(u_k\)</span>,
+interpolates linearly between the cosine distributions of the two tabulated
+outgoing energies around it, and then interpolates the two results with the
+factor <span class="math notranslate nohighlight">\(f\)</span>. Continuous cosine distributions are interpolated with
+unit-base interpolation at each step. Discrete cosine distributions are
+interpolated as mixtures: the result holds the points of both, with the
+probabilities of the lower one weighted by <span class="math notranslate nohighlight">\(1 - f\)</span> and those of the
+upper one by <span class="math notranslate nohighlight">\(f\)</span>, coincident points merged, and the probabilities
+renormalized.</p>
+<p>The cosine distribution at an outgoing energy between two of these points is
+that of the nearer point (<a class="reference internal" href="continuum.html#methods-continuum"><span class="std std-ref">Continuum Energy-Angle Distributions</span></a>).</p>
+</section>
+</section>
+<section id="analytic-outgoing-energy-spectra">
+<h2><span class="section-number">4.3. </span>Analytic Outgoing Energy Spectra<a class="headerlink" href="#analytic-outgoing-energy-spectra" title="Link to this heading">¶</a></h2>
+<p>Maxwell, evaporation and Watt spectra are analytic functions of <span class="math notranslate nohighlight">\(E'\)</span>
+whose parameters are tabulated in <span class="math notranslate nohighlight">\(E\)</span>. With <span class="math notranslate nohighlight">\(U\)</span> the restriction
+energy, the outgoing energies run from 0 to <span class="math notranslate nohighlight">\(E - U\)</span>, and the normalized
+densities are</p>
+<div class="math notranslate nohighlight" id="equation-analytic-spectra">
+<span class="eqno">(4)<a class="headerlink" href="#equation-analytic-spectra" title="Link to this equation">¶</a></span>\[\begin{split}\begin{aligned}
+\text{Maxwell:} \quad &amp; f(E') = \frac{\sqrt{E'}}{I} e^{-E'/\theta},
+&amp; I &amp;= \theta^{3/2} \left[ \frac{\sqrt{\pi}}{2} \operatorname{erf}
+   \sqrt{x} - \sqrt{x} e^{-x} \right], \\
+\text{evaporation:} \quad &amp; f(E') = \frac{E'}{I} e^{-E'/\theta},
+&amp; I &amp;= \theta^2 \left[ 1 - e^{-x} (1 + x) \right], \\
+\text{Watt:} \quad &amp; f(E') = \frac{e^{-E'/a}}{I} \sinh \sqrt{b E'},
+&amp; I &amp;= \frac{a}{2} \sqrt{\frac{\pi a b}{4}} e^{ab/4} \left[
+   \operatorname{erf}\left(\sqrt{x} - \sqrt{\tfrac{ab}{4}}\right) +
+   \operatorname{erf}\left(\sqrt{x} + \sqrt{\tfrac{ab}{4}}\right)
+   \right] - a e^{-x} \sinh \sqrt{b (E - U)},
+\end{aligned}\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\theta(E)\)</span>, <span class="math notranslate nohighlight">\(a(E)\)</span> and <span class="math notranslate nohighlight">\(b(E)\)</span> are the tabulated
+parameters, and <span class="math notranslate nohighlight">\(x = (E - U)/\theta\)</span> (or <span class="math notranslate nohighlight">\((E - U)/a\)</span> for the Watt
+spectrum). Each normalization <span class="math notranslate nohighlight">\(I\)</span> is the integral of the unnormalized
+density from 0 to <span class="math notranslate nohighlight">\(E - U\)</span>; the same expressions with <span class="math notranslate nohighlight">\(x\)</span> replaced
+by <span class="math notranslate nohighlight">\(y = E'/\theta\)</span> (or <span class="math notranslate nohighlight">\(E'/a\)</span>) give the integral
+<span class="math notranslate nohighlight">\(F(E')\)</span> from 0 to any <span class="math notranslate nohighlight">\(E'\)</span>.</p>
+<p>In the laboratory frame (the only frame evaluated data use for these
+spectra), the probability of an outgoing group is therefore exact:</p>
+<div class="math notranslate nohighlight" id="equation-analytic-group">
+<span class="eqno">(5)<a class="headerlink" href="#equation-analytic-group" title="Link to this equation">¶</a></span>\[\int_{E_{g-1}}^{E_g} f(E') \, dE' = \frac{F(\min(E_g, E - U)) -
+F(E_{g-1})}{I}.\]</div>
+<p>For <span class="math notranslate nohighlight">\(y &lt; 0.1\)</span> each closed form is the difference of terms much larger
+than <span class="math notranslate nohighlight">\(F\)</span> and loses digits to cancellation, so there <span class="math notranslate nohighlight">\(F(E')\)</span> is
+computed instead as <span class="math notranslate nohighlight">\(\int_0^{\sqrt{E'}} 2t f(t^2) \, dt\)</span> with a
+20-point Gauss-Legendre rule, which is exact to round-off for these smooth,
+nearly polynomial integrands.</p>
+<p>In the center-of-mass frame, the density is needed at arbitrary
+<span class="math notranslate nohighlight">\(E'\)</span>, so NDPP linearizes it at each incoming energy on
+<span class="math notranslate nohighlight">\([10^{-5}\text{ eV}, E - U]\)</span>: starting from the two end points, it
+bisects every interval whose midpoint density differs from the linear
+interpolation of its ends by more than <span class="math notranslate nohighlight">\(10^{-5}\)</span> relative to the
+density, up to 32,768 points. The linear-linear table is then integrated like
+any other tabulated distribution.</p>
+<p>The general evaporation spectrum, <span class="math notranslate nohighlight">\(f(E') = g(E'/\theta(E)) /
+\theta(E)\)</span>, is already a tabulated function. Its points are scaled by
+<span class="math notranslate nohighlight">\(\theta(E)\)</span>, cut at <span class="math notranslate nohighlight">\(E - U\)</span>, and the table, with the
+interpolation law of <span class="math notranslate nohighlight">\(g\)</span>, is renormalized over the result.</p>
+</section>
+<section id="other-cosine-distributions">
+<h2><span class="section-number">4.4. </span>Other Cosine Distributions<a class="headerlink" href="#other-cosine-distributions" title="Link to this heading">¶</a></h2>
+<p>A uniform cosine distribution becomes a two-point histogram on its range, and
+an absent one (isotropic scattering) a histogram of 1/2 on <span class="math notranslate nohighlight">\([-1, 1]\)</span>.
+Cosine distributions given as Legendre series, or as mixtures of
+distributions, are tabulated at 401 equally spaced cosines on <span class="math notranslate nohighlight">\([-1, 1]\)</span>
+with linear-linear interpolation, with any negative values of the series set
+to zero.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/ndpp_small.png" alt="Logo of NDPP"/>
+            </a></p>
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">4. Distributions at an Incoming Energy</a><ul>
+<li><a class="reference internal" href="#incoming-energy-interval">4.1. Incoming Energy Interval</a></li>
+<li><a class="reference internal" href="#unit-base-interpolation">4.2. Unit-Base Interpolation</a><ul>
+<li><a class="reference internal" href="#correlated-cosine-distributions">4.2.1. Correlated Cosine Distributions</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#analytic-outgoing-energy-spectra">4.3. Analytic Outgoing Energy Spectra</a></li>
+<li><a class="reference internal" href="#other-cosine-distributions">4.4. Other Cosine Distributions</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="angular.html"
+                          title="previous chapter"><span class="section-number">3. </span>Angular Representation</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="two_body.html"
+                          title="next chapter"><span class="section-number">5. </span>Two-Body Scattering, Target at Rest</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/methods/interpolation.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="two_body.html" title="5. Two-Body Scattering, Target at Rest"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="angular.html" title="3. Angular Representation"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">4. </span>Distributions at an Incoming Energy</a></li> 
+      </ul>
+    </div>
+
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2013-2026, Adam G Nelson and Contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-30411614-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+  </body>
+</html>

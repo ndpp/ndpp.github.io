@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5. Two-Body Scattering, Target at Rest &#8212; NDPP Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <script src="../_static/documentation_options.js?v=25d36582"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6. Free Gas Elastic Scattering" href="free_gas.html" />
+    <link rel="prev" title="4. Distributions at an Incoming Energy" href="interpolation.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="free_gas.html" title="6. Free Gas Elastic Scattering"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="interpolation.html" title="4. Distributions at an Incoming Energy"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">5. </span>Two-Body Scattering, Target at Rest</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="two-body-scattering-target-at-rest">
+<span id="methods-two-body"></span><h1><span class="section-number">5. </span>Two-Body Scattering, Target at Rest<a class="headerlink" href="#two-body-scattering-target-at-rest" title="Link to this heading">¶</a></h1>
+<p>In elastic scattering and inelastic scattering to a discrete level, the
+neutron and the target leave the collision as two bodies, so the
+center-of-mass scattering cosine <span class="math notranslate nohighlight">\(\mu_{cm}\)</span> determines both the
+outgoing energy and the laboratory cosine. The nuclear data give only the
+distribution <span class="math notranslate nohighlight">\(p(\mu_{cm})\)</span> of the center-of-mass cosine. This chapter
+describes the integration of these reactions when the target is at rest,
+which NDPP uses for discrete inelastic levels at all energies and for
+elastic scattering above the free gas cutoff. Below the cutoff, elastic
+scattering accounts for the thermal motion of the target
+(<a class="reference internal" href="free_gas.html#methods-free-gas"><span class="std std-ref">Free Gas Elastic Scattering</span></a>).</p>
+<section id="kinematics">
+<h2><span class="section-number">5.1. </span>Kinematics<a class="headerlink" href="#kinematics" title="Link to this heading">¶</a></h2>
+<p>For a reaction with Q-value <span class="math notranslate nohighlight">\(Q\)</span> (zero for elastic scattering, negative
+for a discrete level) on a target at rest, let</p>
+<div class="math notranslate nohighlight" id="equation-two-body-r">
+<span class="eqno">(1)<a class="headerlink" href="#equation-two-body-r" title="Link to this equation">¶</a></span>\[R = A \sqrt{1 + \frac{(A + 1) Q}{A E}},\]</div>
+<p>the ratio of the neutron’s speed after the collision in the center-of-mass
+frame to the speed of the center of mass; <span class="math notranslate nohighlight">\(R = A\)</span> for elastic
+scattering. The
+outgoing energy and the laboratory cosine are</p>
+<div class="math notranslate nohighlight" id="equation-two-body-kinematics">
+<span class="eqno">(2)<a class="headerlink" href="#equation-two-body-kinematics" title="Link to this equation">¶</a></span>\[E' = \frac{E \left( 1 + R^2 + 2 R \mu_{cm} \right)}{(A + 1)^2},
+\qquad
+\mu = \frac{1 + R \mu_{cm}}{\sqrt{1 + R^2 + 2 R \mu_{cm}}}.\]</div>
+<p>The outgoing energy increases linearly with <span class="math notranslate nohighlight">\(\mu_{cm}\)</span>, from
+<span class="math notranslate nohighlight">\(E (R - 1)^2 / (A + 1)^2\)</span> at <span class="math notranslate nohighlight">\(\mu_{cm} = -1\)</span> to
+<span class="math notranslate nohighlight">\(E (R + 1)^2 / (A + 1)^2\)</span> at <span class="math notranslate nohighlight">\(\mu_{cm} = 1\)</span>, so the outgoing group
+<span class="math notranslate nohighlight">\(g\)</span> is reached by the center-of-mass cosines between</p>
+<div class="math notranslate nohighlight" id="equation-two-body-cosine-range">
+<span class="eqno">(3)<a class="headerlink" href="#equation-two-body-cosine-range" title="Link to this equation">¶</a></span>\[\mu_{cm,g-1} = \frac{(A + 1)^2 E_{g-1} / E - 1 - R^2}{2 R}
+\quad \text{and} \quad
+\mu_{cm,g} = \frac{(A + 1)^2 E_g / E - 1 - R^2}{2 R},\]</div>
+<p>limited to <span class="math notranslate nohighlight">\([-1, 1]\)</span>. Groups whose range lies entirely outside
+<span class="math notranslate nohighlight">\([-1, 1]\)</span> receive nothing.</p>
+<p>Just above the threshold of a discrete level, <span class="math notranslate nohighlight">\(R &lt; 1\)</span>: the center of
+mass moves faster than the neutron within it, and every outgoing neutron
+moves forward. The laboratory cosine <a class="reference internal" href="#equation-two-body-kinematics">(2)</a> then falls
+from 1 at <span class="math notranslate nohighlight">\(\mu_{cm} = -1\)</span> to its minimum <span class="math notranslate nohighlight">\(\sqrt{1 - R^2}\)</span> at
+<span class="math notranslate nohighlight">\(\mu_{cm} = -R\)</span> and rises back to 1 at <span class="math notranslate nohighlight">\(\mu_{cm} = 1\)</span>, so it is
+not monotonic in <span class="math notranslate nohighlight">\(\mu_{cm}\)</span>. The formula holds as it is; the
+integration below allows for the non-monotonic mapping.</p>
+</section>
+<section id="group-integrals">
+<h2><span class="section-number">5.2. </span>Group Integrals<a class="headerlink" href="#group-integrals" title="Link to this heading">¶</a></h2>
+<p>Because the outgoing energy is a function of <span class="math notranslate nohighlight">\(\mu_{cm}\)</span>, the double
+integral over the outgoing group and the laboratory cosine reduces to a single
+integral over <span class="math notranslate nohighlight">\(\mu_{cm}\)</span>. The Legendre moments of group <span class="math notranslate nohighlight">\(g\)</span> are</p>
+<div class="math notranslate nohighlight" id="equation-two-body-moments">
+<span class="eqno">(4)<a class="headerlink" href="#equation-two-body-moments" title="Link to this equation">¶</a></span>\[S_{l,g}(E) = \int_{\mu_{cm,g-1}}^{\mu_{cm,g}} p(\mu_{cm}) \,
+P_l\big(\mu(\mu_{cm})\big) \, d\mu_{cm},\]</div>
+<p>which NDPP evaluates with a 20-point Gauss-Legendre rule on the range of
+each group. The mapping <span class="math notranslate nohighlight">\(\mu(\mu_{cm})\)</span> is smooth for every <span class="math notranslate nohighlight">\(R \ne 1\)</span>
+(its denominator is at least <span class="math notranslate nohighlight">\((R - 1)^2\)</span>), and <span class="math notranslate nohighlight">\(p(\mu_{cm})\)</span> is a
+smooth function or a table with modest structure, so the rule is accurate on
+the range that each group spans.</p>
+<p>For the histogram representation, the probability of cosine bin <span class="math notranslate nohighlight">\(k\)</span>
+in group <span class="math notranslate nohighlight">\(g\)</span> is the integral of <span class="math notranslate nohighlight">\(p(\mu_{cm})\)</span> over the part of
+<span class="math notranslate nohighlight">\([\mu_{cm,g-1}, \mu_{cm,g}]\)</span> on which the laboratory cosine lies in
+<span class="math notranslate nohighlight">\([\mu_{k-1}, \mu_k]\)</span>. NDPP finds the center-of-mass cosines at which
+<span class="math notranslate nohighlight">\(\mu(\mu_{cm})\)</span> crosses each interior bin boundary by dividing the
+group’s range into 64 equal parts, looking for a sign change of
+<span class="math notranslate nohighlight">\(\mu(\mu_{cm}) - \mu_k\)</span> in each, and refining each crossing by
+bisection. The mapping need not be monotonic, so a boundary may be crossed
+more than once. The range is split at all crossings, and the integral of
+<span class="math notranslate nohighlight">\(p(\mu_{cm})\)</span> over each piece, with a 20-point Gauss-Legendre rule, is
+added to the bin that holds the laboratory cosine at the piece’s midpoint.</p>
+<p>The integrals of each incoming energy are then normalized over the outgoing
+groups (<a class="reference internal" href="angular.html#methods-angular"><span class="std std-ref">Angular Representation</span></a>).</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/ndpp_small.png" alt="Logo of NDPP"/>
+            </a></p>
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">5. Two-Body Scattering, Target at Rest</a><ul>
+<li><a class="reference internal" href="#kinematics">5.1. Kinematics</a></li>
+<li><a class="reference internal" href="#group-integrals">5.2. Group Integrals</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="interpolation.html"
+                          title="previous chapter"><span class="section-number">4. </span>Distributions at an Incoming Energy</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="free_gas.html"
+                          title="next chapter"><span class="section-number">6. </span>Free Gas Elastic Scattering</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/methods/two_body.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="free_gas.html" title="6. Free Gas Elastic Scattering"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="interpolation.html" title="4. Distributions at an Incoming Energy"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">5. </span>Two-Body Scattering, Target at Rest</a></li> 
+      </ul>
+    </div>
+
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2013-2026, Adam G Nelson and Contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-30411614-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+  </body>
+</html>

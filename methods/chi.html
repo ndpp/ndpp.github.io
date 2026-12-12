@@ -1,303 +1,184 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>3. Chi Integration Overview &mdash; NDPP Documentation</title>
-    
-    <link rel="stylesheet" href="../_static/sphinxdoc.css" type="text/css" />
-    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0.0',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../_static/jquery.js"></script>
-    <script type="text/javascript" src="../_static/underscore.js"></script>
-    <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="NDPP Documentation" href="../index.html" />
-    <link rel="up" title="Theory and Methodology" href="index.html" />
-    <link rel="next" title="Release Notes" href="../releasenotes/index.html" />
-    <link rel="prev" title="2. Cross Section Representation" href="cross_sections.html" /> 
-  </head>
-  <body>
-    <div class="related">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>9. Fission Spectra &#8212; NDPP Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <script src="../_static/documentation_options.js?v=25d36582"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="10. Incoming Energy Grids" href="energy_grid.html" />
+    <link rel="prev" title="8. Thermal Scattering" href="thermal.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
           <a href="../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="../releasenotes/index.html" title="Release Notes"
+          <a href="energy_grid.html" title="10. Incoming Energy Grids"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="cross_sections.html" title="2. Cross Section Representation"
+          <a href="thermal.html" title="8. Thermal Scattering"
              accesskey="P">previous</a> |</li>
-        <li><a href="../index.html">NDPP Documentation</a> &raquo;</li>
-          <li><a href="index.html" accesskey="U">Theory and Methodology</a> &raquo;</li> 
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">9. </span>Fission Spectra</a></li> 
       </ul>
-    </div>
-      <div class="sphinxsidebar">
-        <div class="sphinxsidebarwrapper">
-            <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/ndpp_small.png" alt="Logo"/>
-            </a></p>
-  <h3><a href="../index.html">Table Of Contents</a></h3>
-  <ul>
-<li><a class="reference internal" href="#">3. Chi Integration Overview</a><ul>
-<li><a class="reference internal" href="#fission-reactions-and-initialization">3.1. Fission Reactions and Initialization</a></li>
-<li><a class="reference internal" href="#outgoing-neutron-energy-distributions">3.2. Outgoing Neutron Energy Distributions</a><ul>
-<li><a class="reference internal" href="#ace-law-4-continuous-tabular-distribution">3.2.1. ACE Law 4 - Continuous Tabular Distribution</a></li>
-<li><a class="reference internal" href="#ace-law-7-maxwell-fission-spectrum">3.2.2. ACE Law 7 - Maxwell Fission Spectrum</a></li>
-<li><a class="reference internal" href="#ace-law-9-evaporation-spectrum">3.2.3. ACE Law 9 - Evaporation Spectrum</a></li>
-<li><a class="reference internal" href="#ace-law-11-energy-dependent-watt-spectrum">3.2.4. ACE Law 11 - Energy-Dependent Watt Spectrum</a></li>
-<li><a class="reference internal" href="#ace-law-61-correlated-energy-and-angle-distribution">3.2.5. ACE Law 61 - Correlated Energy and Angle Distribution</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#creation-of-union-energy-grids-for">3.3. Creation of Union Energy Grids for <img class="math" src="../_images/math/11f76b60855f5be9a8510ed7cc82ccc13cfa59e5.png" alt="\chi_g(E)"/></a></li>
-<li><a class="reference internal" href="#thinning-of-union-energy-grids">3.4. Thinning of Union Energy Grids</a></li>
-</ul>
-</li>
-</ul>
-
-  <h4>Previous topic</h4>
-  <p class="topless"><a href="cross_sections.html"
-                        title="previous chapter">2. Cross Section Representation</a></p>
-  <h4>Next topic</h4>
-  <p class="topless"><a href="../releasenotes/index.html"
-                        title="next chapter">Release Notes</a></p>
-  <h3>This Page</h3>
-  <ul class="this-page-menu">
-    <li><a href="../_sources/methods/chi.txt"
-           rel="nofollow">Show Source</a></li>
-  </ul>
-<div id="searchbox" style="display: none">
-  <h3>Quick search</h3>
-    <form class="search" action="../search.html" method="get">
-      <input type="text" name="q" />
-      <input type="submit" value="Go" />
-      <input type="hidden" name="check_keywords" value="yes" />
-      <input type="hidden" name="area" value="default" />
-    </form>
-    <p class="searchtip" style="font-size: 90%">
-    Enter search terms or a module, class or function name.
-    </p>
-</div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
-        </div>
-      </div>
+    </div>  
 
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
-          <div class="body">
+          <div class="body" role="main">
             
-  <div class="section" id="chi-integration-overview">
-<span id="methods-chi"></span><h1>3. Chi Integration Overview<a class="headerlink" href="#chi-integration-overview" title="Permalink to this headline">¶</a></h1>
-<p><em>NOTE THAT THIS FEATURE HAS NOT YET BEEN TESTED</em>
-Fissionable nuclides can contain one ore more fission reactions in their ACE
-data.  NDPP must parse through each of these reactions (and the associated
-delayed neutron precursor data), calculate the outgoing
-energy spectra, <img class="math" src="../_images/math/f632c791f693410fc1bf07ad7cb02c6fcfef9aed.png" alt="\chi"/> for each energy group at each incoming energy point
-in the ACE tables (<img class="math" src="../_images/math/c73e005a6c03a90c0c638862a60f40a13aaa31f7.png" alt="\chi_g(E')"/>), and then combine these in to a single
-value of <img class="math" src="../_images/math/c73e005a6c03a90c0c638862a60f40a13aaa31f7.png" alt="\chi_g(E')"/> (on a single energy grid). To generate
-<img class="math" src="../_images/math/c73e005a6c03a90c0c638862a60f40a13aaa31f7.png" alt="\chi_g(E')"/>, NDPP is solving the following equations for the prompt,
-delayed, and total values of <img class="math" src="../_images/math/c73e005a6c03a90c0c638862a60f40a13aaa31f7.png" alt="\chi_g(E')"/>:</p>
-<div class="math">
-<p><img src="../_images/math/d0b9abbfcc5bf99a49dff97a693857ba7919eb34.png" alt="\chi_{prompt,g}(E') =\ \sum\limits_{MT}\:\sum\limits_{d}
-    \frac{\sigma_d(E')}{\sigma_f(E')}\int\limits_{E_g}^{E_{g-1}}
-    \chi_{MT,d}\left(E,E'\right)dE'"/></p>
-</div><div class="math">
-<p><img src="../_images/math/04da17b7cf69abbdf8d4e536b71fbfad4bb89f77.png" alt="\chi_{delayed,g}(E') =\ \sum\limits_{c}\:\ Y_c(E')
-    \int\limits_{E_g}^{E_{g-1}}\chi_c\left(E,E'\right)dE'"/></p>
-</div><div class="math">
-<p><img src="../_images/math/46657a6930073f5027b82f63e269a4c50e93b917.png" alt="\chi_{total,g}(E') =\ \left(1-\beta(E')\right) \chi_{prompt,g}(E') +
-    \beta(E') \chi_{delayed,g}(E')"/></p>
-</div><p>In the above equations, <img class="math" src="../_images/math/fdbdb6243522f89db716f229b94be1c028a97b8a.png" alt="E'"/> is the incoming neutron energy, <img class="math" src="../_images/math/b23fd097196da132bfccfaa5980c954995a00d08.png" alt="MT"/>
-is the reaction channel, <img class="math" src="../_images/math/425d86ba2f2979d75b7535c2bcf92c33ed6b285a.png" alt="d"/> is the energy distributions within that
-channel, <img class="math" src="../_images/math/436d0bb34cc0dfdeaca888675fff9568cdcb0689.png" alt="E_g"/> and <img class="math" src="../_images/math/5f8c7b6a1ae9e690e9475a08179d80ca3dff2105.png" alt="E_{g-1}"/> are the lower and upper energy group
-boundaries for group <img class="math" src="../_images/math/67f4714f065d485540ad40829e0717bf75e9dd85.png" alt="g"/> respectively, <img class="math" src="../_images/math/ea09ef459b5f9512ef71739bbfbd0dbdb0d39011.png" alt="\beta(E')"/> is the total
-delayed neutron emission fraction, <img class="math" src="../_images/math/64c6edd40ba60800d0a25579bf6550d2a54058ce.png" alt="\sigma_{d,MT}(E')"/> and
-<img class="math" src="../_images/math/023590c08313c10316ba1ebff714d19387e1db1d.png" alt="\sigma_{f,tot}(E')"/> are  the microscopic cross-sections of this reaction
-channel and distribution occuring and the microscopic cross-section for all
-fission reactions, and <img class="math" src="../_images/math/18f33fcc7035d792debf9ae7decdc6c891e6a3d8.png" alt="Y_c"/> is the yield of precursor group <img class="math" src="../_images/math/65868d23a5bfe5b3b2d819386b19c14fa36af134.png" alt="c"/>.</p>
-<p>The details of this process are discussed in the following sections.</p>
-<div class="section" id="fission-reactions-and-initialization">
-<h2>3.1. Fission Reactions and Initialization<a class="headerlink" href="#fission-reactions-and-initialization" title="Permalink to this headline">¶</a></h2>
-<p>To determine if a nuclide is fissionable, NDPP checks for presence of the
-<img class="math" src="../_images/math/2beab766c8cfd5feb9d200c291b65e91d7a350f6.png" alt="MT=18"/> reaction channel in the ACE data. This channel is the total
-fission reaction, and must be present for there to be any possibility of
-generating values of <img class="math" src="../_images/math/c73e005a6c03a90c0c638862a60f40a13aaa31f7.png" alt="\chi_g(E')"/> for the nuclide. If the nuclide is
-fissionable, then the code determines the number of fission reaction channels,
-outgoing energy distributions, delayed neutron precursor groups, and the number
-of energy grid points for each.</p>
-<p>Then, NDPP progresses through each fission channel (and energy distributions
-within that channel) and delayed neutron precursor group to obtain values for
-each of the terms in the <img class="math" src="../_images/math/c73e005a6c03a90c0c638862a60f40a13aaa31f7.png" alt="\chi_g(E')"/> equation above.  The values of
-<img class="math" src="../_images/math/8ce03f78ed945f2ef3dac87c8799b55b393527e7.png" alt="\beta"/>, <img class="math" src="../_images/math/1c7a181019fdf815f7be7ef048e109281f39a53c.png" alt="\sigma_d"/>, <img class="math" src="../_images/math/4bf400a8ad185670234bd8f43236a92d3ad420cb.png" alt="\sigma_f"/>, and <img class="math" src="../_images/math/18f33fcc7035d792debf9ae7decdc6c891e6a3d8.png" alt="Y_c"/> are
-calculated by the same means discussed in the OpenMC manual. The calculation of
-<img class="math" src="../_images/math/c183e4e9d0ebef3885a275a095b7b5e6ff9ccbcb.png" alt="\int\limits_{E_g}^{E_{g-1}}\chi\left(E,E'\right)dE'"/> is described in the
-next section.</p>
-</div>
-<div class="section" id="outgoing-neutron-energy-distributions">
-<h2>3.2. Outgoing Neutron Energy Distributions<a class="headerlink" href="#outgoing-neutron-energy-distributions" title="Permalink to this headline">¶</a></h2>
-<p>Monte Carlo codes must sample single values from probability distribution
-functions; NDPP, however, must integrate that probability distribution function
-between upper and lower boundaries.  Therefore, the ACE Laws are utilized in
-different ways than described in the OpenMC manual and will be discussed herein.</p>
-<p>All fission reactions are obtained from either ENDF File 5 (Energy Distribution
-of Secondary Particles) or File 6 (Product Energy-Angle Distributions).  The
-following subsections discuss each of the ACE Laws used to describe fission
-neutron energy distributions in ENDF/B-7 and how these laws are treated by NDPP.</p>
-<p>After the calculation of
-<img class="math" src="../_images/math/c183e4e9d0ebef3885a275a095b7b5e6ff9ccbcb.png" alt="\int\limits_{E_g}^{E_{g-1}}\chi\left(E,E'\right)dE'"/> for each energy
-group, the values are normalized to 1.0 to account for any inaccuracies
-introduced by the interpolation schemes.</p>
-<div class="section" id="ace-law-4-continuous-tabular-distribution">
-<h3>3.2.1. ACE Law 4 - Continuous Tabular Distribution<a class="headerlink" href="#ace-law-4-continuous-tabular-distribution" title="Permalink to this headline">¶</a></h3>
-<p>This representation is essentially a two-dimensional table which provides
-points of both the probability distribution function
-<img class="math" src="../_images/math/0d9259ec8508940d49ae50d5653bd43c0bd477fc.png" alt="\chi\left(E,E'\right)"/>, a cumulative distribution function (CDF)
-<img class="math" src="../_images/math/50936505cd414726a98e413fe76427c169cb10f4.png" alt="\int\limits_{0}^E\chi\left(E,E'\right)dE'"/>, and rules for interpolating
-between each of the E and E&#8217; data sets.  To determine
-<img class="math" src="../_images/math/c183e4e9d0ebef3885a275a095b7b5e6ff9ccbcb.png" alt="\int\limits_{E_g}^{E_{g-1}}\chi\left(E,E'\right)dE'"/>, NDPP must first
-find the location of the data corresponding to <img class="math" src="../_images/math/fdbdb6243522f89db716f229b94be1c028a97b8a.png" alt="E'"/> data, and then
-interpolate on the CDF to find teh CDF at <img class="math" src="../_images/math/5f8c7b6a1ae9e690e9475a08179d80ca3dff2105.png" alt="E_{g-1}"/> and <img class="math" src="../_images/math/436d0bb34cc0dfdeaca888675fff9568cdcb0689.png" alt="E_g"/>.  The
-value of <img class="math" src="../_images/math/c183e4e9d0ebef3885a275a095b7b5e6ff9ccbcb.png" alt="\int\limits_{E_g}^{E_{g-1}}\chi\left(E,E'\right)dE'"/> is simply
-the difference between these two values.  The interpolation rules are followed
-as described in the OpenMC Methods Manual.</p>
-</div>
-<div class="section" id="ace-law-7-maxwell-fission-spectrum">
-<h3>3.2.2. ACE Law 7 - Maxwell Fission Spectrum<a class="headerlink" href="#ace-law-7-maxwell-fission-spectrum" title="Permalink to this headline">¶</a></h3>
-<p>One representation of the secondary energies for neutrons from fission is the
-so-called Maxwell spectrum. A probability distribution for the Maxwell spectrum
-can be written in the form</p>
-<div class="math">
-<p><img src="../_images/math/6cbb18cbec73db5814e13adb7e3622f5f355c8a5.png" alt="\chi(E,E') dE' = c E'^{1/2} e^{-E'/T(E)} dE'"/></p>
-</div><p>where <img class="math" src="../_images/math/cfd13a0f26eb7ef0093319a7669da7dd3771dbac.png" alt="E"/> is the incoming energy of the neutron and <img class="math" src="../_images/math/6d42c88506b8da39a2a23653aecbfb7c29728063.png" alt="T"/> is the
-so-called nuclear temperature, which is a function of the incoming energy of the
-neutron. The ACE format contains a list of nuclear temperatures versus incoming
-energies. The nuclear temperature is interpolated between neighboring incoming
-energies using a specified interpolation law. Once the temperature <img class="math" src="../_images/math/6d42c88506b8da39a2a23653aecbfb7c29728063.png" alt="T"/> is
-determined, we then can analytically determine the value of
-<img class="math" src="../_images/math/25384b575e737cb6fc364f00e0667cf2b42602ad.png" alt="\int\limits_{E_g}^{E_{g-1}}\chi\left(E',E\right)dE"/> with the following
-relation:</p>
-<div class="math">
-<p><img src="../_images/math/4e2749ec37bba58c9e473a930ac1366f5c7313c2.png" alt="\int\limits_{E_g}^{E_{g-1}}\chi\left(E,E'\right)dE' =\
-    c \left(\frac{1}{2}\sqrt{\pi}\left(T(E)\right)^{\frac{3}{2}}
-    erf\left(\frac{E'}{T(E)}\right)-T(E)\sqrt{E'}\exp{-\frac{E'}{T(E)}}\right)"/></p>
-</div><p>This integral is forced to 0 for values of E&#8217; greater than the restriction
-energy, <img class="math" src="../_images/math/45953c233bd3407603fcb9ed0eaebe226efe6e22.png" alt="U(E)"/>.</p>
-</div>
-<div class="section" id="ace-law-9-evaporation-spectrum">
-<h3>3.2.3. ACE Law 9 - Evaporation Spectrum<a class="headerlink" href="#ace-law-9-evaporation-spectrum" title="Permalink to this headline">¶</a></h3>
-<p>Evaporation spectra are primarily used in compound nucleus processes where a
-secondary particle can &#8220;evaporate&#8221; from the compound nucleus if it has
-sufficient energy. The probability distribution for an evaporation spectrum can
-be written in the form</p>
-<div class="math">
-<p><img src="../_images/math/a72c69ba2be0ebff1c238c26f34f914cb8766c1e.png" alt="\chi(E,E') dE' = c E' e^{-E'/T(E)} dE'"/></p>
-</div><p>where <img class="math" src="../_images/math/cfd13a0f26eb7ef0093319a7669da7dd3771dbac.png" alt="E"/> is the incoming energy of the neutron and <img class="math" src="../_images/math/6d42c88506b8da39a2a23653aecbfb7c29728063.png" alt="T"/> is the
-nuclear temperature, which is a function of the incoming energy of the
-neutron. The ACE format contains a list of nuclear temperatures versus incoming
-energies. The nuclear temperature is interpolated between neighboring incoming
-energies using a specified interpolation law. Once the temperature <img class="math" src="../_images/math/6d42c88506b8da39a2a23653aecbfb7c29728063.png" alt="T"/> is
-determined, we then analytically determine the value of
-<img class="math" src="../_images/math/c183e4e9d0ebef3885a275a095b7b5e6ff9ccbcb.png" alt="\int\limits_{E_g}^{E_{g-1}}\chi\left(E,E'\right)dE'"/> with the following
-relation:</p>
-<div class="math">
-<p><img src="../_images/math/8063594885bf018047aadc8e90afdd0e375bf95e.png" alt="\int\limits_{E_g}^{E_{g-1}}\chi\left(E,E'\right)dE' =\
-    -T(E) c \exp{-\frac{E'}{T(E)}}\left(T(E)+E'\right)"/></p>
-</div><p>This integral is forced to 0 for values of E&#8217; greater than the restriction
-energy, <img class="math" src="../_images/math/45953c233bd3407603fcb9ed0eaebe226efe6e22.png" alt="U(E)"/>.</p>
-</div>
-<div class="section" id="ace-law-11-energy-dependent-watt-spectrum">
-<h3>3.2.4. ACE Law 11 - Energy-Dependent Watt Spectrum<a class="headerlink" href="#ace-law-11-energy-dependent-watt-spectrum" title="Permalink to this headline">¶</a></h3>
-<p>The probability distribution for a Watt fission spectrum can be written in the
-form</p>
-<div class="math">
-<p><img src="../_images/math/1f1dc6e5627e9d68bbd3bd1f58a9f89e8adb56ed.png" alt="\chi(E,E') dE' = c e^{-E'/a(E)} \sinh \sqrt{b(E) \, E'} dE'"/></p>
-</div><p>where <img class="math" src="../_images/math/7dd2a5ea01fbd72ad2a58dd1f3d6ecbfde6208a1.png" alt="a"/> and <img class="math" src="../_images/math/5e87bf41a96deddf6cb485ff530f153f2590e9cc.png" alt="b"/> are parameters for the distribution and are given
-as tabulated functions of the incoming energy of the neutron. These two
-parameters are interpolated on the incoming energy grid using a specified
-interpolation law. Once the parameters have been determined, we then
-analytically determine the value of
-<img class="math" src="../_images/math/c183e4e9d0ebef3885a275a095b7b5e6ff9ccbcb.png" alt="\int\limits_{E_g}^{E_{g-1}}\chi\left(E,E'\right)dE'"/> with the following
-relation:</p>
-<p>This integral is forced to 0 for values of E&#8217; greater than the restriction
-energy, <img class="math" src="../_images/math/45953c233bd3407603fcb9ed0eaebe226efe6e22.png" alt="U(E)"/>.</p>
-</div>
-<div class="section" id="ace-law-61-correlated-energy-and-angle-distribution">
-<h3>3.2.5. ACE Law 61 - Correlated Energy and Angle Distribution<a class="headerlink" href="#ace-law-61-correlated-energy-and-angle-distribution" title="Permalink to this headline">¶</a></h3>
-<p>This law is very similar to ACE Law 4, except there is another dimension in the
-table to represent the angular probability distribution function.  Since the
-<img class="math" src="../_images/math/f632c791f693410fc1bf07ad7cb02c6fcfef9aed.png" alt="\chi"/> portion of NDPP is not concerned with the outgoing angle, and
-therefore this extra dimension can be ignored.  Therefore the methods used to
-calculate <img class="math" src="../_images/math/c183e4e9d0ebef3885a275a095b7b5e6ff9ccbcb.png" alt="\int\limits_{E_g}^{E_{g-1}}\chi\left(E,E'\right)dE'"/>, are the
-same as is discussed in the Law 4 section.</p>
-</div>
-</div>
-<div class="section" id="creation-of-union-energy-grids-for">
-<h2>3.3. Creation of Union Energy Grids for <img class="math" src="../_images/math/11f76b60855f5be9a8510ed7cc82ccc13cfa59e5.png" alt="\chi_g(E)"/><a class="headerlink" href="#creation-of-union-energy-grids-for" title="Permalink to this headline">¶</a></h2>
-<p>At this stage, NDPP has a tabular representation of
-<img class="math" src="../_images/math/c183e4e9d0ebef3885a275a095b7b5e6ff9ccbcb.png" alt="\int\limits_{E_g}^{E_{g-1}}\chi\left(E,E'\right)dE'"/> for each incoming
-energy, <img class="math" src="../_images/math/cfd13a0f26eb7ef0093319a7669da7dd3771dbac.png" alt="E"/>, and outgoing energy group, <img class="math" src="../_images/math/67f4714f065d485540ad40829e0717bf75e9dd85.png" alt="g"/> for every fission
-reaction channel and energy distribution as well as for each of the delayed
-neutron precursor groups.  Each of these tables has values on a completely
-different set of incoming energies (since the ACE data are on separate energy
-grids as well) and must be combined on to the same energy grid for the prompt,
-delayed, and total values of <img class="math" src="../_images/math/11f76b60855f5be9a8510ed7cc82ccc13cfa59e5.png" alt="\chi_g(E)"/>.  This unionized energy grid
-is made by using all of the energy points in the relevant <img class="math" src="../_images/math/11f76b60855f5be9a8510ed7cc82ccc13cfa59e5.png" alt="\chi_g(E)"/>
-distributions and linearly interpolating between values for points without a
-data set on the grid. Due to the additional interpolation step, these values
-are also re-normalized to 1.0.  A unioninzed grid exists for each of the prompt,
-delayed, and total values of <img class="math" src="../_images/math/11f76b60855f5be9a8510ed7cc82ccc13cfa59e5.png" alt="\chi_g(E)"/>.</p>
-</div>
-<div class="section" id="thinning-of-union-energy-grids">
-<h2>3.4. Thinning of Union Energy Grids<a class="headerlink" href="#thinning-of-union-energy-grids" title="Permalink to this headline">¶</a></h2>
-<p>Since the unionized grids must be searched by the Monte Carlo code during
-runtime, it is desirable to have the size of the grid be as small as possible.
-To this end, NDPP provides the user with an option to <cite>thin</cite> the energy grid
-such that <img class="math" src="../_images/math/cfd13a0f26eb7ef0093319a7669da7dd3771dbac.png" alt="E"/> points which provide an increase accuracy of less than the
-user-specified tolerance when linear interpolation with neighboring points is
-used instead of the explicit value are discared from the data.</p>
-</div>
-</div>
+  <section id="fission-spectra">
+<span id="methods-chi"></span><h1><span class="section-number">9. </span>Fission Spectra<a class="headerlink" href="#fission-spectra" title="Link to this heading">¶</a></h1>
+<p>For a fissionable nuclide, NDPP computes the energy spectra of the fission
+neutrons integrated over each outgoing group, as functions of the incoming
+energy: the prompt spectrum, the spectrum of each delayed neutron precursor
+group, and the total spectrum of all fission neutrons. These are the
+<span class="math notranslate nohighlight">\(\chi_g(E)\)</span> that a multi-group calculation needs, at every incoming
+energy rather than averaged over a flux.</p>
+<section id="definitions">
+<h2><span class="section-number">9.1. </span>Definitions<a class="headerlink" href="#definitions" title="Link to this heading">¶</a></h2>
+<p>NDPP uses every fission reaction of the library: the total fission reaction
+(MT 18) and, where the library has them, the partial reactions (first-,
+second-, third- and fourth-chance fission, MT 19, 20, 21 and 38). A reaction
+without neutron products, such as an MT 18 that only sums its partial
+reactions, contributes nothing. Each fission reaction <span class="math notranslate nohighlight">\(r\)</span> has a prompt neutron product, with yield <span class="math notranslate nohighlight">\(\nu_{p,r}(E)\)</span> and
+outgoing energy distribution <span class="math notranslate nohighlight">\(\chi_{p,r}(E \rightarrow E')\)</span>, and may
+have delayed neutron products, one per precursor group <span class="math notranslate nohighlight">\(d\)</span>, with
+yields <span class="math notranslate nohighlight">\(\nu_{d,r}(E)\)</span> and spectra <span class="math notranslate nohighlight">\(\chi_{d,r}(E \rightarrow
+E')\)</span>. (When a library gives only the total neutron yield, the total yield
+and its spectrum take the place of the prompt ones.) NDPP computes</p>
+<div class="math notranslate nohighlight" id="equation-chi-prompt">
+<span class="eqno">(1)<a class="headerlink" href="#equation-chi-prompt" title="Link to this equation">¶</a></span>\[\chi_{p,g}(E) = \frac{\displaystyle \sum_r \sigma_r(E) \nu_{p,r}(E)
+\int_{E_{g-1}}^{E_g} \chi_{p,r}(E \rightarrow E') \, dE'}
+{\displaystyle \sum_r \sigma_r(E) \nu_{p,r}(E)},\]</div>
+<div class="math notranslate nohighlight" id="equation-chi-delayed">
+<span class="eqno">(2)<a class="headerlink" href="#equation-chi-delayed" title="Link to this equation">¶</a></span>\[\chi_{d,g}(E) = \frac{\displaystyle \sum_r \sigma_r(E) \nu_{d,r}(E)
+\int_{E_{g-1}}^{E_g} \chi_{d,r}(E \rightarrow E') \, dE'}
+{\displaystyle \sum_r \sigma_r(E) \nu_{d,r}(E)},\]</div>
+<p>and the spectrum of all fission neutrons,</p>
+<div class="math notranslate nohighlight" id="equation-chi-total">
+<span class="eqno">(3)<a class="headerlink" href="#equation-chi-total" title="Link to this equation">¶</a></span>\[\chi_{g}(E) = \frac{\displaystyle \sum_r \sigma_r(E) \left[ \nu_{p,r}(E)
+\int_{E_{g-1}}^{E_g} \chi_{p,r} \, dE' + \sum_d \nu_{d,r}(E)
+\int_{E_{g-1}}^{E_g} \chi_{d,r} \, dE' \right]}
+{\displaystyle \sum_r \sigma_r(E) \left[ \nu_{p,r}(E) + \sum_d
+\nu_{d,r}(E) \right]},\]</div>
+<p>where <span class="math notranslate nohighlight">\(\sigma_r\)</span> is the cross section of reaction <span class="math notranslate nohighlight">\(r\)</span>. With one
+fission reaction the cross sections cancel, and <a class="reference internal" href="#equation-chi-total">(3)</a> is the yield-weighted
+average of the prompt and delayed spectra, <span class="math notranslate nohighlight">\((1 - \beta) \chi_p +
+\sum_d \beta_d \chi_d\)</span> in terms of the delayed neutron fractions
+<span class="math notranslate nohighlight">\(\beta_d = \nu_d / \nu\)</span>.</p>
+</section>
+<section id="calculation">
+<h2><span class="section-number">9.2. </span>Calculation<a class="headerlink" href="#calculation" title="Link to this heading">¶</a></h2>
+<p>The fission spectra can take any of the forms of
+<a class="reference internal" href="continuum.html#methods-continuum"><span class="std std-ref">Continuum Energy-Angle Distributions</span></a>: tabulated, Maxwell, evaporation, Watt or general
+evaporation spectra, Kalbach-Mann or correlated data, usually in the
+laboratory frame and isotropic. NDPP integrates each distribution of each
+neutron product over the outgoing groups and over all cosines, as a single
+cosine bin <span class="math notranslate nohighlight">\([-1, 1]\)</span>, in the frame of its data, and normalizes it over
+the groups. The distributions of a product are summed with their
+applicabilities and weighted by the product’s yield; the yield-weighted
+spectra of the delayed groups and the prompt spectrum are added to form the
+numerator of <a class="reference internal" href="#equation-chi-total">(3)</a>.</p>
+<p>Each fission reaction is tabulated on its own incoming energy grid, from the
+larger of its threshold and the bottom of the group structure to the top, as
+described in <a class="reference internal" href="energy_grid.html#methods-energy-grid"><span class="std std-ref">Incoming Energy Grids</span></a>. With partial fission reactions, the
+reactions are then combined on the union of their grids and the grid of the
+fission cross section, with each reaction’s results interpolated linearly
+and weighted by its cross section. Finally, each spectrum is normalized to
+one over the stored outgoing groups at each incoming energy, which divides
+out the denominators of <a class="reference internal" href="#equation-chi-prompt">(1)</a> to <a class="reference internal" href="#equation-chi-total">(3)</a>.</p>
+<p>Every spectrum is stored on the same incoming energy grid, with its own range
+of non-zero outgoing groups (<a class="reference internal" href="../usersguide/output.html#usersguide-output"><span class="std std-ref">The Output File Format</span></a>).</p>
+</section>
+</section>
 
 
+            <div class="clearer"></div>
           </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/ndpp_small.png" alt="Logo of NDPP"/>
+            </a></p>
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">9. Fission Spectra</a><ul>
+<li><a class="reference internal" href="#definitions">9.1. Definitions</a></li>
+<li><a class="reference internal" href="#calculation">9.2. Calculation</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="thermal.html"
+                          title="previous chapter"><span class="section-number">8. </span>Thermal Scattering</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="energy_grid.html"
+                          title="next chapter"><span class="section-number">10. </span>Incoming Energy Grids</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/methods/chi.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
           <a href="../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="../releasenotes/index.html" title="Release Notes"
+          <a href="energy_grid.html" title="10. Incoming Energy Grids"
              >next</a> |</li>
         <li class="right" >
-          <a href="cross_sections.html" title="2. Cross Section Representation"
+          <a href="thermal.html" title="8. Thermal Scattering"
              >previous</a> |</li>
-        <li><a href="../index.html">NDPP Documentation</a> &raquo;</li>
-          <li><a href="index.html" >Theory and Methodology</a> &raquo;</li> 
+        <li class="nav-item nav-item-0"><a href="../index.html">NDPP Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Theory and Methodology</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">9. </span>Fission Spectra</a></li> 
       </ul>
     </div>
 
-    <div class="footer">
-        &copy; Copyright 2013-2014, Adam G Nelson and Contributors.
-      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.2.2.
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2013-2026, Adam G Nelson and Contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
 <script type="text/javascript">
 
